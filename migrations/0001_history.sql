@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS atlas_revisions (
+  version INTEGER PRIMARY KEY CHECK(version > 0),
+  saved TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  snapshot TEXT NOT NULL
+);

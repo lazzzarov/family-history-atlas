@@ -3,9 +3,22 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#213e37;font:15px/1.6 system-ui}header{background:#163f38;color:#fcf8ed;padding:32px 5% 0}h1,h2,h3{font:normal 32px/1.15 Georgia;margin:12px 0}h1{font-size:clamp(39px,5vw,68px);letter-spacing:-2px}h3{font-size:22px}small,label{font-size:12px}header small,b{letter-spacing:2px;text-transform:uppercase;color:#d6b77f;font-size:11px}b{color:#896331}nav,.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin-top:24px}button,input,select,textarea{font:inherit;color:inherit;background:#fffdf7;border:1px solid #dcd7ca;padding:8px 12px;border-radius:6px;max-width:100%}button,summary{cursor:pointer}button:hover,button.active{background:#e8dbbd;color:#193e37}nav button{background:transparent;border:none;border-radius:6px 6px 0 0;padding:10px 18px}main{padding:22px 5%}.bar{font-size:13px;margin:0 0 16px}article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}section,aside{border:1px solid #dedacc;background:#fffdf8;padding:20px;border-radius:9px;min-width:0}section{overflow:auto}aside{align-self:start}a{color:#276258}hr{border:none;border-top:1px solid #dedacc;margin:20px 0}.scroll{overflow:auto;background:radial-gradient(#ddd9ce .8px,transparent 1px);background-size:18px 18px;max-height:70vh}.node{position:absolute;width:187px;min-height:80px;text-align:left;font:17px Georgia;box-shadow:0 3px 8px #18352d0d}.node small{font:11px system-ui;display:block;margin-top:6px}.row{display:block;text-align:left;width:100%;margin:7px 0}.row strong{color:#8e6335;margin-right:10px}details{margin:14px 0}summary{font-weight:600}textarea{width:100%;height:130px}svg text{fill:#27463f;font:14px system-ui}footer{margin-top:20px;font-size:13px} @media(max-width:850px){article{display:block}aside{margin-top:12px}nav button{padding:9px}main{padding:14px}}
 #welcome{color:#e2e8dd;font-size:14px}.node{height:80px;overflow:auto;overflow-wrap:anywhere}.node.active{background:#234e44;color:white}.node.active:hover{background:#305e51}.scroll{scrollbar-color:#97ac9e #eee9dc} @media(max-width:850px){.bar input[type=range]{width:118px}#welcome{font-size:12px}.node{font-size:16px}} </style>
 <header><small>Private archive &nbsp; / &nbsp; Research edition</small><h1>Family Atlas</h1><p id="welcome" role="status">Personal profiles · research edition</p><nav id="nav"></nav></header>
-<main><div class="bar"><button onclick="$('private').open=true;$('raw').focus()">Family data</button><input id="q" placeholder="Find a person or source" aria-label="Search"><select id="branch" aria-label="Branch"><option value="">All branches</option><option value="p">Paternal</option><option value="m">Maternal</option></select><select id="depth" aria-label="Generation"><option value="4">All generations</option><option value="3">Through great-grandparents</option><option value="2">Through grandparents</option><option value="1">Through parents</option></select><label><input id="layer" type="checkbox"> Research leads</label><label>Through <output id="yr"></output> <input type="range" min="1914" max="2026" value="2026" id="year"></label><button onclick="reset()">Reset</button></div>
+<style>
+dialog{border:1px solid #bacac0;border-radius:16px;background:#fcfbf6;color:#183e35;width:min(92vw,580px);max-height:90vh;padding:22px}
+dialog::backdrop{background:#102e2880}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+#fields label{display:grid;gap:4px;font-size:14px;min-width:0}
+#fields input,#fields select,#fields textarea{box-sizing:border-box;width:100%;min-width:0;padding:9px}
+#fields label:has(textarea){grid-column:1/-1}
+#error{color:#982f18}
+#commit{background:#215c50;color:white}
+aside,.node{overflow-wrap:anywhere}
+.node{overflow:auto}
+</style>
+<dialog id="editor" oncancel="if(busy)event.preventDefault()"><form id="editForm" autocomplete="off"><h2 id="editTitle"></h2><div id="fields"></div><p role="alert" id="error"></p><div class="bar"><button id="commit">Save changes</button><button type="button" onclick="if(!busy)$('editor').close()">Cancel</button></div></form></dialog>
+<main><div id="archiveTools" hidden><div class="bar"><button onclick="downloadData(JSON.stringify({version:revision,tree:current}),'atlas.private.json')">Download backup</button><button onclick="restore()">History &amp; restore</button><button onclick="refresh()">Check for updates</button></div></div><div class="bar"><button onclick="$('private').open=true;$('raw').focus()">Family data</button><input id="q" placeholder="Find a person or source" aria-label="Search"><select id="branch" aria-label="Branch"><option value="">All branches</option><option value="p">Paternal</option><option value="m">Maternal</option></select><select id="depth" aria-label="Generation"><option value="4">All generations</option><option value="3">Through great-grandparents</option><option value="2">Through grandparents</option><option value="1">Through parents</option></select><label><input id="layer" type="checkbox"> Research leads</label><label>Through <output id="yr"></output> <input type="range" min="1914" max="2026" value="2026" id="year"></label><button onclick="reset()">Reset</button></div>
 <article><section id="view"></section><aside id="side"></aside></article>
-<footer><details id="private"><summary>Family data · import and export</summary>The owner-only site loads family names after sign-in. Manual changes apply to this tab until reload. Keep exports private.<textarea id="raw" aria-label="Private overlay JSON"></textarea><button onclick="apply()">Load overlay</button> <button onclick="save()">Save overlay</button> <button onclick="exportData()">Export research JSON</button> <button onclick="ged()">GEDCOM · verified links</button> <button onclick="location.reload()">Restore defaults</button> <span id="status"></span></details>
+<footer><details id="private"><summary>Family data · import and export</summary>The owner-only site loads family names after sign-in. Use Edit profile for permanent changes. Legacy overlay import is offline only. Save overlay exports the original 13 names with current edits. Keep exports private.<textarea id="raw" aria-label="Private overlay JSON"></textarea><button onclick="apply()">Load overlay</button> <button onclick="save()">Save overlay</button> <button onclick="exportData()">Export research JSON</button> <button onclick="ged()">GEDCOM · original verified links</button> <button onclick="location.reload()">Reload</button> <span id="status"></span></details>
 No automatic network requests. External records open only when selected. Dates with no known year appear at the latest cutoff.</footer></main>
 <script>
 const sources={
@@ -64,8 +77,8 @@ let tab='Tree',focusId=3,zoom=1,overlay={}
 const name=i=>esc(overlay.names?.[i]||people[i][0])
 function filter(all,year,branch,depth){
  const ids=people.map((p,i)=>i).filter(i=>{
- let p=people[i],birth=i===0?overlay.year:({3:1935,4:1944,9:1914})[i]
- return (all||[1,3,4,9,10].includes(i))&&(!branch||!p[2]||p[2]===branch)&&p[1]<=depth&&(birth?birth<=year:year===2026)
+ let p=people[i],birth=current?Number(current.members[i].birth.slice(0,4)):i===0?overlay.year:({3:1935,4:1944,9:1914})[i]
+ return (all||[1,3,4,9,10].includes(i))&&(!branch||!p[2]||p[2]===branch)&&(depth===4||p[1]<=depth)&&(birth?birth<=year:year===2026)
  })
  return {ids,edges:links.filter(([a,b,s])=>ids.includes(a)&&ids.includes(b)&&(all||s==='verified'))}
 }
@@ -73,18 +86,23 @@ function validate(o){
  if(!o||!Array.isArray(o.names)||o.names.length!==people.length||o.names.some(n=>typeof n!=='string'||n.length>75)||!Number.isInteger(o.year)||o.year<1914||o.year>2026||!Object.hasOwn(places,o.city))throw Error('Use 13 names, a four-digit year and a listed city.')
  return o
 }
-function apply(){try{const input=JSON.parse($('raw').value);overlay=validate(input.overlay||input);$('status').textContent='Loaded privately';reset();$('layer').checked=true;focusId=0;render()}catch(e){$('status').textContent=e.message}}
+function apply(){try{if(current)throw Error("Use History & restore for full backups. Open the offline file for temporary overlays.");const input=JSON.parse($('raw').value);overlay=validate(input.overlay||input);$('status').textContent='Loaded privately';reset();$('layer').checked=true;focusId=0;render()}catch(e){$('status').textContent=e.message}}
 function downloadData(data,file){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
 }
 function exportData(){
  const persons=people.map(([label,generation,branch,s,bio],id)=>({id,label,localName:overlay.names?.[id],generation,branch,sourceIds:[...s],bio}))
- const relationships=links.map(([child,parent,status,s])=>({child,parent,status,sourceIds:[...s]}))
+ const relationships=current?current.edges:links.map(([child,parent,status,s])=>({child,parent,status,sourceIds:[...s]}))
  const records=[...events]
- if(overlay.names)records.push([overlay.year,0,overlay.city,'Reported birth','F'])
- downloadData(JSON.stringify({version:1,people:persons,relationships,events:records.map(([year,person,place,title,s])=>({year,person,place,title,sourceIds:[...s]})),places,sources,overlay},null,2),'archive.private.json')
+ if(overlay.names&&!current)records.push([overlay.year,0,overlay.city,'Reported birth','F'])
+ downloadData(JSON.stringify({version:1,tree:current,people:persons,relationships,events:records.map(([year,person,place,title,s])=>({year,person,place,title,sourceIds:[...s]})),places,sources,overlay},null,2),'archive.private.json')
 }
 function ged(){
+ // The curated export has historical citations and gender roles for these links only.
+ if(current&&![[1,3],[1,4],[4,9]].every(([child,parent])=>current.edges.some(e=>e.a===child&&e.b===parent&&e.type==='parent'&&e.status==='verified'))){
+  $('status').textContent='Published links have changed. Use the full JSON backup instead.'
+  return
+ }
  const out=['0 HEAD','1 SOUR FamilyAtlas','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','1 SUBM @S1@','0 @S1@ SUBM','1 NAME Private researcher']
  for(const id of [1,3,4,9]){
  const label=(overlay.names?.[id]||people[id][0]).replace(/[\/@\r\n]/g,' ')
@@ -94,51 +112,217 @@ function ged(){
  out.push('0 @F1@ FAM','1 HUSB @I3@','1 WIFE @I4@','1 CHIL @I1@','1 MARR','2 DATE 15 JAN 1970','2 PLAC Miami, Florida, USA','1 DIV','2 DATE 1973','1 NOTE Published parentage. Overlay names may contain family-supplied additions.','1 NOTE '+sources.A[3],'1 NOTE '+sources.T[3],'0 @F2@ FAM','1 HUSB @I9@','1 CHIL @I4@','1 NOTE '+sources.E[3],'1 NOTE '+sources.O[3],'0 TRLR')
  downloadData(out.join('\r\n')+'\r\n','corroborated.ged')
 }
-function save(){if(!overlay.names)return $('status').textContent='Load the overlay first';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(overlay)],{type:'application/json'}));a.download='family.private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function save(){if(!overlay.names)return $('status').textContent='Load the overlay first';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...overlay,names:overlay.names.slice(0,13)})],{type:'application/json'}));a.download='family.private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function reset(){ $('q').value=$('branch').value='';$('depth').value=4;$('year').value=2026;$('layer').checked=!!overlay.names;focusId=overlay.names?0:3;zoom=1;render()}
 function cite(s){return [...s].map(k=>sources[k][3]?'<a target="_blank" rel="noopener noreferrer" href="'+sources[k][3]+'">'+sources[k][0]+' ↗</a>':sources[k][0]).join(' · ')}
 function doc(k){let [title,meta,summary]=sources[k];return '<details><summary>'+title+'</summary><small>'+meta+'</small><p>'+summary+'</p>'+cite(k)+'</details>'}
-function pick(i){focusId=i;render();if(innerWidth<850)$('side').scrollIntoView()}
+function pick(i){if(current)$('q').value='';focusId=i;render();if(innerWidth<850)$('side').scrollIntoView()}
 
 function tree(ids,edges){
  if(!ids.length)return 'No matching people. Try Research leads or reset filters.'
- let levels=[0,1,2,3,4].map(g=>ids.filter(i=>people[i][1]===g)).filter(v=>v.length)
+ let levels=[...new Set(ids.map(i=>people[i][1]))].sort((a,b)=>a-b).map(g=>ids.filter(i=>people[i][1]===g)).filter(v=>v.length)
  let w=Math.max(440,...levels.map(a=>a.length*210)),h=levels.length*143,pos={}
  levels.forEach((v,j)=>v.forEach((i,k)=>pos[i]=[(k+.5)*w/v.length,55+j*143]))
- let lines=edges.map(([a,b,s])=>{
+ let lines=edges.map(([a,b,s,k,type])=>{
  let [x,y]=pos[a],[u,v]=pos[b]
+ if(y===v||type==='spouse'||type==='sibling'){
+ const color=type==='spouse'?'#9c4864':type==='sibling'?'#405d96':'#ad7a36'
+ return '<path d="M'+u+' '+(v+40)+' Q'+((u+x)/2)+' '+(Math.max(y,v)+95)+' '+x+' '+(y+40)+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(s==='verified'?'none':'6 5')+'"/>'
+ }
  return '<path d="M'+u+' '+(v-40)+' C'+u+' '+(v-71)+' '+x+' '+(y+71)+' '+x+' '+(y+40)+'" stroke="'+(s==='verified'?'#216555':'#ad7a36')+'" stroke-width="2" fill="none" stroke-dasharray="'+(s==='verified'?'none':'6 5')+'"/>'
  }).join('')
- let nodes=ids.map(i=>'<button class="node '+(i===focusId?'active':'')+'" style="left:'+(pos[i][0]-94)+'px;top:'+(pos[i][1]-40)+'px" onclick="pick('+i+')">'+name(i)+'<small>'+(['Root','Parent','Grandparent','Great-grandparent','2× great-grandparent'][people[i][1]])+' · '+people[i][3].split('').join(' ')+'</small></button>').join('')
- return '<div class="bar"><button onclick="zoom=Math.max(.5,zoom-.15);render()">−</button><button onclick="zoom=Math.min(2,zoom+.15);render()">+</button>Scroll to pan · Solid = verified · Dashed = research</div><div class="scroll"><div style="position:relative;zoom:'+zoom+';width:'+w+'px;height:'+h+'px"><svg width="'+w+'" height="'+h+'">'+lines+'</svg>'+nodes+'</div></div><p><small>Independent profiles stay unlinked until parentage is corroborated. Select Research leads for the full working tree. Search narrows the graph to matching names.</small></p>'
+ let nodes=ids.map(i=>'<button class="node '+(i===focusId?'active':'')+'" style="left:'+(pos[i][0]-94)+'px;top:'+(pos[i][1]-40)+'px" onclick="pick('+i+')">'+name(i)+'<small>'+(i===0?'Root':'Generation '+people[i][1])+' · '+people[i][3].split('').join(' ')+'</small></button>').join('')
+ return '<div class="bar"><button onclick="zoom=Math.max(.5,zoom-.15);render()">−</button><button onclick="zoom=Math.min(2,zoom+.15);render()">+</button>Scroll to pan · Solid = verified · Dashed = research · Rose = spouse · Blue = sibling</div><div class="scroll"><div style="position:relative;zoom:'+zoom+';width:'+w+'px;height:'+h+'px"><svg width="'+w+'" height="'+h+'">'+lines+'</svg>'+nodes+'</div></div><p><small>Independent profiles stay unlinked until parentage is corroborated. Select Research leads for the full working tree. Search narrows the graph to matching names.</small></p>'
 }
 function map(es){
  let p=([x,y])=>[(x+100)*5.5+25,(65-y)*4+20]
  const land="M202,495 210,498 217,499 215,501 210,501 207,500 205,501 200,502 194,502 190,501 184,500 178,498 172,496 164,491 169,492 177,495 184,496 187,494 189,492 194,490 198,491 198,491 200,492 202,495Z M253,484 257,486 256,488 248,489 246,487 241,489 238,487 245,485 250,486 253,484Z M850,334 851,339 853,341 852,343 851,344 849,342 848,343 849,346 849,348 847,348 847,352 845,356 842,362 839,370 837,375 834,380 830,381 825,382 822,381 817,380 816,378 815,374 813,371 813,368 814,365 816,365 816,363 819,360 820,358 818,356 817,353 817,350 819,347 819,345 822,345 825,344 827,343 830,343 833,341 837,338 839,336 838,335 841,335 844,332 844,330 846,328 847,330 849,332 850,334Z M240,240 235,240 234,240 236,239 236,237 239,236 240,237 240,240Z M214,207 213,208 209,208 205,208 205,207 206,206 210,206 213,206 214,207Z M152,209 150,209 147,209 144,207 145,206 147,206 148,206 152,206 155,207 156,208 152,209Z M176,201 181,201 181,200 186,200 189,202 190,201 191,203 194,203 194,204 197,204 199,206 197,207 195,206 192,206 190,206 189,207 187,207 186,206 185,207 182,210 181,209 181,208 177,207 174,207 171,207 168,208 165,207 166,205 171,206 175,206 177,205 175,204 175,202 171,201 172,200 176,201Z M137,189 139,190 144,190 146,191 151,193 154,195 156,195 159,196 159,197 163,197 167,199 166,200 163,200 159,201 155,200 147,201 151,198 149,197 145,197 143,196 142,194 139,194 134,193 132,192 125,191 123,190 125,189 120,189 116,191 114,191 113,192 110,193 108,192 111,191 112,190 114,189 117,188 121,188 123,187 127,188 132,188 137,189Z M149,185 147,185 146,183 144,182 145,179 147,179 149,183 149,185Z M147,174 141,174 141,173 143,173 147,173 147,174Z M152,174 151,176 150,176 150,174 147,172 147,172 152,174Z M765,137 761,139 762,140 762,140 756,142 754,141 752,140 755,139 755,139 756,138 760,139 765,137Z M705,137 708,139 713,138 717,139 717,139 720,139 719,140 711,140 711,140 704,139 705,137Z M660,127 658,130 659,131 658,134 654,132 651,132 643,130 644,127 651,128 656,127 660,127Z M626,115 629,118 628,123 626,123 623,124 621,123 621,118 620,116 623,116 626,115Z M628,111 626,114 623,114 622,111 623,109 627,108 628,111Z M225,94 229,94 234,94 231,96 229,96 222,94 221,93 223,92 225,94Z M235,84 232,84 225,82 220,81 222,80 229,81 235,83 235,84Z M266,77 263,81 266,79 270,80 268,82 273,83 275,82 281,83 279,86 283,85 284,87 285,90 283,93 281,94 277,93 278,89 277,89 270,92 267,92 271,90 266,89 260,90 249,90 248,88 252,87 249,86 254,83 260,77 263,75 268,73 270,74 269,75 266,77Z M538,71 528,73 520,73 525,69 522,64 529,61 533,59 538,59 544,62 541,65 542,67 538,71Z M645,58 641,61 636,59 635,57 643,56 645,58Z M558,45 553,50 558,49 564,49 563,53 558,56 564,56 569,62 573,62 576,67 578,68 584,69 584,72 581,73 583,75 578,77 571,77 561,78 559,77 555,79 550,79 546,80 543,79 551,75 556,74 548,74 546,72 552,71 549,69 550,66 558,66 559,64 555,62 548,61 547,60 549,58 547,57 544,59 544,55 541,53 543,49 547,45 552,46 558,45Z M139,31 137,33 134,33 133,32 133,32 135,30 138,31 139,31Z M125,29 118,31 114,31 113,30 117,28 125,28 125,29Z M107,17 108,19 110,19 114,20 120,21 126,22 126,24 131,24 134,25 130,26 121,25 118,24 112,26 105,28 103,25 95,26 100,24 101,21 103,17 107,17Z M495,14 494,17 500,19 493,23 477,25 472,26 465,25 450,24 455,22 443,20 453,20 453,18 441,18 445,15 453,14 462,17 470,15 477,16 486,14 495,14Z M158,11 152,12 150,10 153,7 158,7 162,8 162,10 161,10 158,11Z M49,4 46,5 38,4 34,4 26,2 31,1 35,-1 41,1 44,1 46,2 49,4Z M77,2 77,6 84,3 91,6 89,9 95,11 100,8 104,5 105,0 112,1 121,1 128,3 128,5 124,7 128,10 127,12 117,14 109,15 103,14 102,16 96,19 95,21 88,24 80,24 76,26 76,28 69,29 63,32 57,36 55,40 54,44 62,45 65,49 67,52 75,51 85,53 91,54 95,56 102,57 107,59 117,59 122,59 122,63 123,67 127,71 135,75 140,74 143,70 140,63 136,61 145,59 151,57 154,54 154,51 150,48 143,45 150,41 147,37 145,31 149,30 159,31 164,31 169,30 174,32 181,34 182,35 192,36 192,39 194,44 199,45 203,47 211,45 216,41 220,39 224,42 231,47 237,52 235,55 242,57 247,59 256,60 260,61 262,65 266,65 268,67 269,71 265,73 261,74 252,76 245,79 236,80 224,79 216,79 210,79 205,82 198,84 190,89 184,93 189,92 197,87 209,83 217,83 222,85 217,88 219,92 220,95 228,97 237,96 242,92 243,95 246,96 239,99 227,101 222,103 215,106 211,106 211,102 221,99 212,99 206,99 207,101 201,103 195,104 189,105 186,108 186,109 185,111 187,113 190,113 189,111 191,112 190,113 186,114 184,114 180,115 177,115 174,115 170,116 178,116 179,116 172,117 168,117 168,117 167,118 168,118 167,121 163,124 163,123 161,123 160,122 161,124 162,125 162,126 160,128 157,131 157,131 159,128 156,127 155,123 154,125 155,128 152,127 155,128 156,132 157,132 158,134 158,138 155,141 149,142 146,144 143,145 140,146 139,147 133,150 130,152 128,154 127,157 128,160 130,163 132,166 132,168 135,172 135,175 134,177 133,179 131,180 129,179 128,177 126,177 123,173 120,170 119,168 120,166 119,164 115,160 112,160 107,161 106,161 103,159 100,158 94,159 89,158 85,159 82,159 83,160 83,162 84,163 83,163 81,163 79,164 75,163 71,161 66,162 62,161 59,161 54,162 49,165 44,167 41,169 39,170 39,173 40,175 41,177 41,177 41,177 39,180 38,183 37,188 37,190 38,192 39,194 40,197 44,200 45,203 48,205 53,206 56,207 60,206 65,206 69,205 72,204 76,203 77,201 78,197 78,196 82,195 88,194 93,194 96,194 98,195 97,197 94,199 93,201 94,202 93,204 92,207 91,206 89,206 89,207 90,207 90,208 89,209 90,210 89,211 90,212 89,214 88,215 87,215 86,216 88,217 88,217 90,217 90,217 92,217 93,216 94,217 94,217 97,217 100,217 101,216 102,216 104,216 105,216 106,216 108,216 110,217 111,217 113,217 114,218 116,219 118,220 117,220 117,221 117,223 116,224 116,226 115,227 116,229 116,230 115,231 115,232 115,233 114,235 114,236 115,236 116,238 118,240 121,242 123,243 123,244 125,244 126,244 127,245 130,245 132,244 135,243 137,242 140,242 140,242 143,242 146,243 147,244 150,245 152,245 157,243 159,242 159,241 160,238 163,236 166,236 167,235 171,235 176,233 178,232 180,230 182,230 184,232 183,233 183,234 179,234 181,236 181,238 179,241 181,244 183,243 184,241 183,239 182,236 189,234 188,233 190,231 192,234 196,234 200,236 200,238 205,238 211,237 214,239 218,240 221,238 221,237 228,237 235,237 230,238 232,240 236,241 240,242 241,246 244,246 246,247 250,248 253,251 253,253 256,253 259,255 261,256 267,257 268,256 272,256 278,257 280,257 284,258 290,262 291,263 293,263 294,265 297,272 300,273 300,276 296,279 298,280 308,281 308,285 312,282 319,284 328,286 331,289 330,291 336,290 347,292 355,291 363,295 370,299 375,300 379,301 381,302 383,307 384,309 382,316 379,319 371,324 368,329 364,332 362,332 361,335 361,343 360,349 359,351 357,353 356,358 351,364 350,368 345,369 344,372 338,372 329,373 326,375 319,376 313,380 308,384 307,386 308,389 307,393 306,395 302,397 296,404 291,407 288,409 285,413 281,415 279,418 273,420 269,419 266,419 261,418 257,418 254,416 253,418 260,421 260,424 263,426 263,428 257,433 249,435 238,436 232,435 233,438 232,441 233,443 230,444 224,445 219,443 217,444 218,448 221,449 224,448 226,450 221,451 216,454 216,458 214,460 209,460 205,462 203,465 209,468 214,469 212,473 206,475 202,479 197,481 195,483 197,487 200,489 198,489 193,489 190,490 185,492 184,495 182,495 176,494 170,491 163,489 161,487 163,484 160,482 159,475 161,471 167,468 159,467 164,463 166,456 172,458 175,450 171,448 170,453 166,453 168,447 170,440 172,437 171,433 170,429 173,428 176,422 180,416 182,410 181,404 182,400 182,395 185,391 186,383 188,375 189,366 189,359 188,353 182,351 182,349 171,345 161,341 157,339 155,335 156,334 151,329 145,322 140,314 138,312 136,309 132,306 128,305 130,303 127,299 129,296 133,294 136,291 135,289 133,291 130,289 131,288 130,284 132,284 133,281 135,279 135,277 138,276 141,274 141,273 143,273 142,271 144,269 146,269 149,267 151,265 149,264 150,261 149,258 150,257 149,253 147,251 145,250 144,248 145,247 144,246 143,245 140,244 137,244 136,246 134,247 133,247 132,248 135,250 133,250 133,251 130,251 129,249 128,249 127,249 126,248 123,247 122,247 119,247 119,248 119,247 116,246 115,245 115,245 115,244 113,243 111,242 109,242 109,240 108,240 108,241 107,242 106,241 104,240 103,239 103,238 104,237 102,236 104,236 102,234 99,233 98,231 96,230 93,228 93,228 94,228 95,228 94,227 92,226 92,227 88,227 86,227 84,226 81,226 79,225 77,224 73,224 71,223 68,222 62,218 59,216 54,215 51,215 47,217 44,217 40,216 36,216 31,214 27,213 20,211 16,209 14,208 11,208 6,207 3,205 -2,203 -5,200 -7,198 -5,198 -5,197 -4,196 -4,194 -6,193 -6,191 -8,189 -13,185 -19,182 -21,179 -26,178 -27,177 -26,174 -29,173 -32,171 -34,169 -36,168 -40,166 -42,164 -42,163 -45,160 -47,157 -47,155 -51,154 -53,154 -56,153 -57,154 -56,156 -56,159 -54,161 -50,164 -49,165 -48,165 -47,166 -46,166 -45,169 -44,170 -42,171 -39,173 -37,177 -35,179 -34,181 -34,183 -31,183 -29,185 -27,187 -27,187 -29,189 -30,189 -32,186 -35,184 -39,182 -42,181 -42,178 -43,176 -45,175 -49,173 -50,173 -51,172 -55,171 -58,169 -57,169 -55,169 -53,168 -53,166 -57,163 -60,162 -62,159 -64,157 -67,153 -69,150 -70,148 -74,146 -76,145 -77,144 -80,144 -82,143 -87,142 -88,142 -89,139 -94,135 -99,130 -99,129 -101,128 -105,124 -106,121 -109,119 -108,115 -108,112 -110,109 -108,105 -106,98 -107,93 -109,89 -111,87 -110,86 -102,88 -99,92 -98,91 -99,87 -101,84 -101,84 -112,80 -116,78 -126,77 -129,73 -128,71 -135,69 -136,66 -143,63 -143,61 -146,59 -151,58 -152,55 -159,51 -162,48 -168,47 -176,47 -183,46 -194,42 -200,41 -209,40 -217,40 -228,38 -234,36 -240,37 -239,40 -242,40 -249,41 -253,43 -259,43 -260,41 -258,37 -252,36 -253,35 -260,37 -264,40 -272,43 -268,45 -273,47 -279,49 -285,50 -286,52 -295,54 -296,56 -303,58 -307,57 -312,59 -317,60 -322,61 -331,62 -332,62 -326,60 -321,59 -315,56 -308,56 -305,54 -298,52 -297,51 -292,50 -292,47 -289,44 -295,46 -297,45 -300,46 -303,44 -305,46 -307,44 -312,45 -316,45 -316,43 -315,41 -319,40 -326,41 -331,39 -334,38 -334,36 -339,34 -337,32 -332,29 -330,27 -326,27 -322,28 -317,26 -313,26 -309,25 -310,23 -313,22 -309,21 -313,21 -318,22 -320,23 -325,22 -332,22 -340,21 -343,20 -350,17 -342,16 -330,14 -325,14 -326,16 -314,16 -319,13 -325,12 -329,10 -335,8 -342,7 -339,4 -329,4 -322,3 -321,1 -315,-1 -310,-2 -300,-4 -295,-3 -286,-5 -278,-5 -274,-3 -271,-4 -262,-3 -262,-2 -254,-2 -248,-2 -237,-1 -226,0 -222,0 -215,-1 -206,1 -200,1 -190,2 -182,4 -176,4 -171,3 -164,1 -156,2 -148,0 -139,-1 -135,1 -131,0 -130,-2 -126,-2 -117,2 -109,-1 -109,2 -102,2 -100,1 -93,1 -85,2 -72,4 -64,5 -59,4 -51,6 -59,8 -49,9 -34,9 -30,8 -24,10 -18,8 -23,7 -20,5 -13,5 -9,5 -4,6 1,8 7,8 17,9 26,9 34,9 33,6 38,6 46,7 46,11 50,8 54,8 57,4 51,1 44,0 45,-5 51,-8 59,-7 64,-5 72,-1 67,1 77,2Z M-53,-12 -56,-11 -43,-12 -36,-10 -30,-12 -25,-11 -20,-7 -17,-8 -21,-12 -16,-13 -11,-12 -5,-11 -1,-7 0,-4 10,-2 20,0 19,2 10,2 13,4 12,5 2,4 -8,3 -14,4 -24,5 -41,6 -48,6 -51,4 -59,3 -64,3 -70,0 -67,0 -58,-1 -50,-1 -43,-1 -54,-2 -66,-2 -73,-2 -76,-4 -64,-5 -72,-5 -82,-6 -77,-9 -73,-11 -59,-13 -53,-12Z M99,-13 103,-10 108,-13 122,-15 132,-11 131,-8 142,-9 147,-11 159,-9 167,-7 167,-5 178,-6 183,-4 197,-2 201,0 207,3 197,5 210,8 218,9 226,12 235,13 233,15 223,20 217,18 208,14 201,15 200,17 206,20 213,21 216,22 219,26 217,29 210,28 197,25 204,28 210,31 211,32 196,31 184,28 178,26 180,25 171,23 163,21 163,22 148,23 143,22 147,19 157,19 168,18 166,17 168,15 175,11 174,9 172,8 163,6 152,4 156,3 150,1 145,1 141,-1 138,1 128,1 108,0 96,-1 87,-2 83,-3 88,-5 81,-5 79,-9 83,-13 89,-14 103,-15 99,-13Z M1163,-28 1165,-26 1170,-27 1186,-27 1198,-25 1203,-23 1201,-21 1195,-20 1181,-18 1177,-17 1184,-16 1192,-15 1197,-16 1199,-13 1202,-14 1211,-15 1228,-14 1230,-12 1253,-12 1253,-15 1265,-14 1273,-14 1282,-12 1285,-10 1282,-8 1288,-5 1297,-3 1302,-7 1311,-6 1321,-7 1331,-5 1335,-7 1344,-6 1340,-10 1348,-11 1397,-9 1402,-6 1416,-3 1439,-4 1449,-3 1454,-2 1453,1 1460,2 1468,1 1477,1 1488,2 1498,2 1508,5 1514,4 1510,1 1512,0 1530,1 1541,0 1557,2 1565,4 1565,20 1565,20 1558,22 1551,22 1556,24 1559,27 1562,28 1562,30 1561,31 1551,30 1535,33 1530,33 1522,36 1514,39 1512,40 1504,38 1490,41 1487,39 1482,41 1474,41 1473,43 1466,47 1466,49 1473,50 1472,55 1467,56 1464,59 1467,61 1457,63 1455,67 1447,68 1445,72 1437,76 1435,73 1433,67 1430,58 1433,53 1437,51 1437,49 1446,48 1456,43 1465,39 1475,35 1480,30 1473,30 1470,33 1456,38 1451,33 1437,34 1423,41 1428,43 1415,44 1407,45 1407,42 1399,41 1392,43 1375,43 1357,44 1339,52 1318,61 1327,62 1330,64 1335,65 1338,63 1344,63 1352,68 1353,71 1348,75 1348,80 1345,86 1337,92 1335,95 1328,99 1320,104 1317,106 1309,109 1306,109 1303,107 1295,110 1294,111 1292,111 1290,112 1288,114 1288,116 1286,117 1285,118 1282,119 1279,120 1276,121 1276,123 1276,123 1278,124 1281,126 1286,130 1287,133 1287,137 1285,140 1280,140 1276,142 1271,142 1270,140 1271,137 1269,133 1273,132 1269,129 1266,128 1266,129 1264,129 1264,129 1262,128 1261,128 1262,126 1264,125 1263,125 1265,122 1264,122 1261,121 1258,120 1251,121 1247,123 1241,124 1244,123 1243,121 1247,118 1244,116 1239,118 1233,120 1230,123 1224,123 1221,125 1224,128 1229,128 1229,130 1233,131 1240,129 1244,130 1248,130 1249,132 1241,133 1239,136 1233,138 1230,140 1236,143 1238,146 1242,150 1245,153 1245,156 1242,157 1243,159 1247,161 1246,164 1244,167 1241,167 1237,172 1233,177 1228,182 1220,186 1212,189 1206,189 1203,191 1201,190 1198,192 1190,194 1184,194 1182,199 1179,199 1178,196 1179,194 1172,193 1169,194 1162,197 1157,201 1156,204 1160,208 1165,213 1170,216 1174,219 1176,226 1176,233 1171,236 1165,239 1160,242 1153,246 1151,243 1153,240 1149,238 1144,237 1142,235 1139,231 1134,229 1130,229 1130,226 1126,226 1125,231 1122,237 1120,240 1121,243 1124,243 1127,247 1128,250 1131,253 1134,253 1137,255 1138,255 1141,258 1144,261 1144,263 1143,265 1144,266 1144,269 1146,270 1148,273 1148,275 1144,275 1139,272 1133,269 1132,267 1129,264 1128,261 1126,259 1127,256 1125,254 1123,253 1122,251 1119,248 1117,246 1116,249 1115,247 1115,244 1117,240 1117,237 1118,234 1116,232 1117,228 1115,225 1113,221 1112,216 1109,212 1106,214 1100,217 1096,217 1093,216 1095,211 1094,207 1089,203 1090,201 1087,201 1083,197 1081,195 1081,193 1080,191 1078,189 1073,189 1073,190 1072,193 1069,192 1068,193 1067,192 1065,192 1064,193 1060,193 1053,194 1054,197 1051,199 1043,202 1037,207 1033,209 1027,212 1027,214 1024,215 1019,216 1017,216 1015,219 1016,225 1017,228 1014,232 1014,239 1011,239 1009,242 1011,243 1006,244 1004,247 1001,248 996,244 994,239 992,235 990,233 987,229 985,224 984,222 979,216 977,208 976,203 976,198 974,195 966,197 963,196 955,192 958,190 956,189 950,185 946,184 944,181 940,178 930,179 921,179 913,180 903,178 897,178 891,177 888,172 886,171 881,172 876,174 869,173 864,170 858,169 855,165 851,159 848,160 844,159 842,160 839,160 840,162 840,163 841,166 843,169 846,170 847,172 851,173 851,175 851,176 851,178 853,179 854,180 854,181 854,178 856,176 857,176 859,177 859,179 858,181 859,183 860,183 860,184 864,183 869,183 872,184 876,181 880,178 883,176 885,174 886,175 885,176 884,177 885,180 888,183 891,184 895,185 898,186 900,188 902,189 904,190 904,191 902,193 901,194 899,196 897,198 894,198 893,199 892,201 893,204 892,204 890,204 886,206 886,208 885,208 881,208 879,209 879,211 876,212 873,212 870,213 867,213 863,214 862,216 862,218 856,219 848,221 843,224 840,224 839,224 835,226 832,226 827,227 826,227 825,228 823,228 822,229 820,229 818,230 814,229 813,227 813,225 812,224 811,221 809,219 810,219 810,217 811,216 810,215 810,213 808,212 807,210 805,209 802,205 800,202 796,199 794,199 790,195 790,192 790,190 787,185 784,184 781,183 779,181 780,180 778,178 777,177 774,174 771,170 768,168 765,168 766,166 767,164 767,163 767,162 766,164 764,167 763,169 762,169 760,168 757,166 753,161 753,161 755,165 758,169 763,175 765,178 766,180 771,184 770,185 770,188 777,191 778,192 780,196 778,197 779,201 781,206 783,207 786,208 789,213 791,216 794,218 801,222 805,224 808,227 809,228 812,229 813,230 813,232 810,233 812,234 814,235 815,237 818,238 820,238 826,237 832,237 836,235 839,235 841,234 844,234 846,234 849,234 851,233 854,232 856,232 856,233 856,235 856,237 855,239 853,243 850,248 847,253 842,259 838,263 831,269 826,272 817,276 812,279 806,284 805,286 804,287 800,288 799,290 796,290 796,293 794,295 793,297 791,299 788,304 788,306 792,307 792,308 791,311 791,312 791,314 792,316 795,320 797,321 798,323 797,327 798,331 798,337 799,339 798,342 795,344 792,347 787,348 781,350 775,355 772,355 769,358 766,359 766,362 768,365 770,367 770,369 771,368 770,372 770,374 771,375 770,376 768,378 763,379 757,381 754,383 755,385 756,385 756,387 754,390 754,393 752,395 748,397 747,398 745,400 743,402 740,405 734,409 730,411 726,413 720,414 718,415 717,416 713,415 711,416 705,415 701,416 699,415 693,417 689,418 685,419 683,419 681,418 679,418 676,416 676,417 675,415 675,413 674,410 675,410 675,407 672,403 669,400 669,400 665,394 661,391 659,388 657,384 656,382 654,375 654,371 653,368 651,367 648,363 646,359 644,356 640,352 640,349 639,347 640,343 642,340 642,338 644,334 645,333 648,330 650,328 651,325 650,323 649,321 647,319 646,317 646,316 648,314 646,310 645,308 642,305 643,304 642,303 641,300 636,296 630,292 627,289 623,284 624,283 625,282 626,279 627,276 626,275 628,271 629,268 627,265 624,264 623,263 622,262 622,261 616,262 614,262 612,263 607,263 604,260 603,258 599,255 595,255 590,255 585,255 581,256 572,259 569,260 564,261 559,260 557,260 553,259 549,259 543,260 539,261 534,263 533,263 531,263 525,261 520,258 516,255 512,253 511,253 507,251 504,249 503,247 502,244 500,242 498,240 496,240 495,239 494,237 493,236 492,236 489,234 487,234 485,233 485,232 484,231 483,230 482,227 483,226 481,223 478,221 480,220 483,218 484,215 484,213 486,211 486,208 486,204 485,202 485,200 484,198 481,196 481,194 482,192 484,191 486,189 485,188 487,185 490,183 492,182 493,180 494,177 496,175 499,174 503,169 506,168 511,167 515,165 518,164 522,160 521,155 523,152 524,150 527,147 533,145 537,144 541,139 542,137 546,137 550,139 555,138 561,139 563,139 568,137 574,136 578,135 583,134 592,133 601,133 604,133 609,132 615,132 618,132 621,132 627,131 631,131 631,133 636,132 636,132 633,134 633,136 635,137 634,141 631,143 632,145 635,145 636,147 638,147 645,149 647,148 652,149 659,151 661,154 666,155 674,157 680,159 683,158 685,156 684,153 686,151 690,149 693,149 701,149 703,151 705,151 707,152 712,152 713,154 721,154 726,155 731,156 734,157 738,155 741,154 745,154 749,154 751,156 752,155 756,156 761,156 763,155 765,154 765,154 766,152 767,149 768,148 768,148 770,144 773,142 773,141 772,138 774,137 772,135 774,133 771,134 766,133 762,135 754,136 749,133 743,133 742,135 738,135 733,133 727,133 724,129 720,127 722,124 719,122 725,118 734,118 736,115 746,116 753,113 759,112 768,112 778,115 786,116 792,116 797,116 804,114 804,112 803,109 800,108 797,107 795,106 788,103 781,101 777,99 781,98 785,95 782,93 790,92 790,91 785,92 781,92 777,93 772,93 767,95 768,97 770,98 776,98 775,100 769,100 761,103 758,102 760,100 753,99 754,98 760,97 758,96 750,95 749,93 744,94 742,96 738,99 738,100 735,101 734,100 732,105 729,107 727,110 729,112 730,114 734,115 733,116 727,116 725,117 720,119 718,118 718,117 715,117 712,116 705,117 709,119 706,120 703,120 700,118 699,119 701,121 703,123 701,124 704,126 707,127 707,129 702,128 704,130 700,131 702,134 699,134 694,133 692,129 691,127 689,125 686,123 686,121 685,121 685,120 682,119 681,117 682,114 682,113 682,112 680,112 679,111 676,110 671,109 668,107 663,106 658,103 660,103 657,101 657,100 653,99 652,101 650,99 650,98 650,98 652,98 647,97 643,98 643,100 642,102 644,104 649,106 652,109 658,112 663,112 664,113 662,114 667,115 671,116 676,119 677,119 676,121 673,119 668,118 665,121 669,122 669,124 666,125 664,128 661,128 661,127 662,125 664,124 661,122 660,120 657,119 656,118 652,117 650,115 646,115 642,113 637,111 633,108 631,104 628,104 624,103 621,103 618,105 616,105 611,107 600,106 592,108 591,110 592,112 587,115 579,116 579,117 576,120 573,123 576,125 572,127 571,129 567,130 563,133 556,133 551,133 548,135 545,136 543,136 541,135 539,132 534,132 532,133 529,132 526,133 527,129 526,127 524,127 523,125 523,122 525,121 526,119 527,117 527,115 526,114 525,112 526,110 523,108 531,105 538,106 545,106 551,106 556,106 565,106 567,104 568,96 563,92 559,90 550,88 550,85 557,84 566,85 564,81 570,83 582,79 584,76 589,75 593,75 596,74 601,68 608,66 613,66 614,65 619,65 620,66 623,64 622,62 622,60 620,58 619,54 620,53 622,52 627,51 629,50 633,49 633,51 631,52 632,54 635,54 634,56 632,55 628,58 630,60 630,62 635,63 635,64 641,63 644,62 650,64 653,65 656,64 665,62 672,61 677,61 678,62 683,62 684,61 692,59 691,56 691,53 694,50 699,49 703,52 708,52 709,49 709,46 707,47 704,46 703,43 710,42 717,42 723,42 729,42 735,40 729,38 719,38 710,40 701,41 698,38 692,37 693,33 691,30 693,27 698,25 711,20 715,20 714,18 706,16 697,17 692,20 693,22 684,26 673,29 669,35 673,37 678,40 673,44 668,45 665,52 662,56 656,55 653,58 646,59 644,55 640,50 636,45 632,42 621,47 614,48 606,46 604,41 602,32 608,30 622,26 633,22 643,16 656,9 665,6 681,1 693,-1 702,-1 710,-4 720,-4 730,-5 747,-2 740,-1 746,2 752,0 761,3 776,4 797,8 801,10 801,13 795,15 786,16 762,13 758,13 766,16 767,22 774,24 779,25 779,23 776,21 779,19 793,22 797,21 794,18 807,14 812,14 817,16 820,13 815,11 818,8 814,6 829,7 833,9 826,10 826,12 830,13 838,12 840,10 851,8 870,5 875,5 869,7 876,8 880,6 890,6 898,4 905,7 911,4 905,2 908,1 924,2 932,3 952,8 955,6 950,3 950,3 943,2 945,0 942,-3 942,-4 952,-8 956,-11 960,-12 974,-11 975,-9 970,-6 974,-4 975,-2 974,4 980,6 978,9 967,15 973,15 976,14 982,13 983,11 988,9 985,7 987,4 981,4 980,1 984,-3 977,-6 987,-8 986,-11 988,-11 991,-9 989,-5 995,-5 992,-7 1002,-9 1013,-9 1023,-7 1018,-10 1018,-15 1027,-15 1041,-15 1053,-16 1048,-18 1054,-20 1061,-21 1071,-23 1086,-23 1088,-24 1102,-25 1107,-24 1119,-26 1129,-26 1131,-27 1136,-29 1149,-31 1158,-29 1151,-29 1163,-28Z M426,-54 460,-51 450,-49 429,-49 400,-49 402,-48 422,-49 438,-47 449,-48 454,-47 448,-45 462,-46 488,-48 505,-47 508,-45 485,-42 482,-41 465,-41 477,-41 471,-38 467,-35 467,-31 473,-28 465,-28 456,-27 466,-24 467,-21 461,-21 468,-17 456,-17 463,-15 461,-14 453,-13 445,-13 452,-11 452,-9 441,-10 439,-9 446,-8 453,-6 455,-3 446,-2 441,-3 435,-6 436,-3 430,-1 444,-1 452,-1 437,3 422,6 406,7 400,8 395,9 387,13 375,16 371,16 364,17 356,18 351,21 351,23 348,26 339,29 342,32 339,36 336,40 329,40 321,37 310,37 304,34 301,30 291,25 288,23 287,19 280,16 282,13 278,11 284,7 292,5 294,3 295,0 289,2 286,2 281,3 274,2 274,-1 276,-3 281,-3 292,-2 283,-5 278,-6 273,-6 268,-7 274,-10 271,-12 266,-15 260,-19 253,-20 253,-22 238,-24 226,-25 212,-25 198,-24 192,-26 182,-28 197,-29 208,-30 184,-31 172,-32 173,-34 193,-36 214,-38 216,-39 201,-40 206,-42 225,-45 233,-45 230,-47 243,-48 260,-49 277,-49 283,-48 298,-50 311,-48 319,-48 330,-47 317,-49 318,-51 336,-53 356,-53 363,-54 382,-55 426,-54Z"
- let pins=[...new Set(es.map(e=>e[2]).filter(Boolean))].map(c=>{let [x,y]=p(places[c]);return '<g style="cursor:pointer" onclick="pick('+es.find(e=>e[2]===c)[1]+')"><circle cx="'+x+'" cy="'+y+'" r="6" fill="#a16b37"/><text x="'+(x+10)+'" y="'+(y+(c==='Bayamo'?8:c==='Miami'?-6:4))+'">'+c+'</text></g>'}).join('')
+ let pins=[...new Set(es.map(e=>e[2]).filter(c=>Object.hasOwn(places,c)))].map(c=>{let [x,y]=p(places[c]);return '<g style="cursor:pointer" onclick="pick('+es.find(e=>e[2]===c)[1]+')"><circle cx="'+x+'" cy="'+y+'" r="6" fill="#a16b37"/><text x="'+(x+10)+'" y="'+(y+(c==='Bayamo'?8:c==='Miami'?-6:4))+'">'+c+'</text></g>'}).join('')
  return '<svg viewBox="0 0 850 520" width="100%" style="background:#edf2ef">'+'<path fill="#d2dfcb" stroke="#99ad99" stroke-width=".65" d="'+land+'"/>'+pins+'</svg><small>Land · public domain Natural Earth, 1:110m. Approximate city locations. Correspondence can place a letter without placing its author. Country-only movements appear in the list.</small>'
 }
-async function start(){
- if(location.protocol!=='https:')return
- const message=$('welcome')
- message.textContent='Opening your private family archive…'
- try{
- const response=await fetch('/api/family',{cache:'no-store',credentials:'same-origin',redirect:'error'})
- if(!response.ok)throw Error()
- const family=validate(await response.json())
- if(!overlay.names){overlay=family;reset()}
- message.textContent='Private family tree · 13 profiles across five generations · Dashed links need further evidence'
- }catch{message.textContent='Private data unavailable. Sign in again or use Family data to load a local copy.'}
+// Begin shared validation
+function validateTree(tree){
+ function check(ok,msg='Invalid family record'){if(!ok)throw Error(msg)}
+ const text=(x,n)=>typeof x==='string' && x.length<=n && !x.includes('\0')
+ const date=x=>text(x,10)&&(!x||/^[1-9]\d{3}(-\d\d-\d\d)?$/.test(x)&&
+   (x.length===4||new Date(x).toISOString().slice(0,10)===x))
+ function evidence(item){
+  check(['family','verified','possible','probable'].includes(item.status)&&text(item.source,500))
+ }
+ const exact=(obj,keys)=>check(Object.keys(obj).sort().join(' ')===keys)
+ exact(tree,'edges members')
+ const {members,edges}=tree
+ check(Array.isArray(members)&&members.length>=13&&members.length<=500&&Array.isArray(edges)&&edges.length<=1500)
+ for(const m of members){
+  exact(m,'birth birthplace branch death deathplace generation name notes source status')
+  check(text(m.name,120)&&m.name.trim()&&text(m.notes,4000)&&text(m.birthplace,150)&&text(m.deathplace,150))
+  check(date(m.birth)&&date(m.death)&&(!m.birth||!m.death||m.birth.slice(0,Math.min(m.birth.length,m.death.length))<=m.death.slice(0,Math.min(m.birth.length,m.death.length))),'Check the dates. Use YYYY or YYYY-MM-DD.')
+  check(Number.isInteger(m.generation)&&Math.abs(m.generation)<=100&&['','p','m'].includes(m.branch))
+  evidence(m)
+ }
+ const parents=members.map(()=>[]),seen=new Set()
+ for(const e of edges){
+  exact(e,'a b source status type')
+  const {a,b,type}=e
+  check([a,b].every(i=>Number.isInteger(i)&&i>=0&&i<members.length)&&a!==b&&['parent','spouse','sibling'].includes(type))
+  const key=[Math.min(a,b),Math.max(a,b),type].join('/')
+  check(!seen.has(key),'Duplicate relationship')
+  seen.add(key)
+  evidence(e)
+  if(type==='parent')parents[a].push(b)
+ }
+ const path=new Set(),done=new Set()
+ function visit(i){
+  check(!path.has(i),'A person cannot be their own ancestor.')
+  if(done.has(i))return
+  path.add(i)
+  parents[i].forEach(visit)
+  path.delete(i)
+  done.add(i)
+ }
+ members.forEach((_,i)=>visit(i))
+ return tree
 }
+// End shared validation
+let current=null, revision=-1, seed=null, busy=false, loading=false
+const original=people.slice(), baseLinks=links.slice()
+const blank=()=>({name:'',birth:'',death:'',birthplace:'',deathplace:'',notes:'',source:'',status:'family',generation:0,branch:''})
+function initial(){
+ const members=original.map(([label,generation,branch,s],i)=>({
+  ...blank(),name:seed.names[i]||label,generation,branch,source:s,
+  birth: i===0?String(seed.year):({3:'1935-12-20',9:'1914-01-11'})[i]||'',
+  birthplace:i===0?seed.city:({3:'Bârlad',9:'Santiago'})[i]||'',
+  death:({3:'2009-08-11',9:'1998'})[i]||'',deathplace:({3:'Madrid',9:'Miami'})[i]||''
+ }))
+ return {members,edges:baseLinks.map(([a,b,status,source])=>({a,b,status,source,type:'parent'}))}
+}
+function install(data,id=0){
+ const model=validateTree(data.tree||initial())
+ current=model
+ revision=data.version
+ people.splice(0,people.length,...model.members.map((m,i)=>[original[i]?.[0]||m.name,m.generation,m.branch,original[i]?.[3]||'',original[i]?.[4]||'']))
+ links.splice(0,links.length,...model.edges.map(e=>[e.a,e.b,e.status,baseLinks.find(l=>l[0]===e.a&&l[1]===e.b&&e.type==='parent')?.[3]||'',e.type,e.source]))
+ overlay={...seed,names:model.members.map(m=>m.name)}
+ $('welcome').textContent='Private family · '+people.length+' profiles · Revision '+revision
+ $('archiveTools').hidden=false
+ reset()
+ focusId=people[id]?id:0
+ render()
+}
+async function request(path,options={}){
+ const res=await fetch(path,{credentials:'same-origin',cache:'no-store',redirect:'error',...options})
+ if(!res.ok)throw Error(res.status===409?'Another device saved changes. Copy your draft, close and refresh before retrying.':'Request failed ('+res.status+'). Check your sign-in and connection.')
+ return res.json()
+}
+async function refresh(){
+ if(loading||busy||$('editor').open||location.protocol!=='https:')return
+ loading=true
+ try{
+  if(!seed){const data=await request('/api/family');seed=validate(data)}
+  const data=await request('/api/tree')
+  if(!$('editor').open&&!busy&&data.version>revision)install(data,revision<0?0:focusId)
+  if(current)$('welcome').textContent='Private family · '+people.length+' profiles · Revision '+revision
+ }catch{
+  if(seed&&!current){overlay=seed;reset()}
+  $('welcome').textContent='Could not sync. Refresh before editing.'
+ }finally{loading=false}
+}
+const statusOptions=['family','verified','possible','probable']
+const roles=['parent','child','spouse','sibling']
+function select(label,key,choices,value){
+ return '<label>'+label+'<select name="'+key+'">'+choices.map(([v,t])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+}
+const choices=items=>items.map(x=>[x,x])
+const field=(label,key,value='',max=150)=>'<label>'+label+'<input autocomplete="off" name="'+key+'" maxlength="'+max+'" value="'+esc(value).replaceAll('"','&quot;')+'"></label>'
+function edge(a,b,type,status,source){
+ return type==='child'?{a:b,b:a,type:'parent',status,source}:{a,b,type,status,source}
+}
+function connect(i,index=-1){
+ const link=current.edges[index]
+ const other=link&&(link.a===i?link.b:link.a)
+ const role=link?.type==='parent'&&link.b===i?'child':link?.type||'parent'
+ dialog('Relationship · '+name(i),
+ select('Their role','role',choices(roles),role)+
+ select('Relative','other',current.members.map((m,j)=>[j,m.name+' · #'+(j+1)]).filter(([j])=>j!==i),other)+
+ select('Status','status',choices(statusOptions),link?.status)+field('Source','source',link?.source,500)+
+ (link?'<label><input type="checkbox" name="remove"> Remove this link</label>':''),f=>{
+ const next=structuredClone(current)
+ if(link)next.edges.splice(index,1)
+ if(!f.remove)next.edges.push(edge(i,+f.other,f.role,f.status,f.source))
+ return [next,i]
+ })
+}
+function edit(i,adding=false){
+ const anchor=current.members[i]
+ const m=adding?{...blank(),generation:anchor.generation+1,branch:anchor.branch}:anchor
+ dialog(adding?'Add relative of '+name(i):'Edit profile',
+ (adding?select('Relationship to selected person','role',choices(roles),'parent'):'')+
+ field('Full name','name',m.name,120)+field('Birth · YYYY or YYYY-MM-DD','birth',m.birth,10)+field('Birthplace','birthplace',m.birthplace)+
+ field('Death · YYYY or YYYY-MM-DD','death',m.death,10)+field('Place of death','deathplace',m.deathplace)+
+ '<label>Generation · root 0, parents +1, children −1<input type="number" min="-100" max="100" required name="generation" value="'+m.generation+'"></label>'+
+ select('Branch','branch',[['','Both / unknown'],['p','Paternal'],['m','Maternal']],m.branch)+
+ select(adding?'Profile and link status':'Profile status','status',choices(statusOptions),m.status)+field('Source or reference','source',m.source,500)+
+ '<label>Notes<textarea name="notes" maxlength="4000">'+esc(m.notes)+'</textarea></label>',f=>{
+ const next=structuredClone(current)
+ const {role,...record}=f
+ const id=adding?next.members.length:i
+ next.members[id]={...record,name:f.name.trim(),generation:+f.generation}
+ if(adding)next.edges.push(edge(i,id,role,f.status,f.source))
+ return [next,id]
+ })
+ if(adding)$('editForm').elements.role.onchange=e=>$('editForm').elements.generation.value=anchor.generation+({parent:1,child:-1}[e.target.value]||0)
+}
+function dialog(title,body,read){
+ $('editTitle').innerHTML=title
+ $('fields').innerHTML=body
+ $('error').textContent=''
+ $('editForm').onsubmit=async e=>{
+  e.preventDefault()
+  if(busy)return
+  busy=true
+  $('commit').disabled=true
+  $('error').textContent='Saving…'
+  try{
+   const [tree,id]=await read(Object.fromEntries(new FormData(e.target)))
+   validateTree(tree)
+   const result=await request('/api/tree',{method:'POST',headers:{'Content-Type':'application/json','X-Atlas-Edit':'1'},body:JSON.stringify({tree,version:revision})})
+   install({tree,version:result.version},id)
+   $('editor').close()
+  }catch(err){$('error').textContent=err.message}
+  finally{busy=false;$('commit').disabled=false}
+ }
+ $('editor').showModal()
+}
+function restore(){
+ dialog('Restore a backup or revision','<p>Restoring creates a new revision. Earlier versions remain available.</p><label>Revision · 0 is the original tree<input name="rev" type="number" min="0" max="'+revision+'" value="'+Math.max(0,revision-1)+'"></label><label>Or choose a private backup file<input name="file" type="file" accept=".json"></label>',async f=>{
+ if(!f.file.size&&!f.rev)throw Error('Choose a revision or a backup')
+ if(f.file.size>800000)throw Error('Backup too large')
+ const data=f.file.size?JSON.parse(await f.file.text()):await request('/api/tree?version='+f.rev)
+ if(!Object.hasOwn(data,'tree')||f.file.size&&!data.tree)throw Error('Choose a full atlas backup')
+ return [data.tree||initial(),0]
+ })
+}
+function tools(i){
+ if(!current)return ''
+ const m=current.members[i]
+ return '<div class="bar"><button onclick="edit('+i+')">Edit profile</button><button onclick="edit('+i+',true)">Add relative</button><button onclick="connect('+i+')">Link existing</button></div><p>'+[m.birth&&'Born '+m.birth,m.birthplace,m.death&&'Died '+m.death,m.deathplace,m.status,m.source].filter(Boolean).map(esc).join(' · ')+'</p><p style="white-space:pre-wrap">'+esc(m.notes)+'</p>'
+}
+
 function render(){
  let y=+$('year').value,q=norm($('q').value),all=$('layer').checked
  $('yr').textContent=y
  $('nav').innerHTML=['Tree','Map','Timeline','Documents'].map(t=>'<button class="'+(tab===t?'active':'')+'" onclick="tab=this.textContent;render()">'+t+'</button>').join('')
  let {ids,edges}=filter(all,y,$('branch').value,+$('depth').value)
- let matches=ids.filter(i=>norm(name(i)).includes(q))
- let es=[...events];if(overlay.names&&all)es.push([overlay.year,0,overlay.city,'Reported birth','F'])
+ let matches=ids.filter(i=>norm(current?Object.values(current.members[i]).join(' '):name(i)).includes(q))
+ if(tab==='Tree'&&matches.length&&!matches.includes(focusId))focusId=matches[0]
+ let es=[...events]
+ if(current&&all){
+  current.members.forEach((m,i)=>{
+   for(const key of ['birth','death'])if(m[key])es.push([+m[key].slice(0,4),i,m[key+'place'],'Profile · '+key+' · '+m[key],m.status])
+  })
+ }else if(overlay.names&&all)es.push([overlay.year,0,overlay.city,'Reported birth','F'])
  es=es.filter(e=>e[0]<=y&&ids.includes(e[1])&&norm(name(e[1])+' '+e[2]+' '+e[3]).includes(q)).sort((a,b)=>a[0]-b[0])
- let rows=es.map(([date,i,c,t,s])=>'<button class="row" onclick="pick('+i+')"><strong>'+date+'</strong>'+t+'<br><small>'+name(i)+' · '+c+' ['+s+']</small></button>').join('')
+ let rows=es.map(([date,i,c,t,s])=>'<button class="row" onclick="pick('+i+')"><strong>'+date+'</strong>'+t+'<br><small>'+name(i)+' · '+esc(c)+' ['+s+']</small></button>').join('')
  let library=Object.keys(sources).filter(k=>norm(sources[k].join(' ')+' '+people.map((p,i)=>p[3].includes(k)?name(i):'').join(' ')).includes(q))
  $('view').innerHTML=tab==='Tree'?tree(matches,edges.filter(([a,b])=>matches.includes(a)&&matches.includes(b))):tab==='Documents'?'<b>Full catalogue · '+library.length+' entries</b><p>Search by name, institution or reference. Date and branch filters apply to the other views.</p>'+library.map(k=>'<hr><b>'+k+' · '+sources[k][1]+'</b>'+doc(k)).join(''):(tab==='Map'?map(es):'<h2>Chronology</h2>')+(rows||'<p>No matching events.</p>')
  const sc=$('view').querySelector?.('.scroll')
@@ -146,10 +330,19 @@ function render(){
  if(!ids.includes(focusId))focusId=ids[0]
  if(focusId==null){$('side').innerHTML='No profiles in range.';return}
  let i=focusId,p=people[i]
- let rel=edges.filter(([a,b])=>i===a||i===b).map(([a,b,s,k])=>'<button class="row" onclick="pick('+(a===i?b:a)+')">'+name(a===i?b:a)+'<br><small>'+(a===i?'Parent':'Child')+' · '+s+' ['+k+']</small></button>').join('')
- $('side').innerHTML='<b>Profile / '+(i+1)+'</b><h2>'+name(i)+'</h2><p>'+p[4]+'</p>'+(overlay.names&&i===0?'<p>'+overlay.year+' · '+esc(overlay.city)+' · family account</p>':'')+([3,4].includes(i)?'<p>Marriage · Miami 1970–1973 '+cite('A')+'</p>':'')+rel+'<hr><b>Evidence · full profile</b>'+[...new Set(p[3]+edges.filter(e=>e.slice(0,2).includes(i)).map(e=>e[3]).join(''))].map(doc).join('')+(overlay.names?'<small>Overlay names and root event come from family testimony.</small>':'')
+ let rel=edges.filter(([a,b])=>i===a||i===b).map(e=>{
+ const [a,b,s,k,type,source]=e,j=a===i?b:a
+ const role=type==='spouse'||type==='sibling'?type:(a===i?'Parent':'Child')
+ return '<button class="row" onclick="pick('+j+')">'+name(j)+'<br><small>'+role+' · '+s+' · '+esc(source||k)+'</small></button>'+(current?'<button onclick="connect('+i+','+links.indexOf(e)+')">Edit link</button>':'')
+ }).join('')
+ $('side').innerHTML='<b>Profile / '+(i+1)+'</b><h2>'+name(i)+'</h2>'+tools(i)+'<p>'+p[4]+'</p>'+(!current&&overlay.names&&i===0?'<p>'+overlay.year+' · '+esc(overlay.city)+' · family account</p>':'')+([3,4].includes(i)?'<p>Marriage · Miami 1970–1973 '+cite('A')+'</p>':'')+rel+'<hr><b>Evidence · full profile</b>'+[...new Set(p[3]+edges.filter(e=>e.slice(0,2).includes(i)).map(e=>e[3]).join(''))].map(doc).join('')+(!current&&overlay.names?'<small>Overlay names and root event come from family testimony.</small>':'')
 }
 for(let id of ['q','year','layer','branch','depth'])$(id).oninput=render
 render()
-if(typeof location!=='undefined')start()
+if(typeof location!=='undefined'){
+ refresh()
+ window.addEventListener('pageshow',refresh)
+ window.addEventListener('focus',refresh)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+}
 </script></html>

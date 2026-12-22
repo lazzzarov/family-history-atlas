@@ -1,1 +1,13 @@
-# family-history-atlas
+# Family History Atlas
+
+The hosted atlas uses the owner-only Sites login. Keep that audience unchanged. Open a profile to **Edit profile**, **Add relative** or **Link existing**. Choose the relationship from the selected person's perspective. Generation 0 is the root, positive numbers are older rows and negative numbers are younger rows. An explicit sibling link does not infer a shared parent. Use **Edit link** to correct or remove a relationship. Research leads shows the complete graph.
+
+**Save changes** appends a private D1 revision. Other devices load the latest version on return, refresh or **Check for updates**. Open forms stay untouched. If another device saves first, copy your draft before closing, refresh and reapply it. **History & restore** accepts a revision number or a full backup and creates a new revision. Version 0 always reconstructs the original tree from the immutable runtime seed. Restoring does not erase the intervening versions.
+
+**Download backup** includes all editable records and relationships in plain JSON. Keep this file private. The offline overlay still covers the first 13 names and original seed event. The curated GEDCOM covers only the original verified relationships. Archival evidence and dates remain visible alongside user-entered events. Only known cities have map coordinates. The earlier offline guide describes the standalone file, which has no cloud saves.
+
+## Maintenance
+
+Keep the Sites project owner-only. Configure ATLAS_FAMILY solely as a runtime secret, with a 13-element names array, integer year and supported city. Bind D1 as DB. The Worker initializes the idempotent schema from migrations/0001_history.sql. Build with Node 24 using `node build.mjs`. Package dist/server/index.js with the existing Sites hosting manifest specifying the DB binding and no static directory. The hosting platform authenticates reads. Writes additionally require a signed-in visitor ID, same origin, JSON and a custom request header. Never expose the Worker outside that authentication boundary.
+
+Run `node test.mjs`, `node build.mjs`, `node tests/local.mjs` and `python tests/browser.py` from the repository root. Browser tests require Python Playwright and /usr/bin/chromium. They route a synthetic HTTPS origin to an in-memory SQLite adapter. Never test writes on the live family. The editor supports 500 profiles, 1,500 links, generations −100 to 100 and an 800,000-byte request. History is append-only. No background polling or external database is required.
