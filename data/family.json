@@ -115,7 +115,7 @@
     "death": "1998",
     "birthplace": "Santiago",
     "deathplace": "Miami",
-    "notes": "",
+    "notes": "Escribió que por sus padres heredaba raíces de los Baeza, los Flores, los Espiñeira y los Echaurren. De joven fue secretario particular de Pablo Neruda. En marzo de 1942 se casó en Bayamo con Elsa Pacheco Reyes.\nhttps://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html",
     "source": "CELDSUINOGacd",
     "status": "family",
     "generation": 3,
@@ -127,7 +127,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
+    "notes": "Se casó con Alberto Baeza Flores en Bayamo, Cuba, en marzo de 1942. No se han encontrado sus padres.",
     "source": "EI",
     "status": "family",
     "generation": 3,
@@ -1932,6 +1932,270 @@
     "status": "verified",
     "generation": 29,
     "branch": "m"
+   },
+   {
+    "name": "Alberto Baeza Espiñeira",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Alberto dejó escritos los apellidos de sus cuatro abuelos: Baeza, Espiñeira, Flores y Echaurren. Coinciden con los de esta pareja. Falta la partida de nacimiento de Alberto. Una fuente dice que nació en 1869 y otra en 1878.",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/",
+    "status": "probable",
+    "generation": 4,
+    "branch": "p"
+   },
+   {
+    "name": "Julia Flores Echaurren",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "También aparece como Flórez.",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/",
+    "status": "probable",
+    "generation": 4,
+    "branch": "p"
+   },
+   {
+    "name": "Adolfo Baeza Riesco",
+    "birth": "1836",
+    "death": "1900",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/ · Geni (resumen de búsqueda) · https://www.geni.com/people/Adolfo-Baeza-Riesco/6000000002209343037",
+    "status": "probable",
+    "generation": 5,
+    "branch": "p"
+   },
+   {
+    "name": "María Teresa Espiñeira Ortúzar",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/",
+    "status": "probable",
+    "generation": 5,
+    "branch": "p"
+   },
+   {
+    "name": "Máximo Flores Zamudio",
+    "birth": "1842",
+    "death": "1902-12-28",
+    "birthplace": "Santiago",
+    "deathplace": "",
+    "notes": "Abogado y presidente de la Corte Suprema de Chile. Fue apartado de sus funciones en 1891 por oponerse a Balmaceda y repuesto después.",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf",
+    "status": "probable",
+    "generation": 5,
+    "branch": "p"
+   },
+   {
+    "name": "Julia Echaurren González",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf · Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf",
+    "status": "probable",
+    "generation": 5,
+    "branch": "p"
+   },
+   {
+    "name": "Baeza Bravo, padre de Adolfo",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Las fuentes no coinciden en su nombre: Antonio, Agustín o José Agustín.",
+    "source": "Genealogía de Chile, familias con E (resumen de búsqueda) · https://www.genealog.cl/Chile/E.html",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "Isabel Riesco Droguett",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile, familias con E (resumen de búsqueda) · https://www.genealog.cl/Chile/E.html",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "Domingo Espiñeira Riesco",
+    "birth": "1812",
+    "death": "1880-03-16",
+    "birthplace": "Valparaíso",
+    "deathplace": "Santiago",
+    "notes": "Intendente de Chiloé. Organizó la expedición de la goleta Ancud, que en 1843 tomó posesión del estrecho de Magallanes para Chile. Después fue diputado.",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "Manuela Ortúzar Castillo",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "Antonio de Espiñeira y Fernández de Cotoledo",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira",
+    "status": "probable",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "Rafaela Riesco de la Puente",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira",
+    "status": "probable",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "Pedro Antonio Flores Morales",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Tenía tierras en San José de Maipo.",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "Eulogia Zamudio Astorga",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "Pedro Flores Cienfuegos",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Noble asturiano. Llegó a Chile en 1779 de paso hacia el Perú, luchó allí contra la rebelión de Túpac Amaru y volvió como coronel en 1802.",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf",
+    "status": "probable",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "María del Carmen Morales",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Conoció a Pedro cuando defendió un pleito ante el tribunal de minería, del que él era miembro. Ganó el pleito y se casó con el juez.",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf",
+    "status": "probable",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "José Francisco Echaurren Larraín",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "María Luisa González Ibieta",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "El diccionario la llama Luisa.",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf",
+    "status": "probable",
+    "generation": 6,
+    "branch": "p"
+   },
+   {
+    "name": "Juan Manuel Echaurren Herrera",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf",
+    "status": "probable",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "Dolores Larraín Rojas",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf",
+    "status": "probable",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "Gregorio Dimas de Echaurren",
+    "birth": "1744",
+    "death": "",
+    "birthplace": "Burgos",
+    "deathplace": "",
+    "notes": "Fundador de los Echaurren de Chile. Llegó hacia 1771 y se dedicó a la agricultura.",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf",
+    "status": "probable",
+    "generation": 8,
+    "branch": "p"
+   },
+   {
+    "name": "María Rosa de Herrera",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf",
+    "status": "probable",
+    "generation": 8,
+    "branch": "p"
    }
   ],
   "edges": [
@@ -2001,8 +2265,8 @@
    {
     "a": 4,
     "b": 10,
-    "status": "probable",
-    "source": "E",
+    "status": "verified",
+    "source": "Alberto Baeza Flores, biografía mecanografiada de su archivo, Biblioteca Nacional de Chile · https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html",
     "type": "parent"
    },
    {
@@ -3607,6 +3871,244 @@
     "type": "spouse",
     "status": "verified",
     "source": "https://es.wikipedia.org/wiki/Leonor_Plantagenet"
+   },
+   {
+    "a": 9,
+    "b": 10,
+    "type": "spouse",
+    "status": "verified",
+    "source": "Alberto Baeza Flores, biografía mecanografiada de su archivo, Biblioteca Nacional de Chile · https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html"
+   },
+   {
+    "a": 9,
+    "b": 161,
+    "type": "parent",
+    "status": "probable",
+    "source": "Alberto Baeza Flores, biografía mecanografiada de su archivo, Biblioteca Nacional de Chile · https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html · Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 9,
+    "b": 162,
+    "type": "parent",
+    "status": "probable",
+    "source": "Alberto Baeza Flores, biografía mecanografiada de su archivo, Biblioteca Nacional de Chile · https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html · Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 161,
+    "b": 162,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 161,
+    "b": 163,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 161,
+    "b": 164,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 163,
+    "b": 164,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 162,
+    "b": 165,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 162,
+    "b": 166,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familia Baeza (resumen de búsqueda) · https://www.genealog.cl/Chile/B/Baeza/"
+   },
+   {
+    "a": 165,
+    "b": 166,
+    "type": "spouse",
+    "status": "verified",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf"
+   },
+   {
+    "a": 163,
+    "b": 167,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familias con E (resumen de búsqueda) · https://www.genealog.cl/Chile/E.html"
+   },
+   {
+    "a": 163,
+    "b": 168,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familias con E (resumen de búsqueda) · https://www.genealog.cl/Chile/E.html"
+   },
+   {
+    "a": 167,
+    "b": 168,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Genealogía de Chile, familias con E (resumen de búsqueda) · https://www.genealog.cl/Chile/E.html"
+   },
+   {
+    "a": 164,
+    "b": 169,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familias con E (resumen de búsqueda) · https://www.genealog.cl/Chile/E.html"
+   },
+   {
+    "a": 164,
+    "b": 170,
+    "type": "parent",
+    "status": "probable",
+    "source": "Genealogía de Chile, familias con E (resumen de búsqueda) · https://www.genealog.cl/Chile/E.html"
+   },
+   {
+    "a": 169,
+    "b": 170,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira"
+   },
+   {
+    "a": 169,
+    "b": 171,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira"
+   },
+   {
+    "a": 169,
+    "b": 172,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira"
+   },
+   {
+    "a": 171,
+    "b": 172,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Domingo_Espi%C3%B1eira"
+   },
+   {
+    "a": 165,
+    "b": 173,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf"
+   },
+   {
+    "a": 165,
+    "b": 174,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf"
+   },
+   {
+    "a": 173,
+    "b": 174,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf"
+   },
+   {
+    "a": 173,
+    "b": 175,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf"
+   },
+   {
+    "a": 173,
+    "b": 176,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf"
+   },
+   {
+    "a": 175,
+    "b": 176,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo III, págs. 189-190 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003473.pdf"
+   },
+   {
+    "a": 166,
+    "b": 177,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 166,
+    "b": 178,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 177,
+    "b": 178,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 177,
+    "b": 179,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 177,
+    "b": 180,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 179,
+    "b": 180,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 179,
+    "b": 181,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 179,
+    "b": 182,
+    "type": "parent",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 181,
+    "b": 182,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
    }
   ]
  },
@@ -3678,6 +4180,14 @@
   "Plasencia": [
    -6.09,
    40.03
+  ],
+  "Burgos": [
+   -3.7,
+   42.34
+  ],
+  "Valparaíso": [
+   -71.61,
+   -33.05
   ]
  },
  "events": [
@@ -3911,9 +4421,16 @@
     {
      "year": 1939,
      "place": "La Habana",
-     "text": "Llega en julio y se queda en Cuba",
-     "status": "probable",
-     "url": "https://en.wikipedia.org/wiki/Alberto_Baeza_Flores"
+     "text": "Llega a mediados de año, en misión cultural del Gobierno de Chile",
+     "status": "verified",
+     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html"
+    },
+    {
+     "year": 1942,
+     "place": "Bayamo",
+     "text": "Se casa en marzo con Elsa Pacheco Reyes",
+     "status": "verified",
+     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html"
     },
     {
      "year": 1943,
@@ -4015,7 +4532,29 @@
     4,
     9,
     10,
-    54
+    54,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182
    ]
   },
   {
