@@ -3,12 +3,17 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#213e37;font:15px/1.6 system-ui}header{background:#163f38;color:#fcf8ed;padding:32px 5% 0}h1,h2,h3{font:normal 32px/1.15 Georgia;margin:12px 0}h1{font-size:clamp(39px,5vw,68px);letter-spacing:-2px}h3{font-size:22px}small,label{font-size:12px}header small,b{letter-spacing:2px;text-transform:uppercase;color:#d6b77f;font-size:11px}b{color:#896331}nav,.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin-top:24px}button,input,select,textarea{font:inherit;color:inherit;background:#fffdf7;border:1px solid #dcd7ca;padding:8px 12px;border-radius:6px;max-width:100%}button,summary{cursor:pointer}button:hover,button.active{background:#e8dbbd;color:#193e37}nav button{background:transparent;border:none;border-radius:6px 6px 0 0;padding:10px 18px}main{padding:22px 5%}.bar{font-size:13px;margin:0 0 16px}article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}section,aside{border:1px solid #dedacc;background:#fffdf8;padding:20px;border-radius:9px;min-width:0}section{overflow:auto}aside{align-self:start}a{color:#276258}hr{border:none;border-top:1px solid #dedacc;margin:20px 0}.scroll{overflow:auto;background:radial-gradient(#ddd9ce .8px,transparent 1px);background-size:18px 18px;max-height:70vh}.node{position:absolute;width:187px;min-height:80px;text-align:left;font:17px Georgia;box-shadow:0 3px 8px #18352d0d}.node small{font:11px system-ui;display:block;margin-top:6px}.row{display:block;text-align:left;width:100%;margin:7px 0}.row strong{color:#8e6335;margin-right:10px}details{margin:14px 0}summary{font-weight:600}textarea{width:100%;height:130px}svg text{fill:#27463f;font:14px system-ui}footer{margin-top:20px;font-size:13px} @media(max-width:850px){article{display:block}aside{margin-top:12px}nav button{padding:9px}main{padding:14px}}
 </style>
 <header><small>Private archive &nbsp; / &nbsp; Research edition</small><h1>Family Atlas</h1><nav id="nav"></nav></header>
-<main><div class="bar"><input id="q" placeholder="Find a person or source" aria-label="Search"><select id="branch" aria-label="Branch"><option value="">All branches</option><option value="p">Paternal</option><option value="m">Maternal</option></select><select id="depth" aria-label="Generation"><option value="4">All generations</option><option value="3">Through great-grandparents</option><option value="2">Through grandparents</option><option value="1">Through parents</option></select><label><input id="layer" type="checkbox"> Research leads</label><label>Through <output id="yr"></output> <input type="range" min="1914" max="2026" value="2026" id="year"></label><button onclick="reset()">Reset</button></div>
+<main><div class="bar"><button onclick="$('private').open=true;$('raw').focus()">Load my family</button><input id="q" placeholder="Find a person or source" aria-label="Search"><select id="branch" aria-label="Branch"><option value="">All branches</option><option value="p">Paternal</option><option value="m">Maternal</option></select><select id="depth" aria-label="Generation"><option value="4">All generations</option><option value="3">Through great-grandparents</option><option value="2">Through grandparents</option><option value="1">Through parents</option></select><label><input id="layer" type="checkbox"> Research leads</label><label>Through <output id="yr"></output> <input type="range" min="1914" max="2026" value="2026" id="year"></label><button onclick="reset()">Reset</button></div>
 <article><section id="view"></section><aside id="side"></aside></article>
-<footer><details id="private"><summary>Private family overlay · paste or restore JSON</summary>Stored only in this tab. Save the overlay before closing. Never commit your export.<textarea id="raw" aria-label="Private overlay JSON"></textarea><button onclick="apply()">Load overlay</button> <button onclick="save()">Save overlay</button> <button onclick="location.reload()">Clear session</button> <span id="status"></span></details>
+<footer><details id="private"><summary>Private family overlay · paste or restore JSON</summary>Stored only in this tab. Save the overlay before closing. Never commit your export.<textarea id="raw" aria-label="Private overlay JSON"></textarea><button onclick="apply()">Load overlay</button> <button onclick="save()">Save overlay</button> <button onclick="exportData()">Export research JSON</button> <button onclick="ged()">GEDCOM · verified links</button> <button onclick="location.reload()">Clear session</button> <span id="status"></span></details>
 No automatic network requests. External records open only when selected. Dates with no known year appear at the latest cutoff.</footer></main>
 <script>
 const sources={
+I:["Luis Jiménez Martos · Baeza Flores","Spanish · Cuenta y Razón 51","«Ya casado con Elsa Pacheco Reyes» — Already married to Elsa Pacheco Reyes. The author describes the 1943 journey to the Dominican Republic. Search Cuban marriages through 1943 without assuming the wedding took place there.","https://cuentayrazon.es/archivo/Num051_017.pdf"],
+P:["Archivo Histórico Municipal de Cáceres","Padrón · 1940–1950 · finding aid","Confirm city residence before searching for a household. The listing cannot establish parentage.","https://archivo.ayto-caceres.es/padron-ano-1940-1950/"],
+N:["University of Miami · Cuban Heritage Collection","CHC5401 · 1963–1971","Literary booklets and academic papers. Request a folder inventory.","https://atom.library.miami.edu/informationobject/browse?page=2&sf_culture=en&sort=alphabetic&sortDir=asc"],
+K:["Miami-Dade Clerk · Marriage copies","Florida · access instructions","Licences before 1971 require a mail request. Confirm the issuing county for the 1970 ceremony before ordering.","https://www.miamidadeclerk.gov/clerk/marriage-licenses-certified-copies.page"],
+
 F:["Family account","Private · supplied by researcher","Unverified. Obtain literal birth records before promoting links."],
 A:["RTVE · Lazarov","Spanish · 11 Aug 2009","The couple married in Miami on 15 January 1970, had a son Valerio and divorced in 1973. Reports arrival in Spain in 1968.","https://www.rtve.es/noticias/20090811/lazarov-el-realizador-que-catapulto-la-television-en-los-anos-70/288589.shtml"],
 T:["Antena 3 · Elsa Baeza","Spanish · 6 Feb 2026","Interview coverage confirms the couple's son Valerio.","https://www.antena3.com/programas/y-ahora-sonsoles/elsa-baeza-recuerda-romance-valerio-lazarov-diria-que-fue-gran-amor-vida_202602066985c6bd1817b41eb635d27a.html"],
@@ -38,14 +43,14 @@ const people=[
 ["Maternal grandmother",2,"m","F","Confirm the municipality of birth. No noble lineage has been established."],
 ["Avram Lazarov",3,"p","R","Candidate father. The interview does not name him."],
 ["Elza Lessner",3,"p","R","Candidate mother. Seek a birth act naming both parents."],
-["Alberto Baeza Flores",3,"p","CELDSU","Chilean poet and writer. Letters connect his work to Madrid and San José. Neither address proves relocation."],
-["Elsa Pacheco Reyes",3,"p","E","Cuban mother named by RTVE."],
+["Alberto Baeza Flores",3,"p","CELDSUIN","Chilean poet and writer. Letters connect his work to Madrid and San José. Neither address proves relocation."],
+["Elsa Pacheco Reyes",3,"p","EI","Cuban mother named by RTVE."],
 ["Leon",4,"p","R","Surname unknown. Identification with the relative who left Russia remains unproven."],
 ["Rebecca",4,"p","R","Surname unknown. Named in one compilation."]
 ]
 const links=[[0,1,"family","F"],[0,2,"family","F"],[1,3,"verified","AT"],[1,4,"verified","AT"],[2,5,"family","F"],[2,6,"family","F"],[3,7,"possible","R"],[3,8,"possible","R"],[4,9,"probable","E"],[4,10,"probable","E"],[7,11,"possible","R"],[7,12,"possible","R"]]
 const places={"Santiago":[-70.67,-33.45],"Bârlad":[27.67,46.23],"Bayamo":[-76.64,20.38],"Madrid":[-3.7,40.42],"San José":[-84.09,9.93],"Miami":[-80.19,25.76],"Cáceres":[-6.37,39.47]}
-const events=[[1914,9,"Santiago","Birth · 11 January","C"],[1935,3,"Bârlad","Birth · 20 December","M"],[1939,9,"","Arrival in Cuba · exact port unknown","L"],[1944,4,"Bayamo","Disputed birth · 2 January","W"],[1947,4,"Bayamo","Disputed birth · 2 January","E"],[1966,9,"Madrid","Letter destination · 4 October","D"],[1968,3,"","Arrival in Spain from Romania","A"],[1969,9,"San José","Letter catalogue · 27 May","S"],[1969,9,"San José","Letter catalogue · 3 August","U"],[1970,3,"Miami","Marriage to Elsa Baeza · 15 January","A"],[1973,3,"","Divorce from Elsa Baeza","A"],[1998,9,"Miami","Death","L"],[2009,3,"Madrid","Death · 11 August","AM"]]
+const events=[[1914,9,"Santiago","Birth · 11 January","C"],[1935,3,"Bârlad","Birth · 20 December","M"],[1939,9,"","Arrival in Cuba · exact port unknown","L"],[1943,9,"","Journey to the Dominican Republic · already married to Elsa Pacheco Reyes","I"],[1944,4,"Bayamo","Disputed birth · 2 January","W"],[1947,4,"Bayamo","Disputed birth · 2 January","E"],[1966,9,"Madrid","Letter destination · 4 October","D"],[1968,3,"","Arrival in Spain from Romania","A"],[1969,9,"San José","Letter catalogue · 27 May","S"],[1969,9,"San José","Letter catalogue · 3 August","U"],[1970,3,"Miami","Marriage to Elsa Baeza · 15 January","A"],[1973,3,"","Divorce from Elsa Baeza","A"],[1998,9,"Miami","Death","L"],[2009,3,"Madrid","Death · 11 August","AM"]]
 
 const $=id=>document.getElementById(id)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -63,7 +68,26 @@ function validate(o){
  if(!o||!Array.isArray(o.names)||o.names.length!==people.length||o.names.some(n=>typeof n!=='string'||n.length>75)||!Number.isInteger(o.year)||o.year<1914||o.year>2026||!Object.hasOwn(places,o.city))throw Error('Use 13 names, a four-digit year and a listed city.')
  return o
 }
-function apply(){try{overlay=validate(JSON.parse($('raw').value));$('status').textContent='Loaded privately';reset();$('layer').checked=true;focusId=0;render()}catch(e){$('status').textContent=e.message}}
+function apply(){try{const input=JSON.parse($('raw').value);overlay=validate(input.overlay||input);$('status').textContent='Loaded privately';reset();$('layer').checked=true;focusId=0;render()}catch(e){$('status').textContent=e.message}}
+function downloadData(data,file){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+function exportData(){
+ const persons=people.map(([label,generation,branch,s,bio],id)=>({id,label,localName:overlay.names?.[id],generation,branch,sourceIds:[...s],bio}))
+ const relationships=links.map(([child,parent,status,s])=>({child,parent,status,sourceIds:[...s]}))
+ const records=[...events]
+ if(overlay.names)records.push([overlay.year,0,overlay.city,'Reported birth','F'])
+ downloadData(JSON.stringify({version:1,people:persons,relationships,events:records.map(([year,person,place,title,s])=>({year,person,place,title,sourceIds:[...s]})),places,sources,overlay},null,2),'archive.private.json')
+}
+function ged(){
+ const out=['0 HEAD','1 SOUR FamilyAtlas','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','1 SUBM @S1@','0 @S1@ SUBM','1 NAME Private researcher']
+ for(const id of [1,3,4]){
+ const label=(overlay.names?.[id]||people[id][0]).replace(/[\/@\r\n]/g,' ')
+ out.push('0 @I'+id+'@ INDI','1 NAME '+label,'1 '+(id===1?'FAMC':'FAMS')+' @F1@')
+ }
+ out.push('0 @F1@ FAM','1 HUSB @I3@','1 WIFE @I4@','1 CHIL @I1@','1 MARR','2 DATE 15 JAN 1970','2 PLAC Miami, Florida, USA','1 DIV','2 DATE 1973','1 NOTE Published parentage. Overlay names may contain family-supplied additions.','1 NOTE '+sources.A[3],'1 NOTE '+sources.T[3],'0 TRLR')
+ downloadData(out.join('\r\n')+'\r\n','corroborated.ged')
+}
 function save(){if(!overlay.names)return $('status').textContent='Load the overlay first';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(overlay)],{type:'application/json'}));a.download='family.private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function reset(){ $('q').value=$('branch').value='';$('depth').value=4;$('year').value=2026;$('layer').checked=false;zoom=1;render()}
 function cite(s){return [...s].map(k=>sources[k][3]?'<a target="_blank" rel="noopener noreferrer" href="'+sources[k][3]+'">'+sources[k][0]+' ↗</a>':sources[k][0]).join(' · ')}
