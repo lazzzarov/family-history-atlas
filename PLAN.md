@@ -1,8 +1,8 @@
 # Visualization plan (draft)
 
-**Progress:** step 1 is built on a branch, plus the focused family view from step 3 and the Spanish/English switch from step 5.
+**Progress:** built on a branch: step 1, the focused family view from step 3, map journeys and life-bar timeline from step 4, the Spanish/English switch from step 5, and a static build for GitHub Pages.
 
-Based on the code on `main`, viewed on desktop (1360px) and phone (390px). No private names appear here, following the repository rule.
+Based on the code on `main`, viewed on desktop (1360px) and phone (390px). Family names now live in `data/family.json`, by the owner's decision.
 
 ## What we have
 
@@ -64,7 +64,7 @@ Improve the current app rather than rebuild it. The login, history and tests are
 - Split the single `index.html` into small source files, with `build.mjs` still producing one deployable file
 - Add a version 2 data format: stable IDs, family lines, dated and ordered partnerships, events, places, stories, photo references
 - Convert old revisions when read, never rewriting them. Old backups must still restore
-- Keep names and private notes out of Git
+- Keep the data in one file, and strip living people's details when building the public page
 
 ## Order of work
 
@@ -78,6 +78,6 @@ Research is imported after step 2, as a reviewed revision that can be undone.
 
 ## Decisions needed
 
-1. **Audience:** only you for now (recommended), or invited relatives? Inviting people needs a change to the login rules
+1. **Audience:** a public page with living people's details removed, or family only?
 2. **First language:** decided, Spanish
-3. **Hosting:** stay on the current private host (recommended until step 3), or move?
+3. **Hosting:** decided, a static page on GitHub

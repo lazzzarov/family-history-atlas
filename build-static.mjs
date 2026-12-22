@@ -1,0 +1,44 @@
+// Builds the static site from index.html and data/family.json.
+//   node build-static.mjs          public copy: living people keep only name and relationships
+//   node build-static.mjs --full   private copy with every field and the editor
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+
+export function prepare(data,full){
+ const {living=[],publicFigures=[],...rest}=structuredClone(data)
+ if(full)return {...rest,living,publicFigures,readOnly:false}
+ const {members,edges}=rest.tree
+ const isLiving=(m,i)=>!publicFigures.includes(i)&&!m.death&&
+  (living.includes(i)||(m.birth?+m.birth.slice(0,4)>=1920:m.generation<=2))
+ const alive=new Set(members.flatMap((m,i)=>isLiving(m,i)?[i]:[]))
+ for(const i of alive)members[i]={...members[i],birth:'',birthplace:'',notes:'',source:''}
+ rest.tree.edges=edges.map(e=>alive.has(e.a)||alive.has(e.b)?{...e,source:''}:e)
+ rest.events=rest.events.filter(e=>!alive.has(e.person))
+ rest.journeys=rest.journeys.filter(j=>!alive.has(j.person))
+ return {...rest,readOnly:true}
+}
+
+export function check(data){
+ const n=data.tree.members.length,ok=(x,message)=>{if(!x)throw Error(message)}
+ for(const e of data.events)ok(e.person<n&&(!e.place||data.places[e.place]||['Santiago','Bârlad','Bayamo','Madrid','San José','Miami','Cáceres'].includes(e.place)),'Bad event: '+e.title)
+ for(const j of data.journeys){
+  ok(j.person<n,'Bad journey')
+  j.stops.forEach((s,k)=>ok(/^https:\/\//.test(s.url)&&(!k||s.year>=j.stops[k-1].year),'Bad stop: '+s.text))
+ }
+ const listed=data.lines.flatMap(l=>l.people)
+ ok(new Set(listed).size===listed.length&&listed.every(i=>i<n),'A person is in two family lines')
+}
+
+if(import.meta.main??process.argv[1]?.endsWith('build-static.mjs')){
+ const full=process.argv.includes('--full'),out=full?'dist/private':'dist/public'
+ const data=JSON.parse(readFileSync('data/family.json','utf8'))
+ check(data)
+ const page=readFileSync('index.html','utf8')
+ const validation=page.split('// Begin shared validation')[1].split('// End shared validation')[0]
+ new Function('tree',validation+';validateTree(tree)')(data.tree)
+ const json=JSON.stringify(prepare(data,full)).replaceAll('<','\\u003c')
+ mkdirSync(out,{recursive:true})
+ writeFileSync(out+'/index.html',page
+  .replace('<title>','<meta name="robots" content="noindex,nofollow"><title>')
+  .replace('<script>',()=>'<script type="application/json" id="family-data">'+json+'</script>\n<script>'))
+ console.log('Built '+out+'/index.html')
+}
