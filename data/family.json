@@ -3043,8 +3043,8 @@
     "death": "1748",
     "birthplace": "Aranaz",
     "deathplace": "",
-    "notes": "Embarcó hacia América a los 21 años «con criados, armas y plata labrada». Fue alcalde de Santiago en 1707 y presidente de Quito desde 1715. Hacia 1736 fundó el mayorazgo de la familia.\nSu hijo jesuita, también Santiago, fue detenido en Figueras en 1767, cuando expulsaron a los jesuitas, por llevar un pliego sellado que le habían dado en Madrid. Murió en Gerona ese mismo año.",
-    "source": "J. Mujica, Nobleza colonial de Chile, pág. 150 del PDF · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=150",
+    "notes": "Embarcó hacia América a los 21 años «con criados, armas y plata labrada». Fue alcalde de Santiago en 1707 y caballero de la Orden de Santiago. Presidió la Real Audiencia de Quito dos veces, de 1715 a 1718 y de 1722 a 1728. El 7 de enero de 1728 informó al rey del mal trato que recibían los indígenas de su territorio. El rey ordenó a su sucesor poner remedio. Hacia 1736 fundó el mayorazgo de la familia.\nSu hijo jesuita, también Santiago, fue detenido en Figueras en 1767, cuando expulsaron a los jesuitas, por llevar un pliego sellado que le habían dado en Madrid. Murió en Gerona ese mismo año. El título de marqués de Larraín llegó en 1787, para su bisnieto José Toribio, primo de la línea familiar.",
+    "source": "J. Mujica, Nobleza colonial de Chile, pág. 150 del PDF · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=150 · C. Ruigómez Gómez, Procesos 18 (2002), pág. 33 · https://dialnet.unirioja.es/descarga/articulo/8784324.pdf",
     "status": "probable",
     "generation": 10,
     "branch": "p"
@@ -8032,6 +8032,32 @@
      307
     ]
    ]
+  },
+  {
+   "id": "retrato-4",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    4
+   ],
+   "face": "cara-4.webp",
+   "url": "https://buenamusica.com/elsa-baeza/biografia",
+   "title": [
+    "Retrato de Elsa Baeza",
+    "Portrait of Elsa Baeza"
+   ],
+   "text": [
+    "Fotografía publicada en su biografía.",
+    "Photograph published with her biography."
+   ],
+   "credit": "Autor no indicado · BuenaMusica",
+   "images": [
+    [
+     "retrato-4.webp",
+     300,
+     200
+    ]
+   ]
   }
  ],
  "life": [
@@ -8481,7 +8507,7 @@
     253
    ],
    "date": "1715",
-   "text": "Presidente de Quito",
+   "text": "Presidente de la Real Audiencia de Quito, hasta 1718",
    "place": "Quito"
   },
   {
@@ -8558,6 +8584,30 @@
    "date": "1614",
    "text": "Se casan",
    "place": ""
+  },
+  {
+   "people": [
+    253
+   ],
+   "date": "1711",
+   "text": "Caballero de la Orden de Santiago",
+   "place": ""
+  },
+  {
+   "people": [
+    253
+   ],
+   "date": "1722",
+   "text": "Vuelve a presidir la Real Audiencia de Quito, hasta 1728",
+   "place": "Quito"
+  },
+  {
+   "people": [
+    253
+   ],
+   "date": "1728-01-07",
+   "text": "Informa al rey del mal trato que reciben los indígenas",
+   "place": "Quito"
   }
  ]
 }

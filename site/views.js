@@ -226,7 +226,7 @@ const DOCS=(bundle?.docs||[]).map(d=>({...d})),docsOf=list(),MONTHS=lang=>[...Ar
  for(let i=0;i<N;i++)for(const [t,u] of sourcesOf(i))cite(i,t,u)
  for(const e of current.edges)for(const m of (e.source||'').matchAll(/([^·]*?)\s*·?\s*(https?:\/\/\S+)/g))for(const i of [e.a,e.b])cite(i,m[1].trim()||new URL(m[2]).host.replace('www.',''),m[2])
  for(const d of DOCS){d.people=[...d.people];for(const i of d.people)docsOf[i].push(d)}
- for(const a of docsOf)a.sort((x,y)=>y.images.length-x.images.length||x.year-y.year)}
+ for(const a of docsOf)a.sort((x,y)=>(y.kind==='portrait')-(x.kind==='portrait')||y.images.length-x.images.length||x.year-y.year)}
 const FACE={};for(const d of DOCS)if(d.face)FACE[d.people[0]]='docs/'+d.face
 const titleOf=d=>d.key?src(d.key)[0]:d.title[lang==='es'?0:1],textOf=d=>d.key?src(d.key)[2]:d.text[lang==='es'?0:1],host=d=>new URL(d.url).host.replace('www.','')
 const KINDS={letter:()=>L('Cartas y papeles','Letters and papers'),portrait:()=>L('Retratos','Portraits'),gazette:()=>L('Boletines oficiales','Official gazettes'),book:()=>L('Libros antiguos','Old books'),web:()=>L('Páginas y archivos','Websites and archives')}
@@ -253,7 +253,7 @@ function bloom(i){
  else for(let R=n.r+150,k=0;k<ds.length;R+=H+40){const room=Math.floor(2*Math.PI*R/(H+34)),m=Math.min(room,ds.length-k);for(let j=0;j<m;j++,k++){const a=-Math.PI/2+(j+.5*(m%2?0:1))*2*Math.PI/m;seats.push([R*Math.cos(a)*1.65,R*Math.sin(a)])}}
  $('stage').classList.add('bloom');for(const b of $('web').querySelectorAll('.bub'))b.classList.toggle('hot',+b.dataset.i===i)
  $('petals').setAttribute('transform','translate('+n.x+' '+n.y+')')
- $('petals').innerHTML=seats.map(([x,y])=>'<path d="M0 0L'+x+' '+y+'" style="stroke:'+col(i)+'"/>').join('')+ds.map((d,k)=>{const [x,y]=seats[k],im=d.images[0];let body
+ $('petals').innerHTML=seats.map(([x,y])=>'<path d="M'+x*n.r/Math.hypot(x,y)+' '+y*n.r/Math.hypot(x,y)+'L'+x+' '+y+'" style="stroke:'+col(i)+'"/>').join('')+ds.map((d,k)=>{const [x,y]=seats[k],im=d.images[0];let body
   if(im){const q=Math.min(W/im[1],H/im[2]),w=im[1]*q,h=im[2]*q;body='<rect x="'+(-w/2-4)+'" y="'+(-h/2-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="4"/><image href="'+thumb(d)+'" x="'+-w/2+'" y="'+-h/2+'" width="'+w+'" height="'+h+'"/>'}
   else{const t=fit(titleOf(d).slice(0,60),W-20,54,false,14);body='<rect x="'+-W/2+'" y="-42" width="'+W+'" height="84" rx="14"/>'+t.ls.map((l,j)=>'<text style="font-size:'+t.f.toFixed(1)+'px" y="'+((j-t.ls.length/2+.5)*t.f*1.12-2).toFixed(1)+'">'+esc(l)+'</text>').join('')+'<text class="y" style="font-size:9px" y="33">'+host(d)+'</text>'}
   return '<g class="petal" data-doc="'+d.id+'" role="button" tabindex="0" aria-label="'+attr(titleOf(d))+'" data-x="'+x+'" data-y="'+y+'" transform="translate('+x+' '+y+')">'+body+'</g>'}).join('')+'<g class="sign" data-open="'+i+'" role="button" tabindex="0" transform="translate(0 '+(n.r+26)+')"><rect x="-118" y="-17" width="236" height="34" rx="17"/><text y="5" style="font-size:'+Math.min(15,440/(plain(i).length+2)).toFixed(1)+'px">'+name(i)+' →</text></g>'
