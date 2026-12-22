@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Family Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#213e37;font:15px/1.6 system-ui}header{background:#163f38;color:#fcf8ed;padding:32px 5% 0}h1,h2,h3{font:normal 32px/1.15 Georgia;margin:12px 0}h1{font-size:clamp(39px,5vw,68px);letter-spacing:-2px}h3{font-size:22px}small,label{font-size:12px}header small,b{letter-spacing:2px;text-transform:uppercase;color:#d6b77f;font-size:11px}b{color:#896331}nav,.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin-top:24px}button,input,select,textarea{font:inherit;color:inherit;background:#fffdf7;border:1px solid #dcd7ca;padding:8px 12px;border-radius:6px;max-width:100%}button,summary{cursor:pointer}button:hover,button.active{background:#e8dbbd;color:#193e37}nav button{background:transparent;border:none;border-radius:6px 6px 0 0;padding:10px 18px}main{padding:22px 5%}.bar{font-size:13px;margin:0 0 16px}article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}section,aside{border:1px solid #dedacc;background:#fffdf8;padding:20px;border-radius:9px;min-width:0}section{overflow:auto}aside{align-self:start}a{color:#276258}hr{border:none;border-top:1px solid #dedacc;margin:20px 0}.scroll{overflow:auto;background:radial-gradient(#ddd9ce .8px,transparent 1px);background-size:18px 18px;max-height:70vh}.node{position:absolute;width:187px;min-height:80px;text-align:left;font:17px Georgia;box-shadow:0 3px 8px #18352d0d}.node small{font:11px system-ui;display:block;margin-top:6px}.row{display:block;text-align:left;width:100%;margin:7px 0}.row strong{color:#8e6335;margin-right:10px}details{margin:14px 0}summary{font-weight:600}textarea{width:100%;height:130px}svg text{fill:#27463f;font:14px system-ui}footer{margin-top:20px;font-size:13px} @media(max-width:850px){article{display:block}aside{margin-top:12px}nav button{padding:9px}main{padding:14px}}
+</style>
+<header><small>Private archive &nbsp; / &nbsp; Research edition</small><h1>Family Atlas</h1><nav id="nav"></nav></header>
+<main><div class="bar"><input id="q" placeholder="Find a person or source" aria-label="Search"><select id="branch" aria-label="Branch"><option value="">All branches</option><option value="p">Paternal</option><option value="m">Maternal</option></select><select id="depth" aria-label="Generation"><option value="4">All generations</option><option value="3">Through great-grandparents</option><option value="2">Through grandparents</option><option value="1">Through parents</option></select><label><input id="layer" type="checkbox"> Research leads</label><label>Through <output id="yr"></output> <input type="range" min="1914" max="2026" value="2026" id="year"></label><button onclick="reset()">Reset</button></div>
+<article><section id="view"></section><aside id="side"></aside></article>
+<footer><details id="private"><summary>Private family overlay · paste or restore JSON</summary>Stored only in this tab. Save the overlay before closing. Never commit your export.<textarea id="raw" aria-label="Private overlay JSON"></textarea><button onclick="apply()">Load overlay</button> <button onclick="save()">Save overlay</button> <button onclick="location.reload()">Clear session</button> <span id="status"></span></details>
+No automatic network requests. External records open only when selected. Dates with no known year appear at the latest cutoff.</footer></main>
+<script>
+const sources={
+F:["Family account","Private · supplied by researcher","Unverified. Obtain literal birth records before promoting links."],
+A:["RTVE · Lazarov","Spanish · 11 Aug 2009","The couple married in Miami on 15 January 1970, had a son Valerio and divorced in 1973. Reports arrival in Spain in 1968.","https://www.rtve.es/noticias/20090811/lazarov-el-realizador-que-catapulto-la-television-en-los-anos-70/288589.shtml"],
+T:["Antena 3 · Elsa Baeza","Spanish · 6 Feb 2026","Interview coverage confirms the couple's son Valerio.","https://www.antena3.com/programas/y-ahora-sonsoles/elsa-baeza-recuerda-romance-valerio-lazarov-diria-que-fue-gran-amor-vida_202602066985c6bd1817b41eb635d27a.html"],
+J:["Jurnalul · Final interview","Romanian · published 18 Aug 2009","«bunicul din partea tatalui era rus» — My paternal grandfather was Russian. Lazarov recalled his grandfather fleeing Russia after the 1917 revolution and marrying in Romania. He named neither the man nor his hometown.","https://jurnalul.ro/special-jurnalul/interviuri/valeriu-lazarov-ultimul-interviu-518263.html"],
+M:["Mediafax · Obituary","English · 11 Aug 2009","Bârlad, 20 December 1935. Death 11 August 2009.","https://www.mediafax.ro/engleza/romanian-tv-producer-valeriu-lazarov-dies-at-73-4738176"],
+R:["Romanian compilation","Romanian · 2014 · lead only","«fiul lui Avram Lazarov (fiul lui Leon şi Rebecca) şi Elza (n. Lessner)» — son of Avram Lazarov (son of Leon and Rebecca) and Elza, née Lessner. No civil registration verified.","https://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/"],
+E:["RTVE · Historia del pop","Spanish · 22 July 2017","«Hija del escritor y poeta chileno Alberto Baeza Flores» — Daughter of the Chilean writer and poet. Names Elsa Pacheco Reyes as mother. Reports 2 January 1947.","https://www.rtve.es/play/audios/historia-del-pop-en-espanol/0945-historia-del-pop-espanol-220717-elsa-baeza-2017-07-21t13-57-55407/4126906/"],
+W:["Elsa Baeza · alternative date","Spanish · editable biography","Reports 2 January 1944. Check Bayamo civil registers for both years.","https://es.wikipedia.org/wiki/Elsa_Baeza"],
+C:["Aisthesis · Chile","Spanish · PDF p. 17","Birth of Alberto Baeza Flores on 11 January 1914 in Santiago.","https://estetica.uc.cl/images/stories/Aisthesis1/Aisthesis2/los%20crticos%20chilenos%20opinan.pdf#page=17"],
+L:["Espacio Laical","Spanish · note 17","Reports arrival in Cuba in 1939, work in Bayamo and death in Miami in 1998.","https://espaciolaical.net/wp-content/uploads/098-106-Vindicacion-de-Manolo-Castro.pdf#page=9"],
+D:["Biblioteca Nacional de Chile","Spanish · 4 Oct 1966","Ricardo Paseyro addressed a letter to the poet in Madrid. This is a mailing destination.","https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-propertyvalue-981282.html"],
+S:["CeDInCI · Letter I","Spanish · AR ARCEDINCI FA-029-1-97","27 May 1969. Letter by Baeza Flores for the Centro de Estudios Democráticos de América Latina. San José is a catalogue association.","https://archivos.cedinci.org/index.php/carta-de-alberto-baeza-flores-por-centro-de-estudios-democraticos-de-america-latina"],
+U:["CeDInCI · Letter II","Spanish · AR ARCEDINCI FA-029-1-98","3 August 1969. Second letter catalogued under San José, Costa Rica. Residence remains unknown.","https://archivos.cedinci.org/index.php/carta-de-alberto-baeza-flores"],
+V:["RTVE · Inicios en TVE","Spanish · 3 Jan 2006 · video","Three-minute archival retrospective on Lazarov's early television work.","https://www.rtve.es/play/videos/personajes-en-el-archivo-de-rtve/inicios-valerio-lazarov-tve/565031/"],
+B:["Granma · Registro Civil Bayamo","Finding aid · 1898–1975","Search the birth registers for 1944 and 1947. No individual entry examined.","https://archivoprovincialgranma.wordpress.com/2014/02/27/registro-civil-bayamo/"],
+H:["Chile · Civil registration","FamilySearch · 1630787","Search January 1914 Santiago births under Flores and Flórez. Registration district unknown.","https://www.familysearch.org/en/search/collection/1630787"],
+Q:["Bârlad · Civil office","Romanian · contact directory","Ask what proof of descent is needed to confirm parents in the 1935 birth record.","https://primariabarlad.ro/storage/2014/10/contact-starea-civila.pdf"],
+X:["Spain · Birth certificates","Ministry of Justice","Confirm municipality before requesting literal certificates on the maternal branch.","https://sede.mjusticia.gob.es/tramites/certificado-nacimiento"]
+}
+const people=[
+["Private root",0,"","F","Add the private family overlay to trace the younger generations."],
+["Valerio",1,"p","AT","The married couple's son is named in two accounts. His connection to the private root requires a record."],
+["Maternal parent",1,"m","F","Parentage pending civil evidence."],
+["Valerio Lazarov",2,"p","MAJV","Valeriu Lazarov, television director and producer. His interview recalls losing his father at six and a half and moving to his maternal grandfather's home. His grandfather owned a small sawmill."],
+["Elsa Baeza",2,"p","EWT","Singer from Bayamo. Two sources give the same day and month but disagree on the birth year."],
+["Maternal grandfather",2,"m","F","Occupation and family links remain unverified."],
+["Maternal grandmother",2,"m","F","Confirm the municipality of birth. No noble lineage has been established."],
+["Avram Lazarov",3,"p","R","Candidate father. The interview does not name him."],
+["Elza Lessner",3,"p","R","Candidate mother. Seek a birth act naming both parents."],
+["Alberto Baeza Flores",3,"p","CELDSU","Chilean poet and writer. Letters connect his work to Madrid and San José. Neither address proves relocation."],
+["Elsa Pacheco Reyes",3,"p","E","Cuban mother named by RTVE."],
+["Leon",4,"p","R","Surname unknown. Identification with the relative who left Russia remains unproven."],
+["Rebecca",4,"p","R","Surname unknown. Named in one compilation."]
+]
+const links=[[0,1,"family","F"],[0,2,"family","F"],[1,3,"verified","AT"],[1,4,"verified","AT"],[2,5,"family","F"],[2,6,"family","F"],[3,7,"possible","R"],[3,8,"possible","R"],[4,9,"probable","E"],[4,10,"probable","E"],[7,11,"possible","R"],[7,12,"possible","R"]]
+const places={"Santiago":[-70.67,-33.45],"Bârlad":[27.67,46.23],"Bayamo":[-76.64,20.38],"Madrid":[-3.7,40.42],"San José":[-84.09,9.93],"Miami":[-80.19,25.76],"Cáceres":[-6.37,39.47]}
+const events=[[1914,9,"Santiago","Birth · 11 January","C"],[1935,3,"Bârlad","Birth · 20 December","M"],[1939,9,"","Arrival in Cuba · exact port unknown","L"],[1944,4,"Bayamo","Disputed birth · 2 January","W"],[1947,4,"Bayamo","Disputed birth · 2 January","E"],[1966,9,"Madrid","Letter destination · 4 October","D"],[1968,3,"","Arrival in Spain from Romania","A"],[1969,9,"San José","Letter catalogue · 27 May","S"],[1969,9,"San José","Letter catalogue · 3 August","U"],[1970,3,"Miami","Marriage to Elsa Baeza · 15 January","A"],[1973,3,"","Divorce from Elsa Baeza","A"],[1998,9,"Miami","Death","L"],[2009,3,"Madrid","Death · 11 August","AM"]]
+
+const $=id=>document.getElementById(id)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+let tab='Tree',focusId=3,zoom=1,overlay={}
+const name=i=>esc(overlay.names?.[i]||people[i][0])
+function filter(all,year,branch,depth){
+ const ids=people.map((p,i)=>i).filter(i=>{
+ let p=people[i],birth=i===0?overlay.year:({3:1935,4:1944,9:1914})[i]
+ return (all||[1,3,4,9,10].includes(i))&&(!branch||!p[2]||p[2]===branch)&&p[1]<=depth&&(birth?birth<=year:year===2026)
+ })
+ return {ids,edges:links.filter(([a,b,s])=>ids.includes(a)&&ids.includes(b)&&(all||s==='verified'))}
+}
+function validate(o){
+ if(!o||!Array.isArray(o.names)||o.names.length!==people.length||o.names.some(n=>typeof n!=='string'||n.length>75)||!Number.isInteger(o.year)||o.year<1914||o.year>2026||!Object.hasOwn(places,o.city))throw Error('Use 13 names, a four-digit year and a listed city.')
+ return o
+}
+function apply(){try{overlay=validate(JSON.parse($('raw').value));$('status').textContent='Loaded privately';reset();$('layer').checked=true;focusId=0;render()}catch(e){$('status').textContent=e.message}}
+function save(){if(!overlay.names)return $('status').textContent='Load the overlay first';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(overlay)],{type:'application/json'}));a.download='family.private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function reset(){ $('q').value=$('branch').value='';$('depth').value=4;$('year').value=2026;$('layer').checked=false;zoom=1;render()}
+function cite(s){return [...s].map(k=>sources[k][3]?'<a target="_blank" rel="noopener noreferrer" href="'+sources[k][3]+'">'+sources[k][0]+' ↗</a>':sources[k][0]).join(' · ')}
+function doc(k){let [title,meta,summary]=sources[k];return '<details><summary>'+title+'</summary><small>'+meta+'</small><p>'+summary+'</p>'+cite(k)+'</details>'}
+function pick(i){focusId=i;render();if(innerWidth<850)$('side').scrollIntoView()}
+
+function tree(ids,edges){
+ if(!ids.length)return 'No matching people. Try Research leads or reset filters.'
+ let levels=[4,3,2,1,0].map(g=>ids.filter(i=>people[i][1]===g)).filter(v=>v.length)
+ let w=Math.max(440,...levels.map(a=>a.length*210)),h=levels.length*143,pos={}
+ levels.forEach((v,j)=>v.forEach((i,k)=>pos[i]=[(k+.5)*w/v.length,55+j*143]))
+ let lines=edges.map(([a,b,s])=>{
+ let [x,y]=pos[a],[u,v]=pos[b]
+ return '<path d="M'+u+' '+(v+40)+' C'+u+' '+(v+71)+' '+x+' '+(y-71)+' '+x+' '+(y-40)+'" stroke="'+(s==='verified'?'#216555':'#ad7a36')+'" stroke-width="2" fill="none" stroke-dasharray="'+(s==='verified'?'none':'6 5')+'"/>'
+ }).join('')
+ let nodes=ids.map(i=>'<button class="node '+(i===focusId?'active':'')+'" style="left:'+(pos[i][0]-94)+'px;top:'+(pos[i][1]-40)+'px" onclick="pick('+i+')">'+name(i)+'<small>'+(['Root','Parent','Grandparent','Great-grandparent','2× great-grandparent'][people[i][1]])+' · '+people[i][3].split('').join(' ')+'</small></button>').join('')
+ return '<div class="bar"><button onclick="zoom=Math.max(.5,zoom-.15);render()">−</button><button onclick="zoom=Math.min(2,zoom+.15);render()">+</button>Scroll to pan · Solid = verified · Dashed = research</div><div class="scroll"><div style="position:relative;zoom:'+zoom+';width:'+w+'px;height:'+h+'px"><svg width="'+w+'" height="'+h+'">'+lines+'</svg>'+nodes+'</div></div><p><small>Independent profiles stay unlinked until parentage is corroborated. Select Research leads for the full working tree. Search narrows the graph to matching names.</small></p>'
+}
+function map(es){
+ let p=([x,y])=>[(x+100)*5.5+25,(65-y)*4+20]
+ let land=[[[-100,60],[-57,60],[-64,46],[-78,33],[-80,25],[-89,30],[-96,19],[-84,10],[-78,8],[-90,13],[-100,20]],[[-81,10],[-64,11],[-48,1],[-35,-7],[-46,-24],[-58,-37],[-68,-55],[-75,-40],[-80,-7]],[[-10,36],[-9,43],[-2,48],[9,55],[20,60],[45,61],[45,42],[30,40],[22,36],[14,45],[8,43],[2,40]],[[-17,28],[-5,36],[12,33],[33,31],[43,10],[37,-8],[20,-34],[12,-20],[0,2],[-16,15]],[[-85,23],[-79,23],[-74,20],[-78,20]]]
+ let pins=[...new Set(es.map(e=>e[2]).filter(Boolean))].map(c=>{let [x,y]=p(places[c]);return '<g style="cursor:pointer" onclick="pick('+es.find(e=>e[2]===c)[1]+')"><circle cx="'+x+'" cy="'+y+'" r="6" fill="#a16b37"/><text x="'+(x+10)+'" y="'+(y+4)+'">'+c+'</text></g>'}).join('')
+ return '<svg viewBox="0 0 850 520" width="100%" style="background:#edf2ef">'+land.map(v=>'<polygon fill="#dadfce" points="'+v.map(z=>p(z).join(',')).join(' ')+'"/>').join('')+pins+'</svg><small>Schematic city locations. Correspondence can place a letter without placing its author. Country-only movements appear in the list.</small>'
+}
+function render(){
+ let y=+$('year').value,q=norm($('q').value),all=$('layer').checked
+ $('yr').textContent=y
+ $('nav').innerHTML=['Tree','Map','Timeline','Documents'].map(t=>'<button class="'+(tab===t?'active':'')+'" onclick="tab=this.textContent;render()">'+t+'</button>').join('')
+ let {ids,edges}=filter(all,y,$('branch').value,+$('depth').value)
+ let matches=ids.filter(i=>norm(name(i)).includes(q))
+ let es=[...events];if(overlay.names&&all)es.push([overlay.year,0,overlay.city,'Reported birth','F'])
+ es=es.filter(e=>e[0]<=y&&ids.includes(e[1])&&norm(name(e[1])+' '+e[2]+' '+e[3]).includes(q)).sort((a,b)=>a[0]-b[0])
+ let rows=es.map(([date,i,c,t,s])=>'<button class="row" onclick="pick('+i+')"><strong>'+date+'</strong>'+t+'<br><small>'+name(i)+' · '+c+' ['+s+']</small></button>').join('')
+ let library=Object.keys(sources).filter(k=>norm(sources[k].join(' ')+' '+people.map((p,i)=>p[3].includes(k)?name(i):'').join(' ')).includes(q))
+ $('view').innerHTML=tab==='Tree'?tree(matches,edges.filter(([a,b])=>matches.includes(a)&&matches.includes(b))):tab==='Documents'?'<b>Full catalogue · '+library.length+' entries</b><p>Search by name, institution or reference. Date and branch filters apply to the other views.</p>'+library.map(k=>'<hr><b>'+k+' · '+sources[k][1]+'</b>'+doc(k)).join(''):(tab==='Map'?map(es):'<h2>Chronology</h2>')+(rows||'<p>No matching events.</p>')
+ if(!ids.includes(focusId))focusId=ids[0]
+ if(focusId==null){$('side').innerHTML='No profiles in range.';return}
+ let i=focusId,p=people[i]
+ let rel=edges.filter(([a,b])=>i===a||i===b).map(([a,b,s,k])=>'<button class="row" onclick="pick('+(a===i?b:a)+')">'+name(a===i?b:a)+'<br><small>'+(a===i?'Parent':'Child')+' · '+s+' ['+k+']</small></button>').join('')
+ $('side').innerHTML='<b>Profile / '+(i+1)+'</b><h2>'+name(i)+'</h2><p>'+p[4]+'</p>'+(all&&[3,4].includes(i)?'<p>Marriage · Miami 1970–1973 '+cite('A')+'</p>':'')+rel+'<hr><b>Evidence · full profile</b>'+[...new Set(p[3]+edges.filter(e=>e.slice(0,2).includes(i)).map(e=>e[3]).join(''))].map(doc).join('')+(overlay.names?'<small>Overlay names and root event come from family testimony.</small>':'')
+}
+for(let id of ['q','year','layer','branch','depth'])$(id).oninput=render
+render()
+</script></html>
