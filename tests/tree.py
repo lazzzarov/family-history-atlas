@@ -64,6 +64,7 @@ return out}''')
   # Year labels on the timeline must not run into each other.
   page.click('#shut')
   page.locator('#nav button').nth(2).click()
+  page.click('[data-tell=""]')
   spots=page.evaluate("[...document.querySelectorAll('.grid b')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]}).sort((a,b)=>a[0]-b[0])")
   assert spots and all(x[1]<=y[0] for x,y in zip(spots,spots[1:])),('years',width)
   assert not errors,errors

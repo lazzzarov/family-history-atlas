@@ -41,4 +41,4 @@ The optional Sites runtime binding ATLAS_ADDITIONS_1 is read inside the Worker. 
 
 ## Documents and life events
 
-Documents has three views: bubbles by person, a gallery of scanned pages and an index. Scans live in `site/docs/`; their titles, people and source links are in `docs` in `data/family.json`. Dated life events are in `life`, in the same file. Research tasks are in `NEXT-STEPS.md`.
+Documents has three views: bubbles by person, a gallery of scanned pages and an index. Scans live in `site/docs/`; their titles, people and source links are in `docs` in `data/family.json`. Dated life events are in `life`, in the same file. Research tasks are in `NEXT-STEPS.md`. The Timeline tells the dated documents and events as stories. Portraits come from Wikimedia Commons, with author and licence shown in the viewer.

@@ -7849,6 +7849,189 @@
      1452
     ]
    ]
+  },
+  {
+   "id": "retrato-132",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    132
+   ],
+   "face": "cara-132.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:Enrique_II_de_Castilla.jpg",
+   "title": [
+    "Retrato de Enrique II de Castilla",
+    "Portrait of Enrique II de Castilla"
+   ],
+   "text": [
+    "Detalle de un retablo de Jaume Serra, hacia 1360. Es de su propia época.",
+    "Detail of an altarpiece by Jaume Serra, about 1360, from his own time."
+   ],
+   "credit": "Jaume Serra · Dominio público · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-132.webp",
+     224,
+     316
+    ]
+   ]
+  },
+  {
+   "id": "retrato-151",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    151
+   ],
+   "face": "cara-151.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:Alfonso_X_el_Sabio_en_El_libro_de_los_juegos.jpg",
+   "title": [
+    "Retrato de Alfonso X de Castilla",
+    "Portrait of Alfonso X de Castilla"
+   ],
+   "text": [
+    "Alfonso X en su propio Libro de los juegos.",
+    "Alfonso X in his own Book of Games."
+   ],
+   "credit": "Dominio público · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-151.webp",
+     461,
+     671
+    ]
+   ]
+  },
+  {
+   "id": "retrato-155",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    155
+   ],
+   "face": "cara-155.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:Adeffonsus,_king_of_Galicia_and_Leon_(detail).jpg",
+   "title": [
+    "Retrato de Alfonso IX de León",
+    "Portrait of Alfonso IX de León"
+   ],
+   "text": [
+    "Miniatura de Alfonso IX a caballo.",
+    "Miniature of Alfonso IX on horseback."
+   ],
+   "credit": "Dominio público · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-155.webp",
+     415,
+     734
+    ]
+   ]
+  },
+  {
+   "id": "retrato-156",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    156,
+    155
+   ],
+   "face": "cara-156.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:AlfonsoBerenguela.jpg",
+   "title": [
+    "Retrato de Berenguela de Castilla",
+    "Portrait of Berenguela de Castilla"
+   ],
+   "text": [
+    "Miniatura de Alfonso IX y Berenguela.",
+    "Miniature of Alfonso IX and Berenguela."
+   ],
+   "credit": "Dominio público · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-156.webp",
+     764,
+     482
+    ]
+   ]
+  },
+  {
+   "id": "retrato-157",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    157
+   ],
+   "face": "cara-157.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:Alfons8_Tumbo.jpg",
+   "title": [
+    "Retrato de Alfonso VIII de Castilla",
+    "Portrait of Alfonso VIII de Castilla"
+   ],
+   "text": [
+    "Miniatura de Alfonso VIII.",
+    "Miniature of Alfonso VIII."
+   ],
+   "credit": "Dominio público · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-157.webp",
+     421,
+     796
+    ]
+   ]
+  },
+  {
+   "id": "retrato-158",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    158
+   ],
+   "face": "cara-158.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:EleonoraAngl.jpg",
+   "title": [
+    "Retrato de Leonor Plantagenet",
+    "Portrait of Leonor Plantagenet"
+   ],
+   "text": [
+    "Miniatura de Leonor Plantagenet.",
+    "Miniature of Eleanor Plantagenet."
+   ],
+   "credit": "Dominio público · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-158.webp",
+     186,
+     462
+    ]
+   ]
+  },
+  {
+   "id": "retrato-160",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    160
+   ],
+   "face": "cara-160.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:Eleonora_van_Aquitanië.jpg",
+   "title": [
+    "Retrato de Leonor de Aquitania",
+    "Portrait of Leonor de Aquitania"
+   ],
+   "text": [
+    "Imagen de Leonor de Aquitania.",
+    "Image of Eleanor of Aquitaine."
+   ],
+   "credit": "Guus Pikkemaat · Dominio público · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-160.webp",
+     236,
+     307
+    ]
+   ]
   }
  ],
  "life": [

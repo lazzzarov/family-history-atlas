@@ -218,8 +218,10 @@ pick=i=>{open(i,true)}
 // Documents: scanned pages first, then every other cited source
 const DOCS=(bundle?.docs||[]).map(d=>({...d})),docsOf=list(),MONTHS=lang=>[...Array(12)].map((_,k)=>new Date(2000,k).toLocaleDateString(lang,{month:'short'}).replace('.',''))
 {const byUrl=new Map(),clean=u=>u.replace(/^http:/,'https:').replace(/([^:])\/\/+/g,'$1/')
+ const named=(t,u)=>{const x=new URL(u),h=x.host.replace('www.','');if(t&&t.replace('www.','')!==h)return t;if(h==='boe.es')return 'Boletín Oficial del Estado'+((u.match(/\/((?:18|19|20)\d\d)\//)||[])[1]?', '+u.match(/\/((?:18|19|20)\d\d)\//)[1]:'');if(h==='geneaordonez.es')return 'Genealogía Ordóñez';let last='';try{last=decodeURIComponent(x.pathname.split('/').filter(Boolean).pop()||'')}catch{}
+  last=last.replace(/\.(html?|pdf|php|aspx?)$/,'').replace(/[_-]+/g,' ').trim();const w=/wikipedia/.test(h)?'Wikipedia':h;return /[a-záéíóúñ]{4}/i.test(last)?w+' · '+last[0].toUpperCase()+last.slice(1):h}
  for(const d of DOCS){d.people=new Set(d.people);byUrl.set(clean(d.url),d)}
- const cite=(i,title,url)=>{const k=/^https?:/.test(url)?clean(url):'';if(!k)return;let d=byUrl.get(k);if(!d){d={id:'w'+DOCS.length,kind:'web',year:0,people:new Set(),url,title:[title,title],text:['',''],images:[]};byUrl.set(k,d);DOCS.push(d)}d.people.add(i)}
+ const cite=(i,title,url)=>{const k=/^https?:/.test(url)?clean(url):'';if(!k)return;let d=byUrl.get(k);if(!d){title=named(title,url);d={id:'w'+DOCS.length,kind:'web',year:0,people:new Set(),url,title:[title,title],text:['',''],images:[]};byUrl.set(k,d);DOCS.push(d)}d.people.add(i)}
  for(const k of Object.keys(sources)){const [,,,u]=sources[k];if(u){const d={id:'s'+k,key:k,kind:'web',year:0,people:new Set(),url:u,images:[]};if(!byUrl.has(clean(u))){byUrl.set(clean(u),d);DOCS.push(d)}}}
  for(let i=0;i<N;i++)for(const [t,u] of sourcesOf(i))cite(i,t,u)
  for(const e of current.edges)for(const m of (e.source||'').matchAll(/([^·]*?)\s*·?\s*(https?:\/\/\S+)/g))for(const i of [e.a,e.b])cite(i,m[1].trim()||new URL(m[2]).host.replace('www.',''),m[2])
@@ -292,6 +294,24 @@ function lifeOf(i){
  for(const [y,p,place,title] of events)if(p===i&&!/^(Birth|Death|Nace|Fallece|Muere)/.test(title)){const t=tr(title),own=t.match(/^\d{4}-\d\d-\d\d(?= · )/);put(own?own[0]:''+y,own?t.slice(13).split(' · ')[0]:t,place)}
  for(const c of down[i])if(who(c).birth)put(who(c).birth,L('Nace ','Birth of ')+plain(c),who(c).birthplace)
  return out.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>({...e,doc:docsOf[i].find(d=>d.images.length&&d.year===+e.date.slice(0,4)&&d.kind!=='book')}))}
+// Timeline told as stories: dated documents first, then every other dated event
+let telling=true
+function stories(){
+ const out=DOCS.filter(d=>d.year&&(d.kind==='letter'||d.kind==='gazette')).map(d=>({date:''+d.year,text:titleOf(d),more:textOf(d),people:d.people,doc:d})),
+  add=(date,text,place,ps)=>{const y=date.slice(0,4);if(!out.some(o=>o.date.slice(0,4)===y&&o.people.some(i=>ps.includes(i))&&(o.doc||o.text===text)))out.push({date,text,place,people:ps})}
+ for(const e of bundle?.life||[])add(e.date,e.text,e.place,e.people)
+ for(const [y,i,place,title] of events)if(i<N){const [text,...more]=tr(title).replace(/^\d{4}-\d\d-\d\d · /,'').split(' · ');if(!/^(Nace|Nacimiento|Birth|Born)/.test(text)){add(''+y,text,tr(place||''),[i]);const o=out[out.length-1];if(o.text===text&&more.length)o.more=more.join(' · ')}}
+ const q=norm($('q').value.trim());return out.filter(o=>!q||norm(o.text+' '+(o.place||'')+' '+o.people.map(plain).join(' ')).includes(q)).sort((a,b)=>a.date.localeCompare(b.date))}
+function drawStories(){
+ let last='';const all=stories()
+ $('view').insertAdjacentHTML('afterbegin','<div class="tell"><button data-tell="1" aria-pressed="'+telling+'">'+L('Historias','Stories')+'</button><button data-tell="" aria-pressed="'+!telling+'">'+L('Todas las vidas','All lives')+'</button></div>')
+ $('view').classList.toggle('told',telling);if(!telling)return
+ const bar=$('view').firstChild;$('view').replaceChildren(bar);bar.insertAdjacentHTML('afterend','<ol class="stories">'+all.map(o=>{const y=o.date.slice(0,4),first=y!==last;last=y
+  return '<li><b class="yr">'+(first?y:'')+'</b><div class="pic">'+(o.doc?card(o.doc):'')+'</div><div class="what"><h3>'+esc(o.text)+'</h3><p>'+[o.date.length>4?when(o.date):'',esc(o.place||'')].filter(Boolean).join(' · ')+(o.more?(o.date.length>4||o.place?'<br>':'')+esc(o.more):'')+'</p><div class="cast">'+o.people.slice(0,4).map(i=>'<button data-i="'+i+'">'+badge(i)+name(i)+'</button>').join('')+'</div></div></li>'}).join('')+'</ol>'+(all.length?'':'<p>'+tr('No matching events.')+'</p>'))}
+$('view').addEventListener('click',e=>{if(tab!=='Timeline')return;const t=e.target.closest('[data-tell]'),d=e.target.closest('[data-doc]'),i=e.target.closest('.cast [data-i]')
+ if(t){telling=!!t.dataset.tell;return render()}
+ if(d)return look(DOCS.find(x=>x.id===d.dataset.doc),stories().filter(o=>o.doc).map(o=>o.doc),d.getBoundingClientRect())
+ if(i)open(+i.dataset.i)})
 const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),wall:()=>L('Arrastra para recorrer la pared. Pulsa una página para leerla.','Drag to explore the wall. Press a page to read it.'),index:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Acércate para leer los nombres o pulsa una ficha. Los puntos marcan enlaces sin confirmar.','Zoom in to read names, or press a card. Dotted lines are unproven links.'),walk:()=>''}
 function chrome(){
  $('modes').innerHTML=(docModes.includes(mode)?[['bubbles',L('Por persona','By person')],['wall',L('Galería','Gallery')],['index',L('Índice','Index')]]:[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')],['walk',L('Camino','Path')]]).map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
@@ -304,6 +324,7 @@ function chrome(){
 const base=render
 render=function(){
  document.body.classList.add('framed');document.body.classList.toggle('explore',tab==='Tree'||tab==='Documents');base()
+ $('view').classList.remove('told');if(tab==='Timeline')drawStories();document.body.classList.toggle('telling',tab==='Timeline'&&telling)
  if(tab!=='Tree'&&tab!=='Documents'){drawn='';return}
  if((tab==='Documents')!==docModes.includes(mode)){if(film)film();mode=tab==='Documents'?docMode:treeMode;chosen=-1;hotLine=-1;drawn='';$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[mode])}
  if(focusId===3&&chosen<0)focusId=0
