@@ -139,7 +139,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Padre de Avram según una recopilación rumana. Geni da a Avram como hijo de Leon y Rebecca, con seis hermanos. MyHeritage confirma que ese Avram es el marido de Elza Lessner: también le da seis hermanos, entre ellos Sheina (Jeni) Brudiu y Clara Cohen. Son árboles que editan los usuarios; falta un documento.\nEn una entrevista, Valerio contó que su abuelo paterno era ruso, huyó tras la Revolución de 1917 y se casó en Rumanía, pero no dijo su nombre. Si el árbol de Geni es correcto, Leon ya tenía una hija nacida hacia 1907 o antes. La fecha de la huida o la de la boda podrían estar mal recordadas.\nhttps://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/\nPista: en Bucarest se conserva una lista de 1906 de la comunidad judía de Bârlad. Si Leon aparece en ella, llegó antes de 1917.",
+    "notes": "Tuvo una ferretería en Rumanía, «La Două Ciocane» («A los dos martillos»). Su nombre está en el rótulo, en una foto que conserva la familia.\nProbablemente estaba en la calle principal de Bârlad. El rótulo vecino termina en «…LENDID», y en esa calle estaba el Hotel Splendid, que se hundió en el terremoto de 1940. Si es ese hotel, la foto es anterior.\nhttps://www.ziarulobiectiv.ro/legendele-barladului-viata-de-altadata-pe-strada-strada-principala-povesti-cu-farmec-din-spatele-zidurilor-care-nu-mai-sunt-si-negustorii-de-faima-ai-urbei/\nPadre de Avram según una recopilación rumana. Geni da a Avram como hijo de Leon y Rebecca, con seis hermanos. MyHeritage confirma que ese Avram es el marido de Elza Lessner: también le da seis hermanos, entre ellos Sheina (Jeni) Brudiu y Clara Cohen. Son árboles que editan los usuarios; falta un documento.\nEn una entrevista, Valerio contó que su abuelo paterno era ruso, huyó tras la Revolución de 1917 y se casó en Rumanía, pero no dijo su nombre. Si el árbol de Geni es correcto, Leon ya tenía una hija nacida hacia 1907 o antes. La fecha de la huida o la de la boda podrían estar mal recordadas.\nhttps://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/\nPista: en Bucarest se conserva una lista de 1906 de la comunidad judía de Bârlad. Si Leon aparece en ella, llegó antes de 1917.",
     "source": "R",
     "status": "probable",
     "generation": 4,
@@ -8056,6 +8056,31 @@
      "retrato-4.webp",
      300,
      200
+    ]
+   ]
+  },
+  {
+   "id": "dos-martillos",
+   "kind": "photo",
+   "year": 0,
+   "people": [
+    11
+   ],
+   "url": "",
+   "title": [
+    "La ferretería «A los dos martillos»",
+    "The hardware shop “At the Two Hammers”"
+   ],
+   "text": [
+    "El rótulo dice en rumano: «Magazin cu fierărie La “Două Ciocane”, Leon Lazarov». Vendía herramientas, cubos, ollas y artículos para la casa. No lleva fecha ni lugar, pero probablemente es la calle principal de Bârlad antes de 1940: el rótulo vecino termina en «…LENDID», como el Hotel Splendid de esa calle, hundido en el terremoto de aquel año. Falta confirmar quién es el hombre de la puerta.",
+    "The Romanian sign reads: “Magazin cu fierărie La ‘Două Ciocane’, Leon Lazarov”. It sold tools, buckets, pots and household goods. There is no date or place, but it is probably Bârlad’s main street before 1940: the next sign ends in “…LENDID”, like the Hotel Splendid on that street, which collapsed in that year’s earthquake. The man in the doorway is not yet confirmed."
+   ],
+   "credit": "Archivo familiar",
+   "images": [
+    [
+     "dos-martillos-1.webp",
+     1261,
+     768
     ]
    ]
   }

@@ -74,3 +74,4 @@ This repository is public. For living relatives, record names and relationships 
 - BOE and Gaceta de Madrid: posts, exams and appointments.
 - Published interviews with Valerio Lazarov, for the Romanian side.
 - MyHeritage, Geni, JewishGen and several local archives could not be read automatically. They need a person in a browser.
+- Leon Lazarov owned a hardware shop in Romania called La Două Ciocane (At the Two Hammers). His name is on the shop sign in a family photo. The photo shows no town or date. A neighbouring sign ends in “LENDID”. Bârlad had a Hotel Splendid on its main street until the 1940 earthquake (Ziarul Obiectiv), so the shop was probably there, and the photo earlier than that.

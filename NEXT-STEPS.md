@@ -40,6 +40,13 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Perfiles de Leon, Rebecca, Clara y Elza: apellido de nacimiento y fechas
 - [ ] Preguntar a quien los lleva de dónde salen los datos
 
+**La ferretería de Leon, «La Două Ciocane»**
+- [ ] Mirar si la foto original tiene algo escrito detrás: ciudad, fecha o sello del fotógrafo
+- [ ] Anuario Socec 1924–25 y otros anuarios comerciales rumanos: Bârlad, apartado «fierărie»
+- [ ] *Monitorul Oficial* en Arcanum (de pago): `"Leon Lazarov"`, `"Două Ciocane"`
+- [ ] Archivos Nacionales de Rumanía, sede de Vaslui: registro mercantil y expedientes sobre negocios judíos de 1940–1944
+- [ ] Preguntar en grupos de fotos antiguas de Bârlad por la tienda y por su vecino «Splendid»
+
 **Archivos**
 - [ ] Acta de boda de Avram Lazarov y Elza Lessner: primero Bârlad, después Piatra Neamț y Târgu Ocna
 - [ ] Acta de nacimiento de Valerio Lazarov, 1935

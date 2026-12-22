@@ -27,7 +27,7 @@ export function check(data){
   j.stops.forEach((s,k)=>ok(/^https:\/\//.test(s.url)&&(!k||s.year>=j.stops[k-1].year),'Bad stop: '+s.text))
  }
  for(const e of data.life||[])ok(e.people.length&&e.people.every(i=>i<n)&&/^\d{4}(-\d\d){0,2}$/.test(e.date),'Bad life event: '+e.text)
- for(const x of data.docs||[])ok(x.people.length&&x.people.every(i=>i<n)&&x.images.every(f=>existsSync('site/docs/'+f[0]))&&/^https:/.test(x.url),'Bad document: '+x.id)
+ for(const x of data.docs||[])ok(x.people.length&&x.people.every(i=>i<n)&&x.images.every(f=>existsSync('site/docs/'+f[0]))&&(x.kind==='photo'&&!x.url||/^https:/.test(x.url)),'Bad document: '+x.id)
  const listed=data.lines.flatMap(l=>l.people)
  ok(new Set(listed).size===listed.length&&listed.every(i=>i<n),'A person is in two family lines')
 }
