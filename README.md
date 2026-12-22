@@ -19,6 +19,10 @@ The hosted atlas uses the owner-only Sites login. Keep that audience unchanged. 
 
 **Download backup** includes all editable records and relationships in plain JSON. Keep this file private. The offline overlay still covers the first 13 names and original seed event. The curated GEDCOM covers only the original verified relationships. Archival evidence and dates remain visible alongside user-entered events. Only known cities have map coordinates. The earlier offline guide describes the standalone file, which has no cloud saves.
 
+## Published interface
+
+`site/` holds what only the published page uses: `views.js` (Abanico, Árbol and Camino, the person panel and search) and `views.css`. `build-static.mjs` copies the folder and loads it after the script in `index.html`, whose data and tree layout it reuses. `site/vendor/` has D3, Motion and the Newsreader and Inter fonts with their licences; all are free to use. `#abanico`, `#arbol` and `#camino` link to each view. Animations are off for visitors who ask for reduced motion.
+
 ## Language and views
 
 Spanish is the default; the header button switches to English and remembers the choice on that device. English text in the code is the lookup key for the `ES` dictionary, with `ES_BIOS` and `ES_SOURCES` beside it. `node test.mjs` fails if a source, event, profile or labelled control lacks Spanish. **Close family** derives siblings and co-parents from shared links for display only. **Full tree** shows one family line at a time, oldest generation first, with older generations folded until opened from a card. **Whole family** shows every line. `tests/tree.py` checks this layout on the public build; it needs `CHROMIUM` set as for `tests/browser.py`.

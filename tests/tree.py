@@ -1,4 +1,4 @@
-"""Checks the branch tree on the real public build: layout, folding and search."""
+"""Checks the fan, path and branch tree on the real public build: layout, folding, routes and search."""
 import subprocess
 from os import environ
 from pathlib import Path
@@ -11,12 +11,28 @@ n.forEach((a,i)=>n.forEach((b,j)=>{if(i<j&&Math.abs(a[0]-b[0])<187&&Math.abs(a[1
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=environ.get('CHROMIUM'))
  for width in (1280,390):
-  page=browser.new_page(viewport={'width':width,'height':850})
+  page=browser.new_page(viewport={'width':width,'height':850},reduced_motion='reduce')
   errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto((root/'dist/public/index.html').as_uri())
-  page.get_by_role('button',name='Árbol completo',exact=True).click()
   total=page.evaluate('people.length')
+  # Fan: every ancestor of the starting person has a cell, and choosing one opens their profile.
+  want=page.evaluate("(()=>{const s=new Set([0]);for(const i of s)for(const e of links)if(kind(e)==='parent'&&e[0]===i)s.add(e[1]);return [...s]})()")
+  assert set(want)==set(page.evaluate("[...document.querySelectorAll('.cell')].map(e=>+e.dataset.i)"))
+  assert not page.evaluate("[...document.querySelectorAll('#fan path')].filter(e=>/NaN/.test(e.getAttribute('d'))||!e.getAttribute('d')).length")
+  for i in want[::9]:
+   page.evaluate('i=>pick(i)',i)
+   assert page.inner_text('#sheet h2')==page.evaluate('i=>plain(i)',i)
+   assert page.locator('.cell.hot').count()>1 or i==0
+  page.fill('#who','clara lessner')
+  page.locator('#hits button').first.click()
+  assert 'Clara Lessner' in page.inner_text('#sheet')
+  # Path: goes through the chosen person, and switching branch changes the rest.
+  page.click('[data-do=walk]')
+  assert page.locator('.step h3').last.inner_text()=='Clara Lessner'
+  page.locator('.turn').first.click()
+  assert page.locator('.step').count()>5
+  page.click('[data-mode=tree]')
   for line in page.evaluate('[-1,...lines.keys()]'):
    page.evaluate('n=>{setBranch(n);setAllOpen(false)}',line)
    closed,clash=page.evaluate(LAYOUT)
@@ -46,9 +62,19 @@ return out}''')
    assert page.locator('.node.active').count()==1,i
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   # Year labels on the timeline must not run into each other.
+  page.click('#shut')
   page.locator('#nav button').nth(2).click()
   spots=page.evaluate("[...document.querySelectorAll('.grid b')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]}).sort((a,b)=>a[0]-b[0])")
   assert spots and all(x[1]<=y[0] for x,y in zip(spots,spots[1:])),('years',width)
   assert not errors,errors
+ # With motion on, cards must all be visible again once the animations end.
+ page=browser.new_page(viewport={'width':1280,'height':850})
+ page.goto((root/'dist/public/index.html').as_uri()+'#arbol')
+ for line in (0,2,5):
+  page.evaluate('n=>setBranch(n)',line)
+  page.wait_for_timeout(300)
+  page.evaluate('setAllOpen(true)')
+  page.wait_for_timeout(2600)
+  assert page.evaluate("[...document.querySelectorAll('.node,.wire')].every(e=>+getComputedStyle(e).opacity===1)"),('hidden cards',line)
  browser.close()
-print('Branch tree: no overlaps, everyone reachable, timeline years, folding and selection passed')
+print('Fan, path and branch tree: nobody missing, no overlaps, folding, selection and timeline years passed')

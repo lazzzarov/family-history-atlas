@@ -1,7 +1,7 @@
 // Builds the static site from index.html and data/family.json.
 //   node build-static.mjs          public copy: living people keep only name and relationships
 //   node build-static.mjs --full   private copy with every field and the editor
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs'
 
 export function prepare(data,full){
  const {living=[],publicFigures=[],...rest}=structuredClone(data)
@@ -37,8 +37,10 @@ if(import.meta.main??process.argv[1]?.endsWith('build-static.mjs')){
  new Function('tree',validation+';validateTree(tree)')(data.tree)
  const json=JSON.stringify(prepare(data,full)).replaceAll('<','\\u003c')
  mkdirSync(out,{recursive:true})
+ cpSync('site',out,{recursive:true})
  writeFileSync(out+'/index.html',page
   .replace('<title>','<meta name="robots" content="noindex,nofollow"><title>')
-  .replace('<script>',()=>'<script type="application/json" id="family-data">'+json+'</script>\n<script>'))
+  .replace('<script>',()=>'<link rel="stylesheet" href="views.css">\n<script type="application/json" id="family-data">'+json+'</script>\n<script>')
+  .replace(/<\/script><\/html>\s*$/,()=>'</script>\n'+['vendor/d3.min.js','vendor/motion.min.js','views.js'].map(x=>'<script src="'+x+'"></script>').join('\n')+'</html>\n'))
  console.log('Built '+out+'/index.html')
 }
