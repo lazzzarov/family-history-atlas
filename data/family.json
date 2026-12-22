@@ -355,7 +355,7 @@
     "death": "1902-07-23",
     "birthplace": "Cáceres",
     "deathplace": "Cáceres",
-    "notes": "Se casó en Villanueva de la Serena el 30 de abril de 1870. No es la misma persona que su hermano Joaquín Bibiano.",
+    "notes": "Se casó en Villanueva de la Serena el 30 de abril de 1870. No es la misma persona que su hermano Joaquín Bibiano.\nLos documentos prueban que el padre de María de los Dolores fue un hermano de Matilde de Mayoralgo y Ovando, pero no dan su nombre de pila. No pudo ser Joaquín Bibiano, que murió en 1878.",
     "source": "Árbol Geneanet lmvillena (resumen de búsqueda) · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)",
     "status": "probable",
     "generation": 6,
@@ -943,7 +943,7 @@
     "death": "1797",
     "birthplace": "Badajoz",
     "deathplace": "Madrid",
-    "notes": "Primer conde de los Acevedos.",
+    "notes": "Primer conde de los Acevedos, título concedido en 1780. Un documento de 1764 lo nombra como hijo único de la condesa viuda de la Roca y del difunto conde.",
     "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos",
     "status": "probable",
     "generation": 9,
@@ -1015,7 +1015,7 @@
     "death": "1685",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
+    "notes": "Un estudio la llama María Antonia Vera y de Vargas. Que fuera hija de Fernando de Vera y Zúñiga es el enlace más débil de esta línea: lo dicen estudios modernos, pero falta un documento de la época.",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
     "status": "probable",
     "generation": 12,
@@ -2304,6 +2304,186 @@
     "status": "possible",
     "generation": 7,
     "branch": "p"
+   },
+   {
+    "name": "Joaquín de Ovando y Adorno",
+    "birth": "",
+    "death": "1813-10-03",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Teniente coronel y señor de Las Seguras. Se casó en Brozas el 8 de diciembre de 1801.",
+    "source": "Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV",
+    "status": "probable",
+    "generation": 8,
+    "branch": "m"
+   },
+   {
+    "name": "María Ignacia de Porres Topete",
+    "birth": "1778-06-02",
+    "death": "1830-05-17",
+    "birthplace": "Brozas",
+    "deathplace": "Malpartida de Cáceres",
+    "notes": "Hermana del quinto conde de Canilleros.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV",
+    "status": "probable",
+    "generation": 8,
+    "branch": "m"
+   },
+   {
+    "name": "Joaquín María de Ovando y Calderón",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Otro árbol lo llama Joaquín Ovando Ulloa.",
+    "source": "Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV",
+    "status": "possible",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "Elvira de Adorno Spínola",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV",
+    "status": "probable",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro Gabriel de Porres y Arévalo Sedeño",
+    "birth": "1746-11-23",
+    "death": "1795-05-04",
+    "birthplace": "Brozas",
+    "deathplace": "Brozas",
+    "notes": "Cuarto conde de Canilleros. Se casó en Alcántara el 5 de agosto de 1775.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "María de la Consolación Topete y Perero",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "Diego de Porres Eraso y Roco de Godoy",
+    "birth": "1711",
+    "death": "1780-06-29",
+    "birthplace": "Brozas",
+    "deathplace": "Brozas",
+    "notes": "Tercer conde de Canilleros.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 10,
+    "branch": "m"
+   },
+   {
+    "name": "Ignacia de Arévalo Sedeño y Cabeza de Vaca",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 10,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro Bernardo de Porres y Acuña",
+    "birth": "1686",
+    "death": "1772-09-24",
+    "birthplace": "Brozas",
+    "deathplace": "Brozas",
+    "notes": "Segundo conde de Canilleros. Se casó en Trujillo el 15 de abril de 1709.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 11,
+    "branch": "m"
+   },
+   {
+    "name": "Inés Ventura de Eraso",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Era viuda del marqués de Sofraga.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 11,
+    "branch": "m"
+   },
+   {
+    "name": "Diego de Porres y Silva Montemayor",
+    "birth": "1652",
+    "death": "",
+    "birthplace": "Brozas",
+    "deathplace": "",
+    "notes": "Murió antes que su padre y no llegó a ser conde. Se casó en Madrid el 24 de octubre de 1683.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 12,
+    "branch": "m"
+   },
+   {
+    "name": "Ángela de Acuña Altamirano",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 12,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro de Porres y Silva",
+    "birth": "1628",
+    "death": "1699-12-07",
+    "birthplace": "Jerez de los Caballeros",
+    "deathplace": "Brozas",
+    "notes": "Primer conde de Canilleros y caballero de Santiago. Fue corregidor de Ávila, Logroño, Granada y Segovia.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 13,
+    "branch": "m"
+   },
+   {
+    "name": "María Francisca de Montemayor",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Se casó el 4 de octubre de 1646.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros",
+    "status": "probable",
+    "generation": 13,
+    "branch": "m"
+   },
+   {
+    "name": "Antonia de Vera",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "No se ha encontrado relación con los Vera de la casa de la Roca.",
+    "source": "Estudio en el repositorio de la Universidad de Extremadura (resumen de búsqueda) · https://dehesa.unex.es/server/api/core/bitstreams/ba66fa2a-19d0-4c80-a8ba-633500aec7cb/content",
+    "status": "possible",
+    "generation": 10,
+    "branch": "m"
    }
   ],
   "edges": [
@@ -2627,7 +2807,7 @@
     "b": 34,
     "type": "parent",
     "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos"
+    "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · J. Baillo de Porlier, Anales de la RAMHG 11 (2008), pág. 310 · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-03_baillo_de_porlier.pdf"
    },
    {
     "a": 30,
@@ -3144,15 +3324,15 @@
     "a": 78,
     "b": 80,
     "type": "parent",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · Documento de 1764 transcrito por P. Castellanos Bote, Estudio histórico de la Casa del Cordón de Badajoz, págs. 53-55 · https://dialnet.unirioja.es/descarga/articulo/8490241.pdf"
    },
    {
     "a": 78,
     "b": 81,
     "type": "parent",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · Documento de 1764 transcrito por P. Castellanos Bote, Estudio histórico de la Casa del Cordón de Badajoz, págs. 53-55 · https://dialnet.unirioja.es/descarga/articulo/8490241.pdf"
    },
    {
     "a": 80,
@@ -3166,7 +3346,7 @@
     "b": 82,
     "type": "parent",
     "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · R. Orantos Martín, De la nobleza del Sacro Imperio en el Reino de España · https://dialnet.unirioja.es/descarga/articulo/5856425.pdf"
    },
    {
     "a": 80,
@@ -3187,7 +3367,7 @@
     "b": 84,
     "type": "parent",
     "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · R. Orantos Martín, De la nobleza del Sacro Imperio en el Reino de España · https://dialnet.unirioja.es/descarga/articulo/5856425.pdf"
    },
    {
     "a": 82,
@@ -3208,7 +3388,7 @@
     "b": 86,
     "type": "parent",
     "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · R. Orantos Martín, De la nobleza del Sacro Imperio en el Reino de España · https://dialnet.unirioja.es/descarga/articulo/5856425.pdf"
    },
    {
     "a": 84,
@@ -4322,6 +4502,160 @@
     "type": "spouse",
     "status": "possible",
     "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/F/Florez/"
+   },
+   {
+    "a": 32,
+    "b": 192,
+    "type": "parent",
+    "status": "probable",
+    "source": "Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV"
+   },
+   {
+    "a": 32,
+    "b": 193,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV"
+   },
+   {
+    "a": 192,
+    "b": 193,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV"
+   },
+   {
+    "a": 192,
+    "b": 194,
+    "type": "parent",
+    "status": "possible",
+    "source": "Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV"
+   },
+   {
+    "a": 192,
+    "b": 195,
+    "type": "parent",
+    "status": "probable",
+    "source": "Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV"
+   },
+   {
+    "a": 194,
+    "b": 195,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Los Sánchez Arjona, cap. XXIV (resumen de búsqueda) · https://www.familiasanchezarjona.com/index.php/Los_S%C3%A1nchez_Arjona/Cap%C3%ADtulo_XXIV"
+   },
+   {
+    "a": 193,
+    "b": 196,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 193,
+    "b": 197,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 196,
+    "b": 197,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 196,
+    "b": 198,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 196,
+    "b": 199,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 198,
+    "b": 199,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 198,
+    "b": 200,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 198,
+    "b": 201,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 200,
+    "b": 201,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 200,
+    "b": 202,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 200,
+    "b": 203,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 202,
+    "b": 203,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 202,
+    "b": 204,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 202,
+    "b": 205,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 204,
+    "b": 205,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_Canilleros"
+   },
+   {
+    "a": 73,
+    "b": 206,
+    "type": "parent",
+    "status": "possible",
+    "source": "Estudio en el repositorio de la Universidad de Extremadura (resumen de búsqueda) · https://dehesa.unex.es/server/api/core/bitstreams/ba66fa2a-19d0-4c80-a8ba-633500aec7cb/content"
    }
   ]
  },
@@ -4405,6 +4739,14 @@
   "París": [
    2.35,
    48.86
+  ],
+  "Jerez de los Caballeros": [
+   -6.77,
+   38.32
+  ],
+  "Malpartida de Cáceres": [
+   -6.51,
+   39.45
   ]
  },
  "events": [
@@ -4932,7 +5274,22 @@
     157,
     158,
     159,
-    160
+    160,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206
    ]
   }
  ],
