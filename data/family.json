@@ -7851,6 +7851,83 @@
    ]
   },
   {
+   "id": "retrato-4",
+   "kind": "portrait",
+   "year": 0,
+   "people": [
+    4
+   ],
+   "face": "cara-4.webp",
+   "url": "https://buenamusica.com/elsa-baeza/biografia",
+   "title": [
+    "Retrato de Elsa Baeza",
+    "Portrait of Elsa Baeza"
+   ],
+   "text": [
+    "Fotografía publicada en su biografía.",
+    "Photograph published with her biography."
+   ],
+   "credit": "Autor no indicado · BuenaMusica",
+   "images": [
+    [
+     "retrato-4.webp",
+     300,
+     200
+    ]
+   ]
+  },
+  {
+   "id": "dos-martillos",
+   "kind": "photo",
+   "year": 0,
+   "people": [
+    11
+   ],
+   "url": "",
+   "title": [
+    "La ferretería «A los dos martillos»",
+    "The hardware shop “At the Two Hammers”"
+   ],
+   "text": [
+    "El rótulo dice en rumano: «Magazin cu fierărie La “Două Ciocane”, Leon Lazarov». Vendía herramientas, cubos, ollas y artículos para la casa. No lleva fecha ni lugar, pero probablemente es la calle principal de Bârlad antes de 1940: el rótulo vecino termina en «…LENDID», como el Hotel Splendid de esa calle, hundido en el terremoto de aquel año. Falta confirmar quién es el hombre de la puerta.",
+    "The Romanian sign reads: “Magazin cu fierărie La ‘Două Ciocane’, Leon Lazarov”. It sold tools, buckets, pots and household goods. There is no date or place, but it is probably Bârlad’s main street before 1940: the next sign ends in “…LENDID”, like the Hotel Splendid on that street, which collapsed in that year’s earthquake. The man in the doorway is not yet confirmed."
+   ],
+   "credit": "Archivo familiar",
+   "images": [
+    [
+     "dos-martillos-1.webp",
+     1261,
+     768
+    ]
+   ]
+  },
+  {
+   "id": "retrato-3",
+   "kind": "portrait",
+   "year": 2008,
+   "people": [
+    3
+   ],
+   "face": "cara-3.webp",
+   "url": "https://commons.wikimedia.org/wiki/File:Valeriu_Lazarov_(cropped).jpg",
+   "title": [
+    "Retrato de Valerio Lazarov Lessner",
+    "Portrait of Valerio Lazarov Lessner"
+   ],
+   "text": [
+    "Valerio Lazarov en Cannes, abril de 2008.",
+    "Valerio Lazarov in Cannes, April 2008."
+   ],
+   "credit": "Pavelescu Mihai · CC BY 3.0 · Wikimedia Commons",
+   "images": [
+    [
+     "retrato-3.webp",
+     305,
+     370
+    ]
+   ]
+  },
+  {
    "id": "retrato-132",
    "kind": "portrait",
    "year": 0,
@@ -8030,57 +8107,6 @@
      "retrato-160.webp",
      236,
      307
-    ]
-   ]
-  },
-  {
-   "id": "retrato-4",
-   "kind": "portrait",
-   "year": 0,
-   "people": [
-    4
-   ],
-   "face": "cara-4.webp",
-   "url": "https://buenamusica.com/elsa-baeza/biografia",
-   "title": [
-    "Retrato de Elsa Baeza",
-    "Portrait of Elsa Baeza"
-   ],
-   "text": [
-    "Fotografía publicada en su biografía.",
-    "Photograph published with her biography."
-   ],
-   "credit": "Autor no indicado · BuenaMusica",
-   "images": [
-    [
-     "retrato-4.webp",
-     300,
-     200
-    ]
-   ]
-  },
-  {
-   "id": "dos-martillos",
-   "kind": "photo",
-   "year": 0,
-   "people": [
-    11
-   ],
-   "url": "",
-   "title": [
-    "La ferretería «A los dos martillos»",
-    "The hardware shop “At the Two Hammers”"
-   ],
-   "text": [
-    "El rótulo dice en rumano: «Magazin cu fierărie La “Două Ciocane”, Leon Lazarov». Vendía herramientas, cubos, ollas y artículos para la casa. No lleva fecha ni lugar, pero probablemente es la calle principal de Bârlad antes de 1940: el rótulo vecino termina en «…LENDID», como el Hotel Splendid de esa calle, hundido en el terremoto de aquel año. Falta confirmar quién es el hombre de la puerta.",
-    "The Romanian sign reads: “Magazin cu fierărie La ‘Două Ciocane’, Leon Lazarov”. It sold tools, buckets, pots and household goods. There is no date or place, but it is probably Bârlad’s main street before 1940: the next sign ends in “…LENDID”, like the Hotel Splendid on that street, which collapsed in that year’s earthquake. The man in the doorway is not yet confirmed."
-   ],
-   "credit": "Archivo familiar",
-   "images": [
-    [
-     "dos-martillos-1.webp",
-     1261,
-     768
     ]
    ]
   }
