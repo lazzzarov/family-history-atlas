@@ -530,6 +530,18 @@
     "branch": "p"
    },
    {
+    "name": "Deirdre Fitzpatrick",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar · https://es.wikipedia.org/wiki/Valerio_Lazarov",
+    "status": "probable",
+    "generation": 2,
+    "branch": "p"
+   },
+   {
     "name": "Adonella Azzoni",
     "birth": "",
     "death": "",
@@ -1528,28 +1540,28 @@
     "b": 44,
     "type": "spouse",
     "status": "probable",
-    "source": "5.º matrimonio, 1989–1996 · https://es.wikipedia.org/wiki/Valerio_Lazarov"
+    "source": "4.º matrimonio, 1978–1983 · https://es.wikipedia.org/wiki/Valerio_Lazarov"
    },
    {
     "a": 3,
     "b": 45,
     "type": "spouse",
     "status": "probable",
-    "source": "6.º matrimonio, 2001–2002 · https://es.wikipedia.org/wiki/Valerio_Lazarov"
+    "source": "5.º matrimonio, 1989–1996 · https://es.wikipedia.org/wiki/Valerio_Lazarov"
    },
    {
     "a": 3,
     "b": 46,
     "type": "spouse",
     "status": "probable",
-    "source": "7.º matrimonio, 2004–2009 · https://es.wikipedia.org/wiki/Valerio_Lazarov"
+    "source": "6.º matrimonio, 2001–2002 · https://es.wikipedia.org/wiki/Valerio_Lazarov"
    },
    {
-    "a": 47,
-    "b": 3,
-    "type": "parent",
-    "status": "family",
-    "source": "Relato familiar · https://es.wikipedia.org/wiki/Valerio_Lazarov"
+    "a": 3,
+    "b": 47,
+    "type": "spouse",
+    "status": "probable",
+    "source": "7.º matrimonio, 2004–2009 · https://es.wikipedia.org/wiki/Valerio_Lazarov"
    },
    {
     "a": 48,
@@ -1559,6 +1571,13 @@
     "source": "Relato familiar · https://es.wikipedia.org/wiki/Valerio_Lazarov"
    },
    {
+    "a": 48,
+    "b": 44,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Valerio_Lazarov"
+   },
+   {
     "a": 49,
     "b": 3,
     "type": "parent",
@@ -1581,17 +1600,24 @@
    },
    {
     "a": 50,
-    "b": 44,
+    "b": 45,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Valerio_Lazarov"
    },
    {
-    "a": 4,
-    "b": 51,
-    "type": "spouse",
+    "a": 51,
+    "b": 3,
+    "type": "parent",
     "status": "family",
-    "source": "Relato familiar"
+    "source": "Relato familiar · https://es.wikipedia.org/wiki/Valerio_Lazarov"
+   },
+   {
+    "a": 51,
+    "b": 45,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Valerio_Lazarov"
    },
    {
     "a": 4,
@@ -1601,21 +1627,28 @@
     "source": "Relato familiar"
    },
    {
-    "a": 53,
+    "a": 4,
+    "b": 53,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 54,
     "b": 4,
     "type": "parent",
     "status": "family",
     "source": "Relato familiar"
    },
    {
-    "a": 54,
+    "a": 55,
     "b": 27,
     "type": "parent",
     "status": "verified",
     "source": "Boda de Diego Rosado Mayoralgo, 4 septiembre 1931, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1931.pdf"
    },
    {
-    "a": 54,
+    "a": 55,
     "b": 28,
     "type": "parent",
     "status": "verified",
@@ -1623,66 +1656,59 @@
    },
    {
     "a": 28,
-    "b": 55,
+    "b": 56,
     "type": "sibling",
     "status": "verified",
     "source": "Esquela de Dolores Mayoralgo, 2 octubre 1945, recogida en Movimiento nobiliario · https://ramhg.es/movimiento-nobiliario-1941-1950/ (nombra a la condesa viuda como cuñada)"
    },
    {
     "a": 28,
-    "b": 56,
+    "b": 57,
     "type": "sibling",
     "status": "verified",
     "source": "Esquela de Dolores Mayoralgo, 2 octubre 1945, recogida en Movimiento nobiliario · https://ramhg.es/movimiento-nobiliario-1941-1950/"
    },
    {
     "a": 25,
-    "b": 57,
+    "b": 58,
     "type": "sibling",
     "status": "probable",
     "source": "Esquela de Elvira Torres de Castro, 4 diciembre 1939, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf (nombrados juntos como sobrinos)"
    },
    {
     "a": 25,
-    "b": 58,
+    "b": 59,
     "type": "parent",
     "status": "possible",
     "source": "Deducción por el orden de los nombres en la esquela de 1939 · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf"
    },
    {
-    "a": 58,
-    "b": 59,
-    "type": "sibling",
-    "status": "verified",
-    "source": "Esquela de Elvira Torres de Castro, 4 diciembre 1939, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf"
-   },
-   {
-    "a": 58,
+    "a": 59,
     "b": 60,
     "type": "sibling",
     "status": "verified",
     "source": "Esquela de Elvira Torres de Castro, 4 diciembre 1939, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf"
    },
    {
-    "a": 58,
+    "a": 59,
     "b": 61,
     "type": "sibling",
     "status": "verified",
     "source": "Esquela de Elvira Torres de Castro, 4 diciembre 1939, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf"
    },
    {
-    "a": 58,
+    "a": 59,
     "b": 62,
     "type": "sibling",
     "status": "verified",
     "source": "Esquela de Elvira Torres de Castro, 4 diciembre 1939, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf"
    },
    {
-    "a": 5,
-    "b": 64,
-    "type": "parent",
-    "status": "family",
-    "source": "Relato familiar"
+    "a": 59,
+    "b": 63,
+    "type": "sibling",
+    "status": "verified",
+    "source": "Esquela de Elvira Torres de Castro, 4 diciembre 1939, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf"
    },
    {
     "a": 5,
@@ -1692,55 +1718,41 @@
     "source": "Relato familiar"
    },
    {
-    "a": 64,
-    "b": 65,
+    "a": 5,
+    "b": 66,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 65,
+    "b": 66,
     "type": "spouse",
     "status": "family",
     "source": "Relato familiar"
    },
    {
-    "a": 65,
-    "b": 63,
+    "a": 66,
+    "b": 64,
     "type": "parent",
     "status": "probable",
     "source": "Los hijos conocidos de Demetrio llevan los mismos dos apellidos, Mestre Carretero. Ningún documento visto nombra a María Montserrat como hija suya · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
    },
    {
-    "a": 65,
-    "b": 66,
+    "a": 66,
+    "b": 67,
     "type": "parent",
     "status": "probable",
     "source": "Los hijos conocidos de Demetrio llevan los mismos dos apellidos, Mestre Carretero. Ningún documento visto nombra a María Montserrat como hija suya · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
    },
    {
-    "a": 63,
-    "b": 66,
+    "a": 64,
+    "b": 67,
     "type": "spouse",
     "status": "probable",
     "source": "Deducido de los apellidos de sus hijos · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
    },
    {
-    "a": 58,
-    "b": 67,
-    "type": "parent",
-    "status": "probable",
-    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
-   },
-   {
-    "a": 58,
-    "b": 68,
-    "type": "parent",
-    "status": "probable",
-    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
-   },
-   {
-    "a": 59,
-    "b": 67,
-    "type": "parent",
-    "status": "probable",
-    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
-   },
-   {
     "a": 59,
     "b": 68,
     "type": "parent",
@@ -1748,8 +1760,8 @@
     "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
    },
    {
-    "a": 60,
-    "b": 67,
+    "a": 59,
+    "b": 69,
     "type": "parent",
     "status": "probable",
     "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
@@ -1762,8 +1774,8 @@
     "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
    },
    {
-    "a": 61,
-    "b": 67,
+    "a": 60,
+    "b": 69,
     "type": "parent",
     "status": "probable",
     "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
@@ -1776,8 +1788,8 @@
     "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
    },
    {
-    "a": 62,
-    "b": 67,
+    "a": 61,
+    "b": 69,
     "type": "parent",
     "status": "probable",
     "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
@@ -1790,56 +1802,77 @@
     "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
    },
    {
-    "a": 67,
+    "a": 62,
+    "b": 69,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 63,
     "b": 68,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 63,
+    "b": 69,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 68,
+    "b": 69,
     "type": "spouse",
     "status": "verified",
     "source": "Gaceta de Madrid, 24 septiembre 1894 · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
    },
    {
-    "a": 69,
-    "b": 70,
+    "a": 70,
+    "b": 71,
     "type": "sibling",
     "status": "verified",
     "source": "Gaceta de Madrid, 3 enero 1901 · https://www.boe.es/datos/pdfs/BOE//1901/003/A00027-00027.pdf"
    },
    {
     "a": 29,
-    "b": 70,
+    "b": 71,
     "type": "sibling",
     "status": "probable",
     "source": "El título pasó a Miguel como «sobrino carnal» de Matilde · Gaceta de Madrid, 1925 · https://www.boe.es/datos/pdfs/BOE//1925/211/A00687-00687.pdf"
    },
    {
     "a": 29,
-    "b": 69,
+    "b": 70,
     "type": "sibling",
     "status": "probable",
     "source": "Hermano de Matilde · https://www.boe.es/datos/pdfs/BOE//1901/003/A00027-00027.pdf"
    },
    {
-    "a": 55,
+    "a": 56,
     "b": 29,
     "type": "parent",
     "status": "probable",
     "source": "Hermanos de Dolores según su esquela de 1945 · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)"
    },
    {
-    "a": 55,
+    "a": 56,
     "b": 30,
     "type": "parent",
     "status": "probable",
     "source": "Hermanos de Dolores según su esquela de 1945 · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)"
    },
    {
-    "a": 56,
+    "a": 57,
     "b": 29,
     "type": "parent",
     "status": "probable",
     "source": "Hermanos de Dolores según su esquela de 1945 · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)"
    },
    {
-    "a": 56,
+    "a": 57,
     "b": 30,
     "type": "parent",
     "status": "probable",
@@ -1854,59 +1887,52 @@
    },
    {
     "a": 33,
-    "b": 71,
+    "b": 72,
     "type": "parent",
     "status": "probable",
     "source": "Declaración de matrimonio de su hijo, 1800 · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
    },
    {
     "a": 33,
-    "b": 72,
+    "b": 73,
     "type": "parent",
     "status": "probable",
     "source": "Declaración de matrimonio de su hijo, 1800 · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
    },
    {
-    "a": 71,
-    "b": 72,
+    "a": 72,
+    "b": 73,
     "type": "spouse",
     "status": "probable",
     "source": "Declaración de matrimonio de su hijo, 1800 · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
    },
    {
     "a": 38,
-    "b": 71,
+    "b": 72,
     "type": "parent",
     "status": "possible",
     "source": "Árbol Geni (resumen de búsqueda). Su madre está por aclarar, porque el padre se casó dos veces"
    },
    {
-    "a": 71,
-    "b": 73,
-    "type": "parent",
-    "status": "possible",
-    "source": "Árbol Geneanet (resumen de búsqueda)"
-   },
-   {
-    "a": 71,
+    "a": 72,
     "b": 74,
     "type": "parent",
     "status": "possible",
     "source": "Árbol Geneanet (resumen de búsqueda)"
    },
    {
-    "a": 73,
-    "b": 74,
-    "type": "spouse",
-    "status": "possible",
-    "source": "Árbol Geneanet (resumen de búsqueda)"
-   },
-   {
-    "a": 36,
+    "a": 72,
     "b": 75,
     "type": "parent",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
+    "status": "possible",
+    "source": "Árbol Geneanet (resumen de búsqueda)"
+   },
+   {
+    "a": 74,
+    "b": 75,
+    "type": "spouse",
+    "status": "possible",
+    "source": "Árbol Geneanet (resumen de búsqueda)"
    },
    {
     "a": 36,
@@ -1916,18 +1942,18 @@
     "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
    },
    {
-    "a": 75,
-    "b": 76,
-    "type": "spouse",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
-   },
-   {
-    "a": 34,
+    "a": 36,
     "b": 77,
     "type": "parent",
     "status": "probable",
-    "source": "Condado de los Acevedos · https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
+   },
+   {
+    "a": 76,
+    "b": 77,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
    },
    {
     "a": 34,
@@ -1937,135 +1963,128 @@
     "source": "Condado de los Acevedos · https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
    },
    {
-    "a": 77,
-    "b": 78,
+    "a": 34,
+    "b": 79,
+    "type": "parent",
+    "status": "probable",
+    "source": "Condado de los Acevedos · https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 78,
+    "b": 79,
     "type": "spouse",
     "status": "probable",
     "source": "Condado de los Acevedos · https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
    },
    {
-    "a": 77,
-    "b": 79,
-    "type": "parent",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
-   },
-   {
-    "a": 77,
+    "a": 78,
     "b": 80,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 79,
-    "b": 80,
-    "type": "spouse",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
-   },
-   {
-    "a": 79,
+    "a": 78,
     "b": 81,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 79,
+    "a": 80,
+    "b": 81,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 80,
     "b": 82,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 81,
-    "b": 82,
-    "type": "spouse",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
-   },
-   {
-    "a": 81,
+    "a": 80,
     "b": 83,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 81,
+    "a": 82,
+    "b": 83,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 82,
     "b": 84,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 83,
-    "b": 84,
-    "type": "spouse",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
-   },
-   {
-    "a": 83,
+    "a": 82,
     "b": 85,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 83,
+    "a": 84,
+    "b": 85,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 84,
     "b": 86,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 85,
-    "b": 86,
-    "type": "spouse",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
-   },
-   {
-    "a": 85,
+    "a": 84,
     "b": 87,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 85,
+    "a": 86,
+    "b": 87,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 86,
     "b": 88,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 87,
-    "b": 88,
-    "type": "spouse",
-    "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
-   },
-   {
-    "a": 87,
+    "a": 86,
     "b": 89,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 87,
-    "b": 90,
-    "type": "parent",
+    "a": 88,
+    "b": 89,
+    "type": "spouse",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 89,
+    "a": 88,
     "b": 90,
-    "type": "spouse",
+    "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
@@ -2077,22 +2096,36 @@
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 88,
+    "a": 90,
+    "b": 91,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 89,
     "b": 92,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 91,
-    "b": 92,
+    "a": 89,
+    "b": 93,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 92,
+    "b": 93,
     "type": "spouse",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    },
    {
-    "a": 90,
-    "b": 93,
+    "a": 91,
+    "b": 94,
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
@@ -2180,7 +2213,7 @@
   },
   {
    "year": 1894,
-   "person": 63,
+   "person": 64,
    "place": "Medina del Campo",
    "title": "Nace el 9 de abril",
    "status": "probable",
@@ -2188,7 +2221,7 @@
   },
   {
    "year": 1894,
-   "person": 67,
+   "person": 68,
    "place": "Cáceres",
    "title": "Fallece el 12 de junio",
    "status": "verified",
@@ -2228,7 +2261,7 @@
   },
   {
    "year": 1931,
-   "person": 54,
+   "person": 55,
    "place": "Salamanca",
    "title": "Boda con Mercedes Blanco · 4 de septiembre",
    "status": "verified",
@@ -2236,7 +2269,7 @@
   },
   {
    "year": 1933,
-   "person": 63,
+   "person": 64,
    "place": "Tenerife",
    "title": "Delegado de Telefónica en Canarias",
    "status": "probable",
@@ -2268,7 +2301,7 @@
   },
   {
    "year": 1939,
-   "person": 59,
+   "person": 60,
    "place": "Cáceres",
    "title": "Fallece a los 61 años",
    "status": "verified",
@@ -2284,7 +2317,7 @@
   },
   {
    "year": 1940,
-   "person": 60,
+   "person": 61,
    "place": "Cáceres",
    "title": "Fallece a los 53 años",
    "status": "verified",
@@ -2324,7 +2357,7 @@
   },
   {
    "year": 1971,
-   "person": 63,
+   "person": 64,
    "place": "Madrid",
    "title": "Fallece el 21 de febrero",
    "status": "probable",
@@ -2470,10 +2503,10 @@
     7,
     11,
     12,
-    47,
     48,
     49,
-    50
+    50,
+    51
    ]
   },
   {
@@ -2489,7 +2522,7 @@
     4,
     9,
     10,
-    53
+    54
    ]
   },
   {
@@ -2513,10 +2546,10 @@
    "people": [
     5,
     2,
-    63,
     64,
     65,
-    66
+    66,
+    67
    ]
   },
   {
@@ -2540,7 +2573,6 @@
     38,
     39,
     40,
-    54,
     55,
     56,
     57,
@@ -2549,7 +2581,7 @@
     60,
     61,
     62,
-    67,
+    63,
     68,
     69,
     70,
@@ -2575,7 +2607,8 @@
     90,
     91,
     92,
-    93
+    93,
+    94
    ]
   }
  ],
