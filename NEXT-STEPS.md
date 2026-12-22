@@ -6,7 +6,6 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Fotos, cartas, pasaportes o libros de familia que haya en casa. Es lo que más puede avanzar.
 - [ ] ¿Quién era el tío farmacéutico Leon, en Târgu Ocna?
 - [ ] ¿Joaquín Kremel es nombre artístico, o cambió de apellido? ¿De dónde viene el Bosch de Natalia?
-- [ ] Apellido de José Ignacio, el tercer marido de Elsa Baeza.
 - [ ] ¿De dónde era José María Díez Posadas?
 - [ ] Nombre de pila y pueblo de la abuela Carretero. ¿Suena «Anacleto» o una carpintería en Medina?
 - [ ] ¿El padre de Dolores Durán era médico en Cáceres?
@@ -19,6 +18,9 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 **Cementerio de Holon** (kadisha.org) y **BillionGraves** (cuenta). La lápida suele dar el nombre del padre.
 - [ ] `לזרוב שרה` (1971), `לזרוב זליג`, `לזרוב שמואל`
 - [ ] `בראונשטיין שרה`, `ברודיו שיינה`
+
+**IGRA**, genealogy.org.il (cuenta; algunos detalles e imágenes son de pago)
+- [ ] Buscar `לזרוב`, `לסנר` y `בראונשטיין שרה`
 
 **Yad Vashem**, base de nombres
 - [ ] Apellido `לסנר`, padre `אברהם`, madre `קלרה` o `חיה`, lugar `רומניה`
