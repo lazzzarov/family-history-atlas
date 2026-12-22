@@ -91,7 +91,7 @@
     "death": "1942",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Valerio contó que su padre murió tras una operación de un tumor cerebral cuando él tenía seis años y medio, hacia mediados de 1942. El nombre Avram procede de una recopilación rumana, no de la entrevista.\nhttps://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/",
+    "notes": "Valerio contó que su padre murió tras una operación de un tumor cerebral cuando él tenía seis años y medio, hacia mediados de 1942; el año está calculado. El nombre Avram procede de una recopilación rumana, no de la entrevista.\nhttps://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/",
     "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
     "status": "family",
     "generation": 3,
@@ -139,8 +139,8 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Valerio contó que su abuelo paterno era ruso, huyó de Rusia tras la Revolución de 1917 y se casó en Rumanía. Las fechas no encajan bien: si se casó después de 1917, Avram habría sido padre con unos 17 años o menos. Quizá la familia llegó antes.\nhttps://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/",
-    "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
+    "notes": "Leon procede de una recopilación rumana que no cita su fuente. En una entrevista, Valerio contó que su abuelo paterno era ruso, huyó de Rusia tras la Revolución de 1917 y se casó en Rumanía, pero no dijo su nombre. Las fechas no encajan bien: si se casó después de 1917, su hijo habría sido padre con unos 17 años o menos.\nhttps://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
+    "source": "R",
     "status": "family",
     "generation": 4,
     "branch": "p"
@@ -768,6 +768,18 @@
     "status": "verified",
     "generation": 5,
     "branch": "m"
+   },
+   {
+    "name": "Demetrio Mestre Fernández",
+    "birth": "1894-04-09",
+    "death": "1971-02-21",
+    "birthplace": "Medina del Campo",
+    "deathplace": "Madrid",
+    "notes": "Pariente de Jesús Díez Mestre según la familia; no se conoce el parentesco exacto, por eso no tiene línea en el árbol. Empleado de Telefónica desde al menos 1931, delegado en Canarias en 1933 y después director general. Procurador en Cortes entre 1943 y 1946. Medina del Campo lo declaró hijo predilecto en 1941.",
+    "source": "Relato familiar · Historia de la Telefonía · https://historiatelefonia.com/protagonistas/personajes/",
+    "status": "family",
+    "generation": 3,
+    "branch": "m"
    }
   ],
   "edges": [
@@ -1392,6 +1404,14 @@
   "Navalmoral de la Mata": [
    -5.54,
    39.89
+  ],
+  "Medina del Campo": [
+   -4.91,
+   41.31
+  ],
+  "Tenerife": [
+   -16.5,
+   28.3
   ]
  },
  "events": [
@@ -1410,6 +1430,14 @@
    "title": "Boda con Luisa Torres-Cabrera · 30 de abril",
    "status": "probable",
    "url": "https://gw.geneanet.org/lmvillena"
+  },
+  {
+   "year": 1894,
+   "person": 64,
+   "place": "Medina del Campo",
+   "title": "Nace el 9 de abril",
+   "status": "probable",
+   "url": "https://historiatelefonia.com/protagonistas/personajes/"
   },
   {
    "year": 1897,
@@ -1450,6 +1478,14 @@
    "title": "Boda con Mercedes Blanco · 4 de septiembre",
    "status": "verified",
    "url": "https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1931.pdf"
+  },
+  {
+   "year": 1933,
+   "person": 64,
+   "place": "Tenerife",
+   "title": "Delegado de Telefónica en Canarias",
+   "status": "probable",
+   "url": "https://historiatelefonia.com/protagonistas/personajes/"
   },
   {
    "year": 1936,
@@ -1522,6 +1558,14 @@
    "title": "Decano de los procuradores de Cáceres",
    "status": "probable",
    "url": "https://www.boe.es/datos/pdfs/BOE//1950/145/A02274-02274.pdf"
+  },
+  {
+   "year": 1971,
+   "person": 64,
+   "place": "Madrid",
+   "title": "Fallece el 21 de febrero",
+   "status": "probable",
+   "url": "https://historiatelefonia.com/protagonistas/personajes/"
   }
  ],
  "journeys": [
@@ -1606,9 +1650,9 @@
     {
      "year": 1966,
      "place": "Madrid",
-     "text": "Recibe una carta en Madrid. No prueba que viviera allí",
-     "status": "possible",
-     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-propertyvalue-981282.html"
+     "text": "Pasa temporadas en Madrid en 1966 y 1967",
+     "status": "probable",
+     "url": "https://cuentayrazon.es/archivo/Num051_017.pdf"
     },
     {
      "year": 1969,
@@ -1616,6 +1660,13 @@
      "text": "Dos cartas catalogadas en San José. No prueban que viviera allí",
      "status": "possible",
      "url": "https://archivos.cedinci.org/index.php/carta-de-alberto-baeza-flores"
+    },
+    {
+     "year": 1978,
+     "place": "Madrid",
+     "text": "Se instala en Los Arroyos, cerca de Madrid",
+     "status": "probable",
+     "url": "https://cuentayrazon.es/archivo/Num051_017.pdf"
     },
     {
      "year": 1998,
@@ -1698,7 +1749,8 @@
    "name": "Díez Mestre",
    "people": [
     5,
-    2
+    2,
+    64
    ]
   },
   {
