@@ -1,7 +1,7 @@
 // Builds the static site from index.html and data/family.json.
 //   node build-static.mjs          public copy: living people keep only name and relationships
 //   node build-static.mjs --full   private copy with every field and the editor
-import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync} from 'node:fs'
 
 export function prepare(data,full){
  const {living=[],publicFigures=[],...rest}=structuredClone(data)
@@ -14,6 +14,8 @@ export function prepare(data,full){
  rest.tree.edges=edges.map(e=>alive.has(e.a)||alive.has(e.b)?{...e,source:''}:e)
  rest.events=rest.events.filter(e=>!alive.has(e.person))
  rest.journeys=rest.journeys.filter(j=>!alive.has(j.person))
+ rest.life=(rest.life||[]).map(e=>({...e,people:e.people.filter(i=>!alive.has(i))})).filter(e=>e.people.length)
+ rest.docs=(rest.docs||[]).map(x=>({...x,people:x.people.filter(i=>!alive.has(i))})).filter(x=>x.people.length)
  return {...rest,readOnly:true}
 }
 
@@ -24,6 +26,8 @@ export function check(data){
   ok(j.person<n,'Bad journey')
   j.stops.forEach((s,k)=>ok(/^https:\/\//.test(s.url)&&(!k||s.year>=j.stops[k-1].year),'Bad stop: '+s.text))
  }
+ for(const e of data.life||[])ok(e.people.length&&e.people.every(i=>i<n)&&/^\d{4}(-\d\d){0,2}$/.test(e.date),'Bad life event: '+e.text)
+ for(const x of data.docs||[])ok(x.people.length&&x.people.every(i=>i<n)&&x.images.every(f=>existsSync('site/docs/'+f[0]))&&/^https:/.test(x.url),'Bad document: '+x.id)
  const listed=data.lines.flatMap(l=>l.people)
  ok(new Set(listed).size===listed.length&&listed.every(i=>i<n),'A person is in two family lines')
 }

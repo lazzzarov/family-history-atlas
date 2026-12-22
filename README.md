@@ -38,3 +38,7 @@ Run `node test.mjs`, `node tests/static.mjs`, `node build.mjs`, `node tests/loca
 ## One-time private import
 
 The optional Sites runtime binding ATLAS_ADDITIONS_1 is read inside the Worker. The first current-tree request appends the validated merge to D1. A marker stored inside that immutable revision survives edits, backup restores and undo. Historical reads never initiate an import. Revision 0 remains the unchanged seed. Do not delete the migration revision or reuse this binding for later updates. Run `node tests/import.mjs` after building to exercise concurrency, deduplication and restore with synthetic fixtures.
+
+## Documents and life events
+
+Documents has three views: bubbles by person, a gallery of scanned pages and an index. Scans live in `site/docs/`; their titles, people and source links are in `docs` in `data/family.json`. Dated life events are in `life`, in the same file. Research tasks are in `NEXT-STEPS.md`.

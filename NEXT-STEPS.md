@@ -1,0 +1,76 @@
+# Próximos pasos
+
+Lista de tareas para seguir investigando, de más a menos útil. Las marcadas con (cuenta) necesitan registrarse; es gratis salvo que se diga lo contrario.
+
+## 1. Preguntas a la familia
+- [ ] Fotos, cartas, pasaportes o libros de familia que haya en casa. Es lo que más puede avanzar.
+- [ ] ¿Quién era el tío farmacéutico Leon, en Târgu Ocna?
+- [ ] ¿Joaquín Kremel es nombre artístico, o cambió de apellido? ¿De dónde viene el Bosch de Natalia?
+- [ ] Apellido de José Ignacio, el tercer marido de Elsa Baeza.
+- [ ] ¿De dónde era José María Díez Posadas?
+- [ ] Nombre de pila y pueblo de la abuela Carretero. ¿Suena «Anacleto» o una carpintería en Medina?
+- [ ] ¿El padre de Dolores Durán era médico en Cáceres?
+
+## 2. Lazarov y Lessner, en hebreo
+**MyHeritage** (cuenta; ver algunos resultados es de pago)
+- [ ] Buscar `אברהם לסנר`, `קלרה לסנר`, `לזרוב` y `ולריו לזרוב לסנר`
+- [ ] Buscar el árbol `משפחת שבתאי` y escribir a quien lo lleva para preguntar por sus fuentes
+
+**Cementerio de Holon** (kadisha.org) y **BillionGraves** (cuenta). La lápida suele dar el nombre del padre.
+- [ ] `לזרוב שרה` (1971), `לזרוב זליג`, `לזרוב שמואל`
+- [ ] `בראונשטיין שרה`, `ברודיו שיינה`
+
+**Yad Vashem**, base de nombres
+- [ ] Apellido `לסנר`, padre `אברהם`, madre `קלרה` o `חיה`, lugar `רומניה`
+- [ ] `Lazarov` + `Barlad`
+
+## 3. Lazarov y Lessner, en ruso
+- [ ] Buscar `Лазаров Бырлад`, `Лазарев Бырлад`, `Лесснер Румыния`, `Леснер Румыния`
+- [ ] Probar también `Лазаров Бессарабия` y `Леснер Бессарабия`
+- [ ] Preguntar en el foro del árbol genealógico ruso, `forum.vgd.ru` (cuenta)
+
+## 4. Lazarov y Lessner, en Rumanía
+**JewishGen**, base de Rumanía (cuenta), con la opción «suena como»
+- [ ] Lazarov y Lessner / Lesner en Bârlad; bodas de 1890 a 1915
+- [ ] Nacimientos con padre Avram; Braunstein con apellido de soltera Lazarov
+- [ ] Censo de hombres judíos de 1942 y registro de cementerios (JOWBR)
+- [ ] Libro de memoria de Roman, letra L
+
+**Geni** (cuenta)
+- [ ] Perfiles de Leon, Rebecca, Clara y Elza: apellido de nacimiento y fechas
+- [ ] Preguntar a quien los lleva de dónde salen los datos
+
+**Archivos**
+- [ ] Acta de boda de Avram Lazarov y Elza Lessner: primero Bârlad, después Piatra Neamț y Târgu Ocna
+- [ ] Acta de nacimiento de Valerio Lazarov, 1935
+- [ ] CSIER de Bucarest: tabla de la comunidad de Bârlad de 1906
+- [ ] Farmacéutico Leon Lesner, Târgu Ocna: Decreto 134/1949 y sus actas; anexo VIII de la Ley 119/1948
+- [ ] Libro de Álvaro Santamarina, *Valerio Lazarov: una biografía con zoom* (2005, ISBN 978-84-96280-20-5)
+
+## 5. Docio
+- [ ] Juzgado de Paz de Moral de la Reina: boda de Andrés Docio y Priscila Cantero, nacimiento de Evilasio (1901–1903) y de Virgilio (1907–1920). El pueblo se llamó Moral de la Paz entre 1869 y 1912.
+- [ ] Certificado de defunción de Virgilio, 2009: da fecha y lugar de nacimiento
+- [ ] Geneanet (cuenta): boda de Felipe Cantero y Felipa Valdivieso
+- [ ] PARES: buscar Docio a mano
+
+## 6. Díez Mestre
+- [ ] Acta literal de nacimiento de Demetrio Mestre, Medina del Campo, 9 de abril de 1894: da los abuelos
+- [ ] *El Medinense*, 1891
+
+## 7. Rosado y Mayoralgo
+- [ ] Boda Rosado–Durán, Cáceres, 1924
+- [ ] Nacimiento de José Rosado Gil, Zorita, hacia 1871–1872
+- [ ] Nacimiento de Dolores Mayoralgo, Cáceres, 2 de agosto de 1877
+- [ ] Bautismo de Joaquín de Mayoralgo, Cáceres, marzo de 1839
+- [ ] Defunción del doctor Leocadio Durán, 18–19 de noviembre de 1933
+- [ ] Esquela en *ABC*, 11 de marzo de 2018
+
+## 8. Baeza y Pacheco
+- [ ] Nacimiento de Alberto Baeza Flores, Santiago de Chile, 11 de enero de 1914
+- [ ] Boda en Bayamo, marzo de 1942, o cualquier certificado de Elsa Pacheco Reyes: daría a sus padres
+- [ ] FamilySearch (cuenta): parroquias de Rancagua y Santiago
+- [ ] Guillermo de la Cuadra Gormaz, *Familias chilenas*, tomo I (1982)
+- [ ] Artículo sobre los Baeza-Torquemada en genealogia.cl
+
+## Cómo guardar lo que aparezca
+Captura de pantalla completa, dirección de la página y fecha. Lo dudoso también sirve: se añade marcado como sin confirmar.

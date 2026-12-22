@@ -10,6 +10,7 @@ const sample={tree:{members:[person('Living',secret),person('Dead',{birth:'1900'
  person('Undated',{generation:2,notes:'SECRETNOTE'}),person('Listed',{generation:3,notes:'SECRETNOTE'}),person('Famous',{birth:'1944'})],
  edges:[{a:0,b:1,type:'parent',status:'family',source:'SECRETSOURCE'}]},
  places:{},events:[{year:1990,person:0,place:'',title:'SECRETEVENT'},{year:1920,person:1,place:'',title:'Kept'}],
+ life:[{people:[0],date:'1990',text:'SECRETLIFE'},{people:[1,0],date:'1920',text:'Kept'}],docs:[{people:[4],title:['SECRETDOC'],images:[]}],
  journeys:[{person:0,stops:[{text:'SECRETTRIP'}]}],lines:[],living:[4],publicFigures:[5]}
 const page=prepare(sample,false),text=JSON.stringify(page)
 assert(!/SECRET|1990/.test(text),'Living details leaked')
@@ -18,6 +19,7 @@ assert.equal(page.tree.members[1].notes,'Kept')
 assert.equal(page.tree.members[2].birth,'1850')
 assert.equal(page.tree.members[5].birth,'1944')
 assert.equal(page.events.length,1)
+assert.deepEqual([page.life.length,page.life[0].people,page.docs.length],[1,[1],0])
 assert(!('living' in page))
 assert(JSON.stringify(prepare(sample,true)).includes('SECRETNOTE'))
 assert.equal(sample.tree.members[0].birth,'1990-02-03')

@@ -26,19 +26,23 @@ const best=i=>{const p=[...up[i]].sort((a,b)=>depth(b)-depth(a))[0];return p==nu
 const through=i=>{const find=(a,t)=>{if(a===i)return t;for(const p of up[a]){const r=find(p,[...t,p]);if(r)return r}};return find(0,[0])}
 const attr=s=>esc(s).replaceAll('"','&quot;')
 
-document.body.insertAdjacentHTML('beforeend','<div id="stage"><div id="ages"></div><div id="canvas"><svg id="fan" role="group"><g></g></svg><div id="world"><svg></svg></div></div><div id="walk" hidden></div><div id="intro"></div><div class="pill" id="modes"></div><div class="pill" id="find"><input id="who" type="search" autocomplete="off"></div><div id="hits"></div><p id="hint"></p><div id="tip"></div><div id="film"><div></div><button id="skip"></button></div><div class="pill" id="legend"></div><div class="pill" id="zoomer"><button id="replay"></button><button id="unfold"></button><button id="z-out">−</button><button id="z-fit"></button><button id="z-in">+</button></div></div><aside id="sheet"></aside>')
+document.body.insertAdjacentHTML('beforeend','<div id="stage"><div id="ages"></div><div id="canvas"><svg id="fan" role="group"><g></g></svg><div id="world"><svg></svg></div><svg id="web" role="group"></svg><div id="wall"></div></div><div id="shelf" hidden></div><div id="walk" hidden></div><div id="intro"></div><div class="pill" id="modes"></div><div class="pill" id="find"><input id="who" type="search" autocomplete="off"></div><div id="hits"></div><p id="hint"></p><div id="tip"></div><div id="film"><div></div><button id="skip"></button></div><div class="pill" id="legend"></div><div class="pill" id="zoomer"><button id="replay"></button><button id="unfold"></button><button id="z-out">−</button><button id="z-fit"></button><button id="z-in">+</button></div></div><aside id="sheet"></aside><div id="viewer" role="dialog" aria-modal="true" hidden></div>')
 document.querySelector('header').after($('stage'))
-let mode=({'#abanico':'fan','#arbol':'tree','#camino':'walk'})[location.hash]||'fan',root=0,chosen=-1,spots=new Map(),box,route=best(0),drawn='',rowsAt=[],ageTags=[],scale=1,painted=1,settle=0,hotLine=-1,film=null
+const START={'#abanico':'fan','#arbol':'tree','#camino':'walk','#documentos':'bubbles','#galeria':'wall','#indice':'index'}
+let mode=START[location.hash]||'fan',root=0,chosen=-1,spots=new Map(),box,route=best(0),drawn='',rowsAt=[],ageTags=[],scale=1,painted=1,settle=0,hotLine=-1,film=null
 const ROWH=182
 treeState.line=-1;treeState.open=new Set(people.keys())
 const g=d3.select('#fan g'),stage=d3.select('#canvas'),world=$('world')
-const zoomer=d3.zoom().scaleExtent([.015,14]).on('zoom',e=>{const t=e.transform,el=mode==='fan'?$('fan'):world;scale=t.k
+const zoomer=d3.zoom().scaleExtent([.015,14]).on('zoom',e=>{const t=e.transform,el=layer();scale=t.k
  // While moving, the drawing is one layer the graphics card slides around; it is redrawn sharp when it stops or the size changes a lot.
  if(t.k>painted*2.2||t.k<painted/2.2||!settle){el.classList.remove('moving');painted=t.k;requestAnimationFrame(()=>settle&&el.classList.add('moving'))}
- clearTimeout(settle);settle=setTimeout(()=>{settle=0;painted=scale;el.classList.remove('moving');if(mode==='fan')sharpen()},160)
+ clearTimeout(settle);settle=setTimeout(()=>{settle=0;painted=scale;el.classList.remove('moving');if(mode==='fan'||mode==='bubbles')sharpen()},160)
  el.style.transform='translate('+t.x+'px,'+t.y+'px) scale('+t.k+')'
  if(mode==='tree'){world.classList.toggle('tiny',t.k<.27);const every=Math.ceil(26/((ROWH)*t.k));ageTags.forEach((s,j)=>{const y=t.y+rowsAt[j][0]*t.k-11,on=(rowsAt.length-1-j)%every===0&&y>-30&&y<innerHeight;s.style.visibility=on?'':'hidden';if(on)s.style.transform='translateY('+y.toFixed(1)+'px)'})}})
 stage.call(zoomer).on('dblclick.zoom',null)
+// On the wall the wheel scrolls; pinch still zooms
+zoomer.filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&!(e.type==='wheel'&&mode==='wall'&&!e.ctrlKey))
+$('canvas').addEventListener('wheel',e=>{if(mode!=='wall'||e.ctrlKey)return;e.preventDefault();stage.call(zoomer.translateBy,-e.deltaX/scale,-e.deltaY/scale)},{passive:false})
 // Names appear only once they are large enough to read
 let waiting=false
 function sharpen(){if(waiting)return;waiting=true;requestAnimationFrame(()=>{waiting=false;for(const x of document.querySelectorAll('.lbl'))x.classList.toggle('far',x.dataset.f*scale<4.6)})}
@@ -95,7 +99,7 @@ function drawTree(anchor){
  for(const [i,[a,b]] of pos){
   const el=keep(cards,i,()=>{const b=document.createElement('button');b.dataset.id=b.dataset.i=i;world.append(b);return b})
   el.className='node '+who(i).status+(i===focusId?' active':'');el.style.cssText='left:'+(a-NODE_W/2)+'px;top:'+(b-NODE_H/2)+'px;--c:'+col(i)
-  el.innerHTML='<i>'+letters(i)+'</i><span>'+name(i)+'<small>'+dates(i)+'</small></span>'
+  el.innerHTML=badge(i)+'<span>'+name(i)+'<small>'+dates(i)+'</small></span>'
   const was=old.get(i);if(was&&!still&&pos.size<90&&(was[0]!==a-NODE_W/2||was[1]!==b-NODE_H/2))move(el,{x:[was[0]-a+NODE_W/2-(anchor?.dx||0),0],y:[was[1]-b+NODE_H/2-(anchor?.dy||0),0]},{duration:.55,ease:[.2,.8,.2,1]}).then(()=>el.style.opacity='')
  }
  for(const [i,on] of v.toggles){const [a,b]=pos.get(i),el=keep(caps,i,()=>{const b=document.createElement('button');b.dataset.up=i;world.append(b);return b})
@@ -160,7 +164,8 @@ function light(){
   for(const c of document.querySelectorAll('#fan .cell,#fan .lbl')){const on=hot.has(c.dataset.t);c.classList.toggle('hot',on);if(on)c.style.setProperty('--k',hot.get(c.dataset.t))}}
  else{const hot=new Set(),climb=i=>{if(i===chosen){hot.add(i);return true}let ok=false;for(const p of up[i])if(climb(p))ok=true;if(ok)hot.add(i);return ok};if(chosen>0)climb(0)
   for(const [i,el] of cards)el.classList.toggle('hot',hot.has(i));for(const el of wires.values())el.classList.toggle('hot',!el.dataset.side&&hot.has(+el.dataset.a)&&el.dataset.b.split(' ').some(b=>hot.has(+b)))}}
-function own(){const on=mode==='tree'&&hotLine>=0;$('stage').classList.toggle('own-line',on);if(!on)return
+function own(){const on=(mode==='tree'||mode==='bubbles')&&hotLine>=0;$('stage').classList.toggle('own-line',on);if(!on)return
+ if(mode==='bubbles'){for(const b of $('web').querySelectorAll('.bub'))b.classList.toggle('own',lineOf(+b.dataset.i)===hotLine);return}
  for(const [i,el] of cards)el.classList.toggle('own',lineOf(i)===hotLine);for(const el of wires.values())el.classList.toggle('own',lineOf(+el.dataset.a)===hotLine)}
 // Opening film: follows the longest known line from the oldest ancestor down to today, then shows everyone.
 function play(){
@@ -195,11 +200,11 @@ function sourcesOf(i){const s=who(i).source||'',out=[],add=(t,u)=>{if(!out.some(
 function panel(i,arrive){
  const m=who(i),box=$('sheet'),opened=box.classList.contains('open'),kin=(t,a)=>a.length?'<h3>'+t+'</h3>'+a.map(j=>'<button class="kin" data-i="'+j+'"><i class="dot" style="background:'+col(j)+'"></i><span>'+name(j)+'<small>'+dates(j)+'</small></span></button>').join(''):''
  const way=routes[i]?through(i):null,rows=[[L('Nacimiento','Birth'),m.birth,m.birthplace],[L('Fallecimiento','Death'),m.death,m.deathplace],[L('Certeza','Certainty'),say(m.status)]].map(([a,...b])=>[a,b.filter(Boolean).join(' · ')]).filter(x=>x[1])
- const body={story:()=>'<dl>'+rows.map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl><p>'+(esc(story(i))||L('Todavía no hay una historia escrita.','No story written yet.'))+'</p>'+(way&&way.length>2?'<div class="path"><strong>'+(routes[i]>1?routes[i]+L(' caminos os unen. Uno de ellos:',' routes connect you. One of them:'):L('Vuestro parentesco','How you are related'))+'</strong><br>'+way.map(name).join(' → ')+'</div>':''),
+ const body={story:()=>'<dl>'+rows.map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>'+(docsOf[i].length?'<h3 class="more">'+L('Documentos','Documents')+'<button data-do="docs">'+docsOf[i].length+' →</button></h3><div class="strip">'+docsOf[i].slice(0,12).map(d=>card(d)).join('')+'</div>':'')+'<p>'+(esc(story(i))||L('Todavía no hay una historia escrita.','No story written yet.'))+'</p>'+(way&&way.length>2?'<div class="path"><strong>'+(routes[i]>1?routes[i]+L(' caminos os unen. Uno de ellos:',' routes connect you. One of them:'):L('Vuestro parentesco','How you are related'))+'</strong><br>'+way.map(name).join(' → ')+'</div>':'')+(lifeOf(i).length?'<h3>'+L('Su vida','Life events')+'</h3><ol class="lifeline">'+lifeOf(i).map(e=>'<li><div><small>'+[when(e.date),esc(e.place||'')].filter(Boolean).join(' · ')+'</small><b>'+esc(e.text)+'</b></div>'+(e.doc?card(e.doc):'')+'</li>').join('')+'</ol>':''),
   family:()=>kin(L('Padres','Parents'),up[i])+kin(L('Parejas','Partners'),mates[i])+kin(L('Hijos','Children'),down[i])+kin(L('Hermanos','Siblings'),sibs[i])||'<p>'+L('Sin parientes registrados.','No relatives recorded.')+'</p>',
   sources:()=>sourcesOf(i).map(([t,u])=>/^https?:/.test(u)?'<a class="src" target="_blank" rel="noopener noreferrer" href="'+attr(u)+'">'+esc(t)+' ↗</a>':'<p>'+esc(t)+'</p>').join('')||'<p>'+L('Relato familiar.','Family memory.')+'</p>'}[part]()
  box.style.setProperty('--c',col(i));box.setAttribute('aria-label',plain(i))
- box.innerHTML='<button id="shut" aria-label="'+L('Cerrar','Close')+'">×</button><div class="who-is"><i>'+letters(i)+'</i><div><h2>'+name(i)+'</h2><small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></div></div><div class="acts">'+(routes[i]&&i?'<button data-do="walk">'+L('Recorrer el camino','Walk the path')+'</button>':'')+(up[i].length?'<button data-do="fan">'+(i===root&&root?L('Volver al inicio','Back to the start'):L('Su abanico','Their fan'))+'</button>':'')+'<button data-do="tree">'+L('Ver en el árbol','Show in tree')+'</button></div><div class="tabs" role="tablist">'+[['story',L('Historia','Story')],['family',L('Familia','Family')],['sources',L('Fuentes','Sources')]].map(([k,t])=>'<button role="tab" data-part="'+k+'" aria-selected="'+(k===part)+'">'+t+'</button>').join('')+'</div><div id="facts">'+body+'</div>'
+ box.innerHTML='<button id="shut" aria-label="'+L('Cerrar','Close')+'">×</button><div class="who-is">'+badge(i)+'<div><h2>'+name(i)+'</h2><small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></div></div><div class="acts">'+(routes[i]&&i?'<button data-do="walk">'+L('Recorrer el camino','Walk the path')+'</button>':'')+(up[i].length?'<button data-do="fan">'+(i===root&&root?L('Volver al inicio','Back to the start'):L('Su abanico','Their fan'))+'</button>':'')+'<button data-do="tree">'+L('Ver en el árbol','Show in tree')+'</button></div><div class="tabs" role="tablist">'+[['story',L('Historia','Story')],['family',L('Familia','Family')],['sources',L('Fuentes','Sources')]].map(([k,t])=>'<button role="tab" data-part="'+k+'" aria-selected="'+(k===part)+'">'+t+'</button>').join('')+'</div><div id="facts">'+body+'</div>'
  box.classList.add('open')
  if(!opened)move(box,small()?{y:['105%','0%'],x:'0%'}:{x:['105%','0%'],y:'0%'},{type:'spring',stiffness:260,damping:30})
  if(arrive&&!still)move('#sheet .who-is,#sheet .acts,#sheet .tabs,#facts>*',{opacity:[0,1],y:[16,0]},{duration:.4,delay:M.stagger(.045,{startDelay:opened?0:.12})})}
@@ -210,56 +215,144 @@ function open(i,travel){film?.();if(hotLine>=0){hotLine=-1;own();if(tab==='Tree'
  light();if(travel)go(i)}
 pick=i=>{open(i,true)}
 
-const HINT={fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Acércate para leer los nombres o pulsa una ficha. Los puntos marcan enlaces sin confirmar.','Zoom in to read names, or press a card. Dotted lines are unproven links.'),walk:()=>''}
+// Documents: scanned pages first, then every other cited source
+const DOCS=(bundle?.docs||[]).map(d=>({...d})),docsOf=list(),MONTHS=lang=>[...Array(12)].map((_,k)=>new Date(2000,k).toLocaleDateString(lang,{month:'short'}).replace('.',''))
+{const byUrl=new Map(),clean=u=>u.replace(/^http:/,'https:').replace(/([^:])\/\/+/g,'$1/')
+ for(const d of DOCS){d.people=new Set(d.people);byUrl.set(clean(d.url),d)}
+ const cite=(i,title,url)=>{const k=/^https?:/.test(url)?clean(url):'';if(!k)return;let d=byUrl.get(k);if(!d){d={id:'w'+DOCS.length,kind:'web',year:0,people:new Set(),url,title:[title,title],text:['',''],images:[]};byUrl.set(k,d);DOCS.push(d)}d.people.add(i)}
+ for(const k of Object.keys(sources)){const [,,,u]=sources[k];if(u){const d={id:'s'+k,key:k,kind:'web',year:0,people:new Set(),url:u,images:[]};if(!byUrl.has(clean(u))){byUrl.set(clean(u),d);DOCS.push(d)}}}
+ for(let i=0;i<N;i++)for(const [t,u] of sourcesOf(i))cite(i,t,u)
+ for(const e of current.edges)for(const m of (e.source||'').matchAll(/([^·]*?)\s*·?\s*(https?:\/\/\S+)/g))for(const i of [e.a,e.b])cite(i,m[1].trim()||new URL(m[2]).host.replace('www.',''),m[2])
+ for(const d of DOCS){d.people=[...d.people];for(const i of d.people)docsOf[i].push(d)}
+ for(const a of docsOf)a.sort((x,y)=>y.images.length-x.images.length||x.year-y.year)}
+const FACE={};for(const d of DOCS)if(d.face)FACE[d.people[0]]='docs/'+d.face
+const titleOf=d=>d.key?src(d.key)[0]:d.title[lang==='es'?0:1],textOf=d=>d.key?src(d.key)[2]:d.text[lang==='es'?0:1],host=d=>new URL(d.url).host.replace('www.','')
+const KINDS={letter:()=>L('Cartas y papeles','Letters and papers'),portrait:()=>L('Retratos','Portraits'),gazette:()=>L('Boletines oficiales','Official gazettes'),book:()=>L('Libros antiguos','Old books'),web:()=>L('Páginas y archivos','Websites and archives')}
+const thumb=d=>'docs/t/'+d.id+'.webp',badge=i=>FACE[i]?'<i class="face" style="background-image:url('+FACE[i]+')"></i>':'<i>'+letters(i)+'</i>'
+const card=(d,extra='')=>'<button class="doc '+d.kind+'" data-doc="'+d.id+'"'+extra+' aria-label="'+attr(titleOf(d))+'">'+(d.images.length?'<img loading="lazy" alt="" src="'+thumb(d)+'" width="'+d.images[0][1]+'" height="'+d.images[0][2]+'">':'<span><b>'+esc(titleOf(d))+'</b><small>'+host(d)+'</small></span>')+'</button>'
+const docModes=['bubbles','wall','index'],HASH={fan:'abanico',tree:'arbol',walk:'camino',bubbles:'documentos',wall:'galeria',index:'indice'},layer=()=>({fan:$('fan'),tree:world,bubbles:$('web'),wall:$('wall')})[mode]
+let bloomed=-1,docMode='bubbles',treeMode=mode,nodes=null
+// One bubble per person, laid out like the tree: older generations higher, bigger with more documents
+function drawBubbles(){
+ if(!nodes){const ids=[...people.keys()],{x}=arrange(ids,relations(ids,links)),mid=x.get(0)
+  nodes=ids.filter(i=>docsOf[i].length).map(i=>({i,r:17+15*Math.sqrt(docsOf[i].length),tx:(x.get(i)-mid)*(small()?.17:.3),ty:-Math.pow(people[i][1],.72)*(small()?205:150)}));for(const n of nodes){n.x=n.tx;n.y=n.ty}
+  const sim=d3.forceSimulation(nodes).stop().force('x',d3.forceX(n=>n.tx).strength(.1)).force('y',d3.forceY(n=>n.ty).strength(.22)).force('apart',d3.forceCollide(n=>n.r+9).iterations(3));for(let k=0;k<260;k++)sim.tick()}
+ const at=new Map(nodes.map(n=>[n.i,n]));spots=new Map(nodes.map(n=>[n.i,[n.x,n.y,320]]));bloomed=-1
+ box=[Math.min(...nodes.map(n=>n.x-n.r)),Math.min(...nodes.map(n=>n.y-n.r)),Math.max(...nodes.map(n=>n.x+n.r)),Math.max(...nodes.map(n=>n.y+n.r))]
+ $('web').innerHTML='<g class="ties">'+nodes.flatMap(n=>up[n.i].filter(p=>at.has(p)).map(p=>{const q=at.get(p),h=(n.y+q.y)/2;return '<path data-a="'+n.i+'" data-b="'+p+'" style="stroke:'+col(p)+'" d="M'+n.x.toFixed(1)+' '+n.y.toFixed(1)+'C'+n.x.toFixed(1)+' '+h.toFixed(1)+' '+q.x.toFixed(1)+' '+h.toFixed(1)+' '+q.x.toFixed(1)+' '+q.y.toFixed(1)+'"/>'})).join('')+'</g>'+nodes.map(n=>{const first=plain(n.i).split(' ').slice(0,2).join(' '),f=Math.min(n.r*.36,n.r*1.75/(first.length*.5)),pic=FACE[n.i]
+  return '<g class="bub" data-i="'+n.i+'" role="button" tabindex="0" aria-label="'+attr(plain(n.i))+', '+docsOf[n.i].length+' '+L('documentos','documents')+'" transform="translate('+n.x.toFixed(1)+' '+n.y.toFixed(1)+')"><g class="pop"><circle r="'+n.r.toFixed(1)+'" fill="'+col(n.i)+'"/>'+(pic?'<clipPath id="c'+n.i+'"><circle r="'+(n.r-4).toFixed(1)+'"/></clipPath><image href="'+pic+'" x="'+(4-n.r)+'" y="'+(4-n.r)+'" width="'+(2*n.r-8)+'" height="'+(2*n.r-8)+'" clip-path="url(#c'+n.i+')"/>'
+   :'<text class="ini" style="font-size:'+(n.r*.62).toFixed(1)+'px" y="'+(n.r*.12).toFixed(1)+'">'+letters(n.i)+'</text><text class="lbl nm" data-f="'+f.toFixed(1)+'" style="font-size:'+f.toFixed(1)+'px" y="'+(n.r*.56).toFixed(1)+'">'+esc(first)+'</text>')+(docsOf[n.i].length>1?'<g class="cnt" transform="translate('+(n.r*.72).toFixed(1)+' '+(-n.r*.72).toFixed(1)+')"><circle r="11"/><text y="4.5">'+docsOf[n.i].length+'</text></g>':'')+'</g></g>'}).join('')+'<g id="petals"></g>'
+ show(box,0,1.1);sharpen()
+ if(!still)d3.selectAll('#web .pop').attr('transform','scale(0)').transition().delay(function(){return Math.random()*500}).duration(620).ease(d3.easeBackOut.overshoot(1.4)).attr('transform','scale(1)')}
+// Opening a bubble spreads its documents around it
+function bloom(i){
+ const n=nodes.find(n=>n.i===i);if(!n)return;bloomed=i;hotLine=-1;const ds=docsOf[i],W=176,H=116,seats=[],phone=small()
+ if(phone)ds.forEach((_,k)=>{const row=Math.floor(k/2),left=ds.length-row*2;seats.push([left===1?0:(k%2?1:-1)*(W/2+10),n.r+126+row*(H+26)])})
+ else for(let R=n.r+150,k=0;k<ds.length;R+=H+40){const room=Math.floor(2*Math.PI*R/(H+34)),m=Math.min(room,ds.length-k);for(let j=0;j<m;j++,k++){const a=-Math.PI/2+(j+.5*(m%2?0:1))*2*Math.PI/m;seats.push([R*Math.cos(a)*1.65,R*Math.sin(a)])}}
+ $('stage').classList.add('bloom');for(const b of $('web').querySelectorAll('.bub'))b.classList.toggle('hot',+b.dataset.i===i)
+ $('petals').setAttribute('transform','translate('+n.x+' '+n.y+')')
+ $('petals').innerHTML=seats.map(([x,y])=>'<path d="M0 0L'+x+' '+y+'" style="stroke:'+col(i)+'"/>').join('')+ds.map((d,k)=>{const [x,y]=seats[k],im=d.images[0];let body
+  if(im){const q=Math.min(W/im[1],H/im[2]),w=im[1]*q,h=im[2]*q;body='<rect x="'+(-w/2-4)+'" y="'+(-h/2-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" rx="4"/><image href="'+thumb(d)+'" x="'+-w/2+'" y="'+-h/2+'" width="'+w+'" height="'+h+'"/>'}
+  else{const t=fit(titleOf(d).slice(0,60),W-20,54,false,14);body='<rect x="'+-W/2+'" y="-42" width="'+W+'" height="84" rx="14"/>'+t.ls.map((l,j)=>'<text style="font-size:'+t.f.toFixed(1)+'px" y="'+((j-t.ls.length/2+.5)*t.f*1.12-2).toFixed(1)+'">'+esc(l)+'</text>').join('')+'<text class="y" style="font-size:9px" y="33">'+host(d)+'</text>'}
+  return '<g class="petal" data-doc="'+d.id+'" role="button" tabindex="0" aria-label="'+attr(titleOf(d))+'" data-x="'+x+'" data-y="'+y+'" transform="translate('+x+' '+y+')">'+body+'</g>'}).join('')+'<g class="sign" data-open="'+i+'" role="button" tabindex="0" transform="translate(0 '+(n.r+26)+')"><rect x="-118" y="-17" width="236" height="34" rx="17"/><text y="5" style="font-size:'+Math.min(15,440/(plain(i).length+2)).toFixed(1)+'px">'+name(i)+' →</text></g>'
+ const wide=Math.max(140,...seats.map(p=>Math.abs(p[0])))+W/2+16,low=Math.max(...seats.map(p=>p[1]))+H/2+14,high=Math.min(-n.r-14,...seats.map(p=>p[1]-H/2-14))
+ show([n.x-wide,n.y+high,n.x+wide,n.y+(phone?Math.min(low,n.r+3.4*(H+26)):low)],900,1.7)
+ if(!still){d3.selectAll('.petal').attr('transform','translate(0 0) scale(.1)').attr('opacity',0).transition().delay((_,k)=>220+k*35).duration(620).ease(d3.easeBackOut.overshoot(1.1)).attr('opacity',1).attr('transform',function(){return 'translate('+this.dataset.x+' '+this.dataset.y+') scale(1)'})
+  d3.selectAll('#petals>path').attr('opacity',0).transition().delay(300).duration(600).attr('opacity',1)}}
+function wilt(){if(bloomed<0)return;bloomed=-1;$('stage').classList.remove('bloom');$('petals').innerHTML='';for(const b of $('web').querySelectorAll('.hot'))b.classList.remove('hot')}
+// All scanned pages pinned on one wall, with letters, gazettes and books mixed
+function wallDocs(){return Object.keys(KINDS).flatMap(k=>{const ds=DOCS.filter(d=>d.kind===k&&d.images.length);return ds.map((d,j)=>[(j+.5)/ds.length,d])}).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function drawWall(){
+ const pics=wallDocs(),n=small()?2:6,W=250,G=small()?34:76,ends=Array(n).fill(0)
+ $('wall').innerHTML=pics.map((d,k)=>{const [,w,h]=d.images[0],c=ends.indexOf(Math.min(...ends)),x=c*(W+G),y=ends[c]+(c%2&&ends[c]===0?46:0),H=Math.round(W*h/w);ends[c]=y+H+G+44
+  return '<div class="pin" style="left:'+x+'px;top:'+y+'px;width:'+W+'px">'+card(d,' style="height:'+H+'px;rotate:'+[-1.1,.7,-.4,1.2,0][k%5]+'deg"')+'<small>'+(d.year?d.year+' · ':'')+esc(titleOf(d))+'</small></div>'}).join('')
+ box=[0,0,n*(W+G)-G,Math.max(...ends)-G];$('wall').style.width=box[2]+'px';$('wall').style.height=box[3]+'px'
+ const [w]=area(),pad=small()?14:60,k=Math.min(1.1,(w-pad*2)/box[2]);stage.call(zoomer.transform,d3.zoomIdentity.translate((w-k*box[2])/2,small()?128:84).scale(k))
+ if(!still)move('.pin',{opacity:[0,1],y:[50,0]},{duration:.6,delay:M.stagger(.03),ease:[.2,.8,.2,1]})}
+function drawIndex(){
+ $('shelf').innerHTML='<div><h2 class="big">'+L('Documentos','Documents')+'</h2><p class="lead">'+DOCS.length+L(' fuentes, ',' sources, ')+DOCS.filter(d=>d.images.length).length+L(' con imagen.',' with images.')+'</p>'+Object.entries(KINDS).map(([k,t])=>{const ds=DOCS.filter(d=>d.kind===k).sort((a,b)=>a.year-b.year||titleOf(a).localeCompare(titleOf(b)));return ds.length?'<h3>'+t()+' · '+ds.length+'</h3>'+ds.map(d=>'<button class="line" data-doc="'+d.id+'">'+(d.images.length?'<img loading="lazy" alt="" src="'+thumb(d)+'">':'<i>'+host(d)[0].toUpperCase()+'</i>')+'<span>'+esc(titleOf(d))+'<small>'+[d.year||'',d.people.slice(0,3).map(name).join(', ')+(d.people.length>3?' +'+(d.people.length-3):'')].filter(Boolean).join(' · ')+'</small></span></button>').join(''):''}).join('')+'</div>';$('shelf').scrollTop=0}
+// Document viewer
+let looking=null,around=[],came=null
+function look(d,set,from){
+ const v=$('viewer'),fresh=v.hidden;if(fresh)came=document.activeElement;looking=d;if(set)around=set;v.hidden=false
+ v.innerHTML='<button class="x" data-v="x" aria-label="'+L('Cerrar','Close')+'">×</button>'+(around.length>1?'<button class="x prev" data-v="-1" aria-label="'+L('Anterior','Previous')+'">←</button><button class="x next" data-v="1" aria-label="'+L('Siguiente','Next')+'">→</button>':'')+'<div class="sheetpic">'+(d.images.length?d.images.map(f=>'<img alt="'+attr(titleOf(d))+'" src="docs/'+f[0]+'" width="'+f[1]+'" height="'+f[2]+'">').join(''):'<div class="note"><b>'+esc(titleOf(d))+'</b><small>'+host(d)+'</small></div>')+'</div><div class="about"><small>'+KINDS[d.kind]()+(d.year?' · '+d.year:'')+'</small><h2>'+esc(titleOf(d))+'</h2><p>'+esc(textOf(d)||'')+'</p>'+(d.credit?'<p><small>'+esc(d.credit)+'</small></p>':'')+'<a class="go" target="_blank" rel="noopener noreferrer" href="'+attr(d.url)+'">'+L('Abrir la fuente','Open the source')+' ↗</a>'+(d.people.length?'<h3>'+L('Quién aparece','Who it concerns')+'</h3>'+d.people.map(i=>'<button class="kin" data-i="'+i+'"><i class="dot" style="background:'+col(i)+'"></i><span>'+name(i)+'<small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></span></button>').join(''):'')+'</div>'
+ v.querySelector('.x').focus({preventScroll:true})
+ if(!still){if(fresh)move(v,{opacity:[0,1]},{duration:.25});const p=v.querySelector('.sheetpic'),r=p.getBoundingClientRect();move(p,from?{x:[from.x+from.width/2-r.x-r.width/2,0],y:[from.y+from.height/2-r.y-r.height/2,0],scale:[Math.max(.08,from.width/r.width),1]}:{opacity:[0,1],x:[30,0]},{type:'spring',stiffness:230,damping:28})}}
+function unlook(){$('viewer').hidden=true;looking=null;came?.focus?.({preventScroll:true})}
+$('viewer').onclick=e=>{const b=e.target.closest('[data-v],[data-i]');if(!b){if(e.target===$('viewer'))unlook();return}
+ if(b.dataset.i){unlook();return open(+b.dataset.i,true)}
+ if(b.dataset.v==='x')return unlook();look(around[(around.indexOf(looking)+ +b.dataset.v+around.length)%around.length])}
+window.atlasDocs={all:DOCS,of:docsOf,life:i=>lifeOf(i),open:i=>bloom(i)}
+// Life events, each with its document when there is one from that year
+const when=t=>{const [y,m,d]=t.split('-');return [d&&+d,m&&MONTHS(lang)[m-1],y].filter(Boolean).join(' ')}
+function lifeOf(i){
+ const m=who(i),out=[],put=(date,text,place)=>{if(date)out.push({date,text,place})}
+ put(m.birth,L('Nacimiento','Birth'),m.birthplace);put(m.death,L('Fallecimiento','Death'),m.deathplace)
+ for(const e of bundle?.life||[])if(e.people.includes(i))put(e.date,e.text,e.place)
+ for(const [y,p,place,title] of events)if(p===i&&!/^(Birth|Death|Nace|Fallece|Muere)/.test(title)){const t=tr(title),own=t.match(/^\d{4}-\d\d-\d\d(?= · )/);put(own?own[0]:''+y,own?t.slice(13).split(' · ')[0]:t,place)}
+ for(const c of down[i])if(who(c).birth)put(who(c).birth,L('Nace ','Birth of ')+plain(c),who(c).birthplace)
+ return out.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>({...e,doc:docsOf[i].find(d=>d.images.length&&d.year===+e.date.slice(0,4)&&d.kind!=='book')}))}
+const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),wall:()=>L('Arrastra para recorrer la pared. Pulsa una página para leerla.','Drag to explore the wall. Press a page to read it.'),index:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Acércate para leer los nombres o pulsa una ficha. Los puntos marcan enlaces sin confirmar.','Zoom in to read names, or press a card. Dotted lines are unproven links.'),walk:()=>''}
 function chrome(){
- $('modes').innerHTML=[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')],['walk',L('Camino','Path')]].map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
- const line=mode==='tree'?hotLine:-2
+ $('modes').innerHTML=(docModes.includes(mode)?[['bubbles',L('Por persona','By person')],['wall',L('Galería','Gallery')],['index',L('Índice','Index')]]:[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')],['walk',L('Camino','Path')]]).map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
+ const line=mode==='tree'||mode==='bubbles'?hotLine:-2
  $('legend').innerHTML=lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')+(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1)+'">'+L('Toda la familia','Whole family')+'</button>':'')
- $('who').placeholder=L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
- $('hint').textContent=HINT[mode]();const w=mode==='walk';$('walk').hidden=!w;$('canvas').hidden=$('zoomer').hidden=w
+ $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
+ $('hint').textContent=HINT[mode]();const w=mode==='walk'||mode==='index';$('walk').hidden=mode!=='walk';$('shelf').hidden=mode!=='index';$('legend').hidden=mode==='wall'||mode==='index';$('stage').classList.toggle('low',$('legend').hidden);$('web').style.display=mode==='bubbles'?'':'none';$('wall').hidden=mode!=='wall';$('canvas').hidden=$('zoomer').hidden=w
  document.querySelector('#fan').style.display=mode==='fan'?'':'none';world.hidden=mode!=='tree';$('ages').hidden=mode!=='tree'
  $('intro').hidden=mode!=='fan'}
 const base=render
 render=function(){
- document.body.classList.add('framed');document.body.classList.toggle('explore',tab==='Tree');base()
- if(tab!=='Tree'){drawn='';return}
+ document.body.classList.add('framed');document.body.classList.toggle('explore',tab==='Tree'||tab==='Documents');base()
+ if(tab!=='Tree'&&tab!=='Documents'){drawn='';return}
+ if((tab==='Documents')!==docModes.includes(mode)){if(film)film();mode=tab==='Documents'?docMode:treeMode;chosen=-1;hotLine=-1;drawn='';$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[mode])}
  if(focusId===3&&chosen<0)focusId=0
  chrome();const now=mode+lang+root+(mode==='tree'?[treeState.line,treeState.open.size]:mode==='walk'?route:'');if(now===drawn)return
  const same=drawn.startsWith(mode);drawn=now
+ $('stage').classList.remove('bloom','own-line')
  if(mode==='walk')drawWalk()
+ else if(mode==='bubbles')drawBubbles()
+ else if(mode==='wall')drawWall()
+ else if(mode==='index')drawIndex()
  else if(mode==='fan')drawFan()
  else{if(!same||drawn.slice(4,6)!==lang){for(const m of [cards,caps,wires]){for(const el of m.values())el.remove();m.clear()}}
   drawTree();chrome();frame(same?700:0)}
  light();own()}
-function change(m){if(film)film();if(m===mode)return;hotLine=-1;mode=m;chosen=-1;shut();$('sheet').classList.remove('open');history.replaceState(null,'','#'+({fan:'abanico',tree:'arbol',walk:'camino'})[m]);if(!still)M.animate($('canvas'),{opacity:[0,1]},{duration:.5});render()}
+function change(m){if(film)film();if(m===mode)return;hotLine=-1;mode=m;if(docModes.includes(m))docMode=m;else treeMode=m;chosen=-1;shut();$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[m]);if(!still)M.animate($('canvas'),{opacity:[0,1]},{duration:.5});render()}
 for(const id of ['q','year','layer','branch','depth'])$(id).oninput=()=>render()
 $('modes').onclick=e=>{const m=e.target.dataset.mode;if(m)change(m)}
 $('legend').onclick=e=>{const b=e.target.closest('[data-line]');if(!b)return;const n=+b.dataset.line
- const mine=people.map((_,i)=>i).filter(i=>lineOf(i)===n&&routes[i]&&i)
+ const mine=people.map((_,i)=>i).filter(i=>lineOf(i)===n&&(routes[i]||mode==='bubbles')&&i)
  if(mode==='walk'){const end=mine.sort((a,b)=>far[b]-far[a])[0];route=through(end);return render()}
  const zoomIn=()=>{const pts=(n<0?[]:mine).map(i=>spots.get(i)).filter(Boolean);if(!pts.length)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);show([Math.min(...xs)-110,Math.min(...ys)-110,Math.max(...xs)+110,Math.max(...ys)+110],1300)}
- shut();if(mode==='tree'){hotLine=n===hotLine?-1:n;own();chrome();return hotLine<0?show(box,1100,1.05):zoomIn()}
+ shut();wilt();if(mode==='tree'||mode==='bubbles'){hotLine=n===hotLine?-1:n;own();chrome();return hotLine<0?show(box,1100,1.05):zoomIn()}
  if(root){root=0;render();setTimeout(zoomIn,1700)}else zoomIn()}
-const press=e=>{const t=e.target.closest('[data-i]'),u=e.target.closest('[data-up]');if(u)return toggleParents(+u.dataset.up);if(t)open(+t.dataset.i);else shut()}
-$('canvas').addEventListener('click',press);$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
+const press=e=>{const doc=e.target.closest('[data-doc]'),sign=e.target.closest('[data-open]');if(sign)return open(+sign.dataset.open)
+ if(doc){const d=DOCS.find(d=>d.id===doc.dataset.doc);return look(d,mode==='bubbles'?docsOf[bloomed]:mode==='wall'?wallDocs():[d],doc.getBoundingClientRect())}
+ if(mode==='bubbles'){const b=e.target.closest('.bub');shut();if(b&&+b.dataset.i!==bloomed)return bloom(+b.dataset.i);if(bloomed>=0){wilt();show(box,900,1.1)}return}
+ const t=e.target.closest('[data-i]'),u=e.target.closest('[data-up]');if(u)return toggleParents(+u.dataset.up);if(t)open(+t.dataset.i);else shut()}
+$('canvas').addEventListener('click',press);$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:mode==='bubbles'?bloomed<0:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
  const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
-$('canvas').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));$('fan').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
+$('canvas').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));$('shelf').onclick=press;for(const id of ['fan','web'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
 $('walk').onclick=e=>{const t=e.target.closest('[data-turn]');if(!t)return press(e);const k=+t.dataset.k;route=[...route.slice(0,k),...best(+t.dataset.turn)];drawn=mode+lang+root+route;drawWalk(k)}
-$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shut')return shut();if(b.dataset.part){part=b.dataset.part;return panel(chosen)}if(b.dataset.i)return open(+b.dataset.i,true)
- const i=chosen,to=m=>{tab='Tree';mode=m;chosen=-1;$('sheet').classList.remove('open');drawn='';history.replaceState(null,'','#'+({fan:'abanico',tree:'arbol',walk:'camino'})[m])}
+$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shut')return shut();if(b.dataset.doc)return look(DOCS.find(d=>d.id===b.dataset.doc),docsOf[chosen],b.getBoundingClientRect());if(b.dataset.part){part=b.dataset.part;return panel(chosen)}if(b.dataset.i)return open(+b.dataset.i,true)
+ const i=chosen,to=m=>{tab='Tree';mode=treeMode=m;chosen=-1;$('sheet').classList.remove('open');drawn='';history.replaceState(null,'','#'+HASH[m])}
  if(b.dataset.do==='walk'){const w=through(i);route=[...w.slice(0,-1),...best(i)];to('walk');render();drawWalk(w.length-1)}
+ if(b.dataset.do==='docs'){shut();$('sheet').classList.remove('open');tab='Documents';docMode=mode='bubbles';drawn='';history.replaceState(null,'','#documentos');render();return bloom(i)}
  if(b.dataset.do==='fan'){root=i===root?0:i;to('fan');render()}
  if(b.dataset.do==='tree'){to('tree');focusId=i;hotLine=-1;if(!cards.size||treeState.line!==-1){treeState.line=-1;treeState.open=new Set(people.keys())}render();setTimeout(()=>open(i,true),still?0:500)}}
-$('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.length<2?'':people.map((_,i)=>i).filter(i=>q.split(/\s+/).every(w=>norm(plain(i)).includes(w))).slice(0,14).map(i=>'<button data-i="'+i+'"><i class="dot" style="background:'+col(i)+'"></i><span>'+name(i)+'<small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></span></button>').join('')||'<small style="padding:12px">'+L('No hay nadie con ese nombre.','Nobody has that name.')+'</small>'}
-$('hits').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
+$('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.length<2?'':people.map((_,i)=>i).filter(i=>q.split(/\s+/).every(w=>norm(plain(i)).includes(w))).slice(0,14).map(i=>'<button data-i="'+i+'"><i class="dot" style="background:'+col(i)+'"></i><span>'+name(i)+'<small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></span></button>').join('')+(docModes.includes(mode)?DOCS.filter(d=>q.split(/\s+/).every(w=>norm(titleOf(d)).includes(w))).slice(0,10).map(d=>'<button data-doc="'+d.id+'"><i class="dot" style="background:var(--ink);border-radius:3px"></i><span>'+esc(titleOf(d))+'<small>'+KINDS[d.kind]()+'</small></span></button>').join(''):'')||'<small style="padding:12px">'+L('No hay nadie con ese nombre.','Nobody has that name.')+'</small>'}
+$('hits').onclick=e=>{const o=e.target.closest('[data-doc]');if(o){const d=DOCS.find(d=>d.id===o.dataset.doc);$('who').value='';$('hits').innerHTML='';return look(d,[d])}const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='bubbles'&&docsOf[i].length)return bloom(i);if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
 $('replay').onclick=play;$('skip').onclick=()=>film?.()
 for(const k of ['pointerdown','wheel'])$('canvas').addEventListener(k,()=>film?.(),{capture:true,passive:true})
-$('unfold').onclick=()=>{shut();hotLine=-1;setAllOpen(treeState.open.size<N)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{hotLine=-1;own();chrome();show(box,900,1.1)}
-addEventListener('keydown',e=>{if(e.key==='Escape'){film?.();shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if(tab==='Tree'&&mode!=='walk'&&chosen<0&&!film)show(box,0,1.1)},200)})
-addEventListener('hashchange',()=>{const m=({'#abanico':'fan','#arbol':'tree','#camino':'walk'})[location.hash];if(m){tab='Tree';change(m)}})
+$('unfold').onclick=()=>{shut();hotLine=-1;setAllOpen(treeState.open.size<N)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();hotLine=-1;own();chrome();show(box,900,1.1)}
+addEventListener('keydown',e=>{if(looking){if(e.key==='Escape')return unlook();const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&around.length>1)look(around[(around.indexOf(looking)+k+around.length)%around.length]);return}
+ if(e.key==='Escape'){film?.();if(bloomed>=0&&chosen<0){wilt();show(box,900,1.1)}shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if((tab==='Tree'&&mode!=='walk'||mode==='bubbles'&&bloomed<0)&&chosen<0&&!film)show(box,0,1.1)},200)})
+addEventListener('hashchange',()=>{const m=START[location.hash];if(m){tab=docModes.includes(m)?'Documents':'Tree';if(m===mode)render();else change(m)}})
 // First visit: the whole tree and its film. After that the fan opens first.
 let newcomer=false;try{newcomer=!still&&!location.hash&&!localStorage.getItem('atlas-seen');localStorage.setItem('atlas-seen','1')}catch{}
-if(newcomer)mode='tree'
+if(newcomer)mode=treeMode='tree'
+if(docModes.includes(mode)){tab='Documents';docMode=mode;treeMode='fan'}
 render();if(newcomer)play()
 {const put=(a,b)=>$('intro').innerHTML='<p><strong>'+a+'</strong> '+L('personas','people')+' · <strong>'+b+'</strong> '+L('generaciones','generations')+'</p>';if(still||mode!=='fan')put(N,oldestGen);else M.animate(0,1,{duration:2,ease:[.2,.8,.2,1],onUpdate:k=>put(Math.round(N*k),Math.round(oldestGen*k))})}
 }

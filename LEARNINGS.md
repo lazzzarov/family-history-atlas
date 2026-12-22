@@ -37,7 +37,7 @@ This repository is public. For living relatives, record names and relationships 
 - Manuel Riesco de la Vega was one man with three wives, and is probably an ancestor twice.
 - Pedro Flores de Cienfuegos, born 1722, would have married at 82. Either a date is wrong or two men have been merged.
 - Not found: Elsa Pacheco Reyes's parents in Bayamo, and the first Baeza in Chile.
-- Natalia Bosch Baeza is confirmed by a published biography of Elsa Baeza. It gives Joaquín Kremel as the father, which does not fit the surname Bosch, so the site names no father.
+- Natalia Bosch Baeza is confirmed by a published biography of Elsa Baeza. The family and that biography both name Joaquín Kremel as the father. The surnames differ: Kremel may be a stage name, or he changed his surname. This is still unconfirmed.
 
 ## Docio
 

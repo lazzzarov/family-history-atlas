@@ -631,7 +631,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
+    "notes": "Actor. Es el padre de Natalia Bosch Baeza, según la familia. Los apellidos no coinciden: Kremel podría ser su nombre artístico, o quizá cambió de apellido. Falta confirmarlo.",
     "source": "Relato familiar",
     "status": "family",
     "generation": 2,
@@ -6167,6 +6167,13 @@
     "status": "family",
     "source": "Relato familiar",
     "type": "parent"
+   },
+   {
+    "a": 54,
+    "b": 52,
+    "status": "family",
+    "source": "Relato familiar · Biografía de Elsa Baeza, BuenaMusica · https://buenamusica.com/elsa-baeza/biografia",
+    "type": "parent"
    }
   ]
  },
@@ -6875,6 +6882,1499 @@
   26
  ],
  "publicFigures": [
-  4
+  4,
+  52
+ ],
+ "docs": [
+  {
+   "id": "g1850",
+   "kind": "gazette",
+   "year": 1850,
+   "people": [
+    31
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1850/5899/A00004-00004.pdf",
+   "title": [
+    "Dos condados para Miguel de Mayoralgo",
+    "Two counties for Miguel de Mayoralgo"
+   ],
+   "text": [
+    "La Gaceta de Madrid recoge su sucesión en los condados de los Acevedos y de la Torre de Mayoralgo.",
+    "The Madrid Gazette records his succession to both titles."
+   ],
+   "images": [
+    [
+     "g1850-1.webp",
+     1000,
+     548
+    ]
+   ]
+  },
+  {
+   "id": "g1901",
+   "kind": "gazette",
+   "year": 1901,
+   "people": [
+    29,
+    70,
+    71
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1901/003/A00027-00027.pdf",
+   "title": [
+    "El título pasa a Matilde de Mayoralgo",
+    "The title passes to Matilde de Mayoralgo"
+   ],
+   "text": [
+    "Carta de sucesión del condado de la Torre de Mayoralgo por muerte de su hermano Joaquín Bibiano.",
+    "Succession to the county on the death of her brother Joaquín Bibiano."
+   ],
+   "images": [
+    [
+     "g1901-1.webp",
+     1000,
+     430
+    ]
+   ]
+  },
+  {
+   "id": "g1912",
+   "kind": "gazette",
+   "year": 1912,
+   "people": [
+    23
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE/1912/335/A00586-00586.pdf",
+   "title": [
+    "Moral de la Paz quiere cambiar de nombre",
+    "Moral de la Paz asks for a new name"
+   ],
+   "text": [
+    "Real orden sobre el nombre del pueblo, que volvió a llamarse Moral de la Reina. Las partidas anteriores pueden llevar el otro nombre.",
+    "Royal order on the village name, which went back to Moral de la Reina."
+   ],
+   "images": [
+    [
+     "g1912-1.webp",
+     801,
+     422
+    ]
+   ]
+  },
+  {
+   "id": "g1917",
+   "kind": "gazette",
+   "year": 1917,
+   "people": [
+    27
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1917/318/A00320-00320.pdf",
+   "title": [
+    "José Rosado Gil, subsecretario de la Presidencia",
+    "José Rosado Gil becomes undersecretary"
+   ],
+   "text": [
+    "Nombramiento firmado por Alfonso XIII el 13 de noviembre de 1917.",
+    "Appointment signed by Alfonso XIII on 13 November 1917."
+   ],
+   "images": [
+    [
+     "g1917-1.webp",
+     849,
+     414
+    ]
+   ]
+  },
+  {
+   "id": "g1918",
+   "kind": "gazette",
+   "year": 1918,
+   "people": [
+    27
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1918/091/A00003-00003.pdf",
+   "title": [
+    "José Rosado Gil pasa a Gobernación",
+    "José Rosado Gil moves to the Interior"
+   ],
+   "text": [
+    "El índice de la Gaceta anuncia su nombramiento como subsecretario de Gobernación.",
+    "The Gazette index announces his appointment as undersecretary of the Interior."
+   ],
+   "images": [
+    [
+     "g1918-1.webp",
+     842,
+     350
+    ]
+   ]
+  },
+  {
+   "id": "g1923",
+   "kind": "gazette",
+   "year": 1923,
+   "people": [
+    23
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE/1923/303/A00409-00421.pdf",
+   "title": [
+    "Evilasio Docio Cantero en una lista oficial",
+    "Evilasio Docio Cantero in an official list"
+   ],
+   "text": [
+    "Su nombre aparece en la Gaceta de 1923, el año de su alistamiento.",
+    "His name appears in the 1923 Gazette, the year he was called up."
+   ],
+   "images": [
+    [
+     "g1923-1.webp",
+     890,
+     519
+    ]
+   ]
+  },
+  {
+   "id": "g1925",
+   "kind": "gazette",
+   "year": 1925,
+   "people": [
+    29,
+    71
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1925/211/A00687-00687.pdf",
+   "title": [
+    "Miguel de Mayoralgo hereda el condado",
+    "Miguel de Mayoralgo inherits the county"
+   ],
+   "text": [
+    "Sucesión en el condado de la Torre de Mayoralgo por muerte de su tía Matilde.",
+    "Succession to the county on the death of his aunt Matilde."
+   ],
+   "images": [
+    [
+     "g1925-1.webp",
+     713,
+     398
+    ]
+   ]
+  },
+  {
+   "id": "g1937",
+   "kind": "gazette",
+   "year": 1937,
+   "people": [
+    65
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1937/391/A04348-04349.pdf",
+   "title": [
+    "José María Díez Posada, médico militar",
+    "José María Díez Posada, army doctor"
+   ],
+   "text": [
+    "Figura en una lista de médicos en noviembre de 1937. El segundo apellido aparece sin la «s» final.",
+    "Listed among army doctors in November 1937. The second surname lacks the final “s”."
+   ],
+   "images": [
+    [
+     "g1937-1.webp",
+     898,
+     503
+    ]
+   ]
+  },
+  {
+   "id": "g1940",
+   "kind": "gazette",
+   "year": 1940,
+   "people": [
+    14
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1940/115/A02816-02818.pdf",
+   "title": [
+    "Virgilio Docio Cantero, alférez de Aviación",
+    "Virgilio Docio Cantero, Air Force second lieutenant"
+   ],
+   "text": [
+    "Lista oficial del 24 de abril de 1940. Casi con seguridad es él: los dos apellidos son muy raros juntos.",
+    "Official list of 24 April 1940. Almost certainly him: the two surnames are very rare together."
+   ],
+   "images": [
+    [
+     "g1940-1.webp",
+     987,
+     350
+    ]
+   ]
+  },
+  {
+   "id": "g1942",
+   "kind": "gazette",
+   "year": 1942,
+   "people": [
+    27
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1942/008/C00157-00186.pdf",
+   "title": [
+    "José Rosado Gil, «de 69 años»",
+    "José Rosado Gil, “aged 69”"
+   ],
+   "text": [
+    "Aviso del Tribunal de Responsabilidades Políticas, fechado el 24 de diciembre de 1941. De aquí sale que nació hacia 1872.",
+    "Notice of the political responsibilities court dated 24 December 1941. It places his birth about 1872."
+   ],
+   "images": [
+    [
+     "g1942-1.webp",
+     705,
+     342
+    ]
+   ]
+  },
+  {
+   "id": "g1942b",
+   "kind": "gazette",
+   "year": 1942,
+   "people": [
+    14
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1942/313/A09066-09067.pdf",
+   "title": [
+    "Virgilio Docio Cantero, oficial de complemento",
+    "Virgilio Docio Cantero, reserve officer"
+   ],
+   "text": [
+    "Figura en el boletín oficial de 1942.",
+    "Listed in the 1942 official gazette."
+   ],
+   "images": [
+    [
+     "g1942b-1.webp",
+     898,
+     434
+    ]
+   ]
+  },
+  {
+   "id": "3463-75",
+   "kind": "book",
+   "year": 1905,
+   "people": [
+    165,
+    173,
+    175,
+    231,
+    232,
+    233,
+    234
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003463.pdf#page=75",
+   "title": [
+    "Pedro Flores de Cienfuegos",
+    "Pedro Flores de Cienfuegos"
+   ],
+   "text": [
+    "Página de Luis Thayer Ojeda, «Familias chilenas». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis Thayer Ojeda, «Familias chilenas». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "3463-75-1.webp",
+     451,
+     697
+    ]
+   ]
+  },
+  {
+   "id": "3472-24",
+   "kind": "book",
+   "year": 1928,
+   "people": [
+    191,
+    237,
+    238
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf#page=24",
+   "title": [
+    "Los Astorga",
+    "The Astorga family"
+   ],
+   "text": [
+    "Página de Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "3472-24-1.webp",
+     708,
+     1075
+    ]
+   ]
+  },
+  {
+   "id": "3474-404",
+   "kind": "book",
+   "year": 1931,
+   "people": [
+    188,
+    220,
+    221
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003474.pdf#page=404",
+   "title": [
+    "Los Ortúzar",
+    "The Ortúzar family"
+   ],
+   "text": [
+    "Página de Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "3474-404-1.webp",
+     748,
+     1073
+    ]
+   ]
+  },
+  {
+   "id": "3474-405",
+   "kind": "book",
+   "year": 1931,
+   "people": [
+    170,
+    188
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003474.pdf#page=405",
+   "title": [
+    "Los Ortúzar, segunda página",
+    "The Ortúzar family, second page"
+   ],
+   "text": [
+    "Página de Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "3474-405-1.webp",
+     775,
+     1065
+    ]
+   ]
+  },
+  {
+   "id": "3474-617",
+   "kind": "book",
+   "year": 1931,
+   "people": [
+    213,
+    214,
+    215,
+    216,
+    217
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003474.pdf#page=617",
+   "title": [
+    "Los Riesco",
+    "The Riesco family"
+   ],
+   "text": [
+    "Página de Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Virgilio Figueroa, «Diccionario histórico, biográfico y bibliográfico de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "3474-617-1.webp",
+     710,
+     1042
+    ]
+   ]
+  },
+  {
+   "id": "2368-70",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    243,
+    245,
+    246,
+    247,
+    248
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=70",
+   "title": [
+    "Los Echaurren",
+    "The Echaurren family"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-70-1.webp",
+     680,
+     1049
+    ]
+   ]
+  },
+  {
+   "id": "2368-71",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    179,
+    181,
+    182,
+    241,
+    242,
+    243,
+    244
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=71",
+   "title": [
+    "Gregorio Dimas de Echaurren",
+    "Gregorio Dimas de Echaurren"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-71-1.webp",
+     680,
+     1049
+    ]
+   ]
+  },
+  {
+   "id": "2368-72",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    177,
+    179,
+    180
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=72",
+   "title": [
+    "Los hijos de Juan Manuel Echaurren",
+    "The children of Juan Manuel Echaurren"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-72-1.webp",
+     677,
+     1047
+    ]
+   ]
+  },
+  {
+   "id": "2368-74",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    166,
+    177,
+    178
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=74",
+   "title": [
+    "José Francisco Echaurren Larraín",
+    "José Francisco Echaurren Larraín"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-74-1.webp",
+     681,
+     1050
+    ]
+   ]
+  },
+  {
+   "id": "2368-149",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    255,
+    257,
+    258,
+    259,
+    260
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=149",
+   "title": [
+    "Los Larraín de Aranaz",
+    "The Larraín family of Aranaz"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-149-1.webp",
+     684,
+     1052
+    ]
+   ]
+  },
+  {
+   "id": "2368-150",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    251,
+    253,
+    254,
+    255,
+    256
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=150",
+   "title": [
+    "Santiago de Larraín y Vicuña",
+    "Santiago de Larraín y Vicuña"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-150-1.webp",
+     693,
+     1056
+    ]
+   ]
+  },
+  {
+   "id": "2368-152",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    249,
+    251,
+    252
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=152",
+   "title": [
+    "Juan Francisco de Larraín y Cerda",
+    "Juan Francisco de Larraín y Cerda"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-152-1.webp",
+     689,
+     1055
+    ]
+   ]
+  },
+  {
+   "id": "2368-154",
+   "kind": "book",
+   "year": 1927,
+   "people": [
+    180,
+    249,
+    250
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0042368.pdf#page=154",
+   "title": [
+    "Francisco de Borja de Larraín",
+    "Francisco de Borja de Larraín"
+   ],
+   "text": [
+    "Página de Juan Mujica, «Nobleza colonial de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Juan Mujica, «Nobleza colonial de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "2368-154-1.webp",
+     686,
+     1052
+    ]
+   ]
+  },
+  {
+   "id": "8852-625",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    269,
+    271,
+    272
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=625",
+   "title": [
+    "Bartolomé de Rojas y Puebla",
+    "Bartolomé de Rojas y Puebla"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-625-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "8852-626",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    250,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=626",
+   "title": [
+    "Los Rojas de Santiago",
+    "The Rojas family of Santiago"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-626-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "8852-834",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    261,
+    263,
+    264
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=834",
+   "title": [
+    "El origen de los Larraín",
+    "Where the Larraín family began"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-834-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "8852-835",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    259,
+    261,
+    262
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=835",
+   "title": [
+    "Martín de Larraín y Juana de Oteiza",
+    "Martín de Larraín and Juana de Oteiza"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-835-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "8852-888",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    218,
+    219
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=888",
+   "title": [
+    "Los Droguett",
+    "The Droguett family"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-888-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "8852-918",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    220,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=918",
+   "title": [
+    "Los Ortúzar, de Vizcaya a Chile",
+    "The Ortúzar family, from Biscay to Chile"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-918-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "8852-989",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    175,
+    176,
+    235,
+    236
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=989",
+   "title": [
+    "Los Flores de Cienfuegos",
+    "The Flores de Cienfuegos family"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-989-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "8852-1037",
+   "kind": "book",
+   "year": 1945,
+   "people": [
+    172,
+    213,
+    216
+   ],
+   "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=1037",
+   "title": [
+    "Manuel Riesco y sus tres esposas",
+    "Manuel Riesco and his three wives"
+   ],
+   "text": [
+    "Página de Luis de Roa y Ursúa, «El Reyno de Chile». Es una genealogía impresa: los enlaces que se apoyan en ella son probables, no probados.",
+    "Page from Luis de Roa y Ursúa, «El Reyno de Chile». This is a printed genealogy: links resting on it are probable, not proven."
+   ],
+   "images": [
+    [
+     "8852-1037-1.webp",
+     819,
+     1094
+    ]
+   ]
+  },
+  {
+   "id": "carta-1947",
+   "kind": "letter",
+   "year": 1947,
+   "people": [
+    9
+   ],
+   "url": "https://www.bibliotecanacionaldigital.gob.cl/visor/BND:144115",
+   "title": [
+    "Carta a Gabriela Mistral desde Bayamo",
+    "Letter to Gabriela Mistral from Bayamo"
+   ],
+   "text": [
+    "Carta mecanografiada del 16 de marzo de 1947, en papel de la revista «Acento». Biblioteca Nacional de Chile.",
+    "Typed letter of 16 March 1947 on the paper of the magazine “Acento”. National Library of Chile."
+   ],
+   "images": [
+    [
+     "carta-1947-1.webp",
+     998,
+     1309
+    ],
+    [
+     "carta-1947-2.webp",
+     998,
+     1310
+    ],
+    [
+     "carta-1947-3.webp",
+     997,
+     1308
+    ]
+   ]
+  },
+  {
+   "id": "carta-1951",
+   "kind": "letter",
+   "year": 1951,
+   "people": [
+    9
+   ],
+   "url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/AE/AE0006655.pdf",
+   "title": [
+    "Carta a Gabriela Mistral en Rapallo",
+    "Letter to Gabriela Mistral in Rapallo"
+   ],
+   "text": [
+    "Escrita en Bayamo el 30 de octubre de 1951 y firmada a mano. Biblioteca Nacional de Chile.",
+    "Written in Bayamo on 30 October 1951 and signed by hand. National Library of Chile."
+   ],
+   "images": [
+    [
+     "carta-1951-1.webp",
+     1000,
+     1304
+    ],
+    [
+     "carta-1951-2.webp",
+     1000,
+     1306
+    ]
+   ]
+  },
+  {
+   "id": "carta-1954",
+   "kind": "letter",
+   "year": 1954,
+   "people": [
+    9,
+    10
+   ],
+   "url": "https://www.bibliotecanacionaldigital.gob.cl/visor/BND:144120",
+   "title": [
+    "Carta a Gabriela Mistral desde La Habana",
+    "Letter to Gabriela Mistral from Havana"
+   ],
+   "text": [
+    "Del 1 de junio de 1954. Alberto recuerda sus comienzos como poeta en Chile y habla de Bayamo, el pueblo de Elsa. Biblioteca Nacional de Chile.",
+    "1 June 1954. Alberto recalls his start as a poet in Chile and mentions Bayamo, Elsa’s town. National Library of Chile."
+   ],
+   "images": [
+    [
+     "carta-1954-1.webp",
+     1000,
+     1294
+    ],
+    [
+     "carta-1954-2.webp",
+     1000,
+     1296
+    ]
+   ]
+  },
+  {
+   "id": "biografia",
+   "kind": "letter",
+   "year": 0,
+   "people": [
+    9,
+    10,
+    161,
+    162
+   ],
+   "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html",
+   "title": [
+    "Biografía mecanografiada del poeta",
+    "Typed biography of the poet"
+   ],
+   "text": [
+    "Dos hojas del archivo de Alberto Baeza Flores. Biblioteca Nacional de Chile.",
+    "Two sheets from Alberto Baeza Flores’s own papers. National Library of Chile."
+   ],
+   "images": [
+    [
+     "biografia-1.webp",
+     1000,
+     1451
+    ],
+    [
+     "biografia-2.webp",
+     1000,
+     1452
+    ]
+   ]
+  }
+ ],
+ "life": [
+  {
+   "people": [
+    9
+   ],
+   "date": "1931",
+   "text": "Empieza como periodista en «El Imparcial», con 17 años",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1937",
+   "text": "Publica su primer cuaderno de poemas, «Experiencia de sueño y destino»",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1939",
+   "text": "Trabaja como secretario particular de Pablo Neruda y a mediados de año parte hacia La Habana",
+   "place": "La Habana"
+  },
+  {
+   "people": [
+    9,
+    10
+   ],
+   "date": "1942-03",
+   "text": "Se casan en Bayamo",
+   "place": "Bayamo"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1943",
+   "text": "Participa en el movimiento «La Poesía Sorprendida»",
+   "place": "República Dominicana"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1945",
+   "text": "Empieza a dar clases en Bayamo",
+   "place": "Bayamo"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1947-03-16",
+   "text": "Escribe a Gabriela Mistral",
+   "place": "Bayamo"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1951-10-30",
+   "text": "Vuelve a escribir a Gabriela Mistral",
+   "place": "Bayamo"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1952",
+   "text": "El golpe de Batista lo expulsa de sus clases",
+   "place": "Bayamo"
+  },
+  {
+   "people": [
+    9
+   ],
+   "date": "1954-06-01",
+   "text": "Escribe a Gabriela Mistral sobre sus comienzos como poeta",
+   "place": "La Habana"
+  },
+  {
+   "people": [
+    9,
+    10
+   ],
+   "date": "1958",
+   "text": "Recorre América con su familia",
+   "place": ""
+  },
+  {
+   "people": [
+    24,
+    25
+   ],
+   "date": "1924",
+   "text": "Se casan",
+   "place": "Cáceres"
+  },
+  {
+   "people": [
+    31
+   ],
+   "date": "1850-08-23",
+   "text": "Sucede en los condados de los Acevedos y de la Torre de Mayoralgo",
+   "place": ""
+  },
+  {
+   "people": [
+    33
+   ],
+   "date": "1800-09-06",
+   "text": "Declara su matrimonio, con unos 15 años",
+   "place": ""
+  },
+  {
+   "people": [
+    64
+   ],
+   "date": "1931",
+   "text": "Trabaja en Telefónica",
+   "place": ""
+  },
+  {
+   "people": [
+    64
+   ],
+   "date": "1941",
+   "text": "Medina del Campo lo declara hijo predilecto",
+   "place": "Medina del Campo"
+  },
+  {
+   "people": [
+    64
+   ],
+   "date": "1943",
+   "text": "Procurador en Cortes, hasta 1946",
+   "place": "Madrid"
+  },
+  {
+   "people": [
+    65
+   ],
+   "date": "1937-02",
+   "text": "Un José María Diez Posada, médico civil, es nombrado alférez médico",
+   "place": ""
+  },
+  {
+   "people": [
+    65
+   ],
+   "date": "1937-11",
+   "text": "Ascendido a teniente médico",
+   "place": ""
+  },
+  {
+   "people": [
+    78
+   ],
+   "date": "1780",
+   "text": "Primer conde de los Acevedos",
+   "place": ""
+  },
+  {
+   "people": [
+    14
+   ],
+   "date": "1942",
+   "text": "Figura como oficial de complemento",
+   "place": ""
+  },
+  {
+   "people": [
+    165
+   ],
+   "date": "1891",
+   "text": "Apartado de sus funciones por oponerse a Balmaceda, y repuesto después",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    169
+   ],
+   "date": "1843",
+   "text": "La goleta Ancud, cuya expedición organizó, toma posesión del estrecho de Magallanes para Chile",
+   "place": ""
+  },
+  {
+   "people": [
+    175,
+    176
+   ],
+   "date": "1804",
+   "text": "Se casan, según los libros",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    181
+   ],
+   "date": "1771",
+   "text": "Llega a Chile hacia este año y se dedica a la agricultura",
+   "place": ""
+  },
+  {
+   "people": [
+    181,
+    182
+   ],
+   "date": "1772-04-07",
+   "text": "Se casan en la catedral de Santiago",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    181
+   ],
+   "date": "1781",
+   "text": "Corregidor de Coquimbo",
+   "place": ""
+  },
+  {
+   "people": [
+    181
+   ],
+   "date": "1790",
+   "text": "Corregidor de Colchagua",
+   "place": ""
+  },
+  {
+   "people": [
+    181
+   ],
+   "date": "1803",
+   "text": "Contador en Cochabamba",
+   "place": ""
+  },
+  {
+   "people": [
+    186
+   ],
+   "date": "1842",
+   "text": "Abre en su casa el primer colegio de secundaria de la ciudad",
+   "place": "Rancagua"
+  },
+  {
+   "people": [
+    188
+   ],
+   "date": "1818",
+   "text": "Alcalde de Rancagua, también en 1819",
+   "place": "Rancagua"
+  },
+  {
+   "people": [
+    188
+   ],
+   "date": "1823",
+   "text": "Diputado",
+   "place": ""
+  },
+  {
+   "people": [
+    192,
+    193
+   ],
+   "date": "1801-12-08",
+   "text": "Se casan en Brozas",
+   "place": "Brozas"
+  },
+  {
+   "people": [
+    196,
+    197
+   ],
+   "date": "1775-08-05",
+   "text": "Se casan en Alcántara",
+   "place": "Alcántara"
+  },
+  {
+   "people": [
+    200,
+    201
+   ],
+   "date": "1709-04-15",
+   "text": "Se casan en Trujillo",
+   "place": "Trujillo"
+  },
+  {
+   "people": [
+    202,
+    203
+   ],
+   "date": "1683-10-24",
+   "text": "Se casan en Madrid",
+   "place": "Madrid"
+  },
+  {
+   "people": [
+    204,
+    205
+   ],
+   "date": "1646-10-04",
+   "text": "Se casan",
+   "place": ""
+  },
+  {
+   "people": [
+    207
+   ],
+   "date": "1797",
+   "text": "Un Francisco Baeza, casi con seguridad él, compra la Casa del Ochavo",
+   "place": "Rancagua"
+  },
+  {
+   "people": [
+    207
+   ],
+   "date": "1801",
+   "text": "Alcalde de Rancagua, también en 1802",
+   "place": "Rancagua"
+  },
+  {
+   "people": [
+    213
+   ],
+   "date": "1780",
+   "text": "Llega a Chile y trabaja como comerciante",
+   "place": ""
+  },
+  {
+   "people": [
+    213,
+    216
+   ],
+   "date": "1781",
+   "text": "Se casan",
+   "place": ""
+  },
+  {
+   "people": [
+    213,
+    217
+   ],
+   "date": "1804",
+   "text": "Se casan. Es la tercera boda de Manuel",
+   "place": ""
+  },
+  {
+   "people": [
+    213
+   ],
+   "date": "1810",
+   "text": "La familia sigue fiel al rey y la apodan «los 25 godos»",
+   "place": ""
+  },
+  {
+   "people": [
+    222
+   ],
+   "date": "1730",
+   "text": "Nombrado oidor de la Real Audiencia",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    222,
+    223
+   ],
+   "date": "1731-04-29",
+   "text": "Se casan en Santiago",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    225,
+    226
+   ],
+   "date": "1704",
+   "text": "Se casan en Durango",
+   "place": "Durango"
+  },
+  {
+   "people": [
+    243
+   ],
+   "date": "1738",
+   "text": "Regidor",
+   "place": ""
+  },
+  {
+   "people": [
+    243,
+    244
+   ],
+   "date": "1743",
+   "text": "Se casan",
+   "place": ""
+  },
+  {
+   "people": [
+    245,
+    246
+   ],
+   "date": "1712",
+   "text": "Se casan",
+   "place": ""
+  },
+  {
+   "people": [
+    245
+   ],
+   "date": "1717",
+   "text": "Regidor de San Llorente de Losa",
+   "place": "San Llorente de Losa"
+  },
+  {
+   "people": [
+    249
+   ],
+   "date": "1790",
+   "text": "Alcalde de Santiago, también en 1791",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    251,
+    252
+   ],
+   "date": "1736",
+   "text": "Se casan",
+   "place": ""
+  },
+  {
+   "people": [
+    253
+   ],
+   "date": "1707",
+   "text": "Alcalde de Santiago",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    253
+   ],
+   "date": "1715",
+   "text": "Presidente de Quito",
+   "place": "Quito"
+  },
+  {
+   "people": [
+    253
+   ],
+   "date": "1736",
+   "text": "Funda hacia este año el mayorazgo de la familia",
+   "place": ""
+  },
+  {
+   "people": [
+    257
+   ],
+   "date": "1682",
+   "text": "Hace testamento",
+   "place": ""
+  },
+  {
+   "people": [
+    259
+   ],
+   "date": "1614-01-20",
+   "text": "Hace testamento",
+   "place": ""
+  },
+  {
+   "people": [
+    261,
+    262
+   ],
+   "date": "1545-01-27",
+   "text": "Firman su contrato de matrimonio",
+   "place": ""
+  },
+  {
+   "people": [
+    263
+   ],
+   "date": "1545",
+   "text": "Da a su hijo Martín la casa Larraynea",
+   "place": ""
+  },
+  {
+   "people": [
+    266
+   ],
+   "date": "1748-07-06",
+   "text": "Carta de dote",
+   "place": ""
+  },
+  {
+   "people": [
+    269,
+    270
+   ],
+   "date": "1642-03-19",
+   "text": "Se casan en Santiago",
+   "place": "Santiago"
+  },
+  {
+   "people": [
+    271
+   ],
+   "date": "1600-11",
+   "text": "Embarca en Lisboa como soldado, con 21 años",
+   "place": "Lisboa"
+  },
+  {
+   "people": [
+    271,
+    272
+   ],
+   "date": "1614",
+   "text": "Se casan",
+   "place": ""
+  }
  ]
 }
