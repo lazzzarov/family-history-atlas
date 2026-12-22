@@ -307,7 +307,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Sobrina de Elvira Torres de Castro Hurtado, según su esquela de 1939.",
+    "notes": "Sobrina de Elvira Torres de Castro Hurtado, según su esquela de 1939. Fuera cual fuera de las hermanas su madre, sus abuelos maternos serían probablemente Antonio Torres de Castro y Felisa Hurtado.",
     "source": "Árbol Geneanet lmvillena (resumen de búsqueda) · Esquela de Elvira Torres de Castro, 4 diciembre 1939, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf",
     "status": "verified",
     "generation": 4,
@@ -327,11 +327,11 @@
    },
    {
     "name": "José Rosado Gil",
-    "birth": "",
+    "birth": "1872",
     "death": "1954-06-14",
     "birthplace": "Navalmoral de la Mata",
     "deathplace": "Madrid",
-    "notes": "Abogado, diputado liberal por Navalmoral de la Mata, director general de los Registros, subsecretario de la Presidencia (1917) y de Gobernación (1918), senador por León (1919-1920) y diputado por Badajoz en 1936. El aviso de boda de su hijo Diego, en 1931, lo identifica como el subsecretario.\nhttps://www.boe.es/datos/pdfs/BOE//1917/318/A00320-00320.pdf\nhttps://www.boe.es/datos/pdfs/BOE//1918/091/A00003-00003.pdf\nSin confirmar: según la Wikipedia en catalán, que cita el ABC del 29 de julio de 1938, huyó a Francia durante la Guerra Civil y se unió al bando nacional. Un consejo de guerra en San Sebastián lo condenó a muerte por rebelión en 1938, pena conmutada por 20 años de prisión. No se ha podido consultar el artículo original.\nhttps://ca.wikipedia.org/wiki/Jos%C3%A9_Rosado_Gil",
+    "notes": "Abogado, diputado liberal por Navalmoral de la Mata, director general de los Registros, subsecretario de la Presidencia (1917) y de Gobernación (1918), senador por León (1919-1920) y diputado por Badajoz en 1936. El aviso de boda de su hijo Diego, en 1931, lo identifica como el subsecretario.\nhttps://www.boe.es/datos/pdfs/BOE//1917/318/A00320-00320.pdf\nhttps://www.boe.es/datos/pdfs/BOE//1918/091/A00003-00003.pdf\nNació hacia 1872: el boletín oficial le da 69 años en diciembre de 1941. El Tribunal de Responsabilidades Políticas lo sancionó el 22 de julio de 1941 y pagó la multa. Esto prueba una sanción posterior, no el consejo de guerra.\nhttps://www.boe.es/datos/pdfs/BOE//1942/008/C00157-00186.pdf\nSin confirmar: según la Wikipedia en catalán, que cita el ABC del 29 de julio de 1938, huyó a Francia durante la Guerra Civil y se unió al bando nacional. Un consejo de guerra en San Sebastián lo condenó a muerte por rebelión en 1938, pena conmutada por 20 años de prisión. No se ha podido consultar el artículo original.\nhttps://ca.wikipedia.org/wiki/Jos%C3%A9_Rosado_Gil",
     "source": "Boda de Diego Rosado Mayoralgo, 4 septiembre 1931, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1931.pdf · Lugar, fallecimiento y escaños: https://ca.wikipedia.org/wiki/Jos%C3%A9_Rosado_Gil",
     "status": "verified",
     "generation": 5,
@@ -351,12 +351,12 @@
    },
    {
     "name": "Joaquín de Mayoralgo y Ovando",
-    "birth": "1839",
-    "death": "1902",
-    "birthplace": "",
-    "deathplace": "",
-    "notes": "",
-    "source": "Árbol Geneanet lmvillena (resumen de búsqueda)",
+    "birth": "1839-03-29",
+    "death": "1902-07-23",
+    "birthplace": "Cáceres",
+    "deathplace": "Cáceres",
+    "notes": "Se casó en Villanueva de la Serena el 30 de abril de 1870. No es la misma persona que su hermano Joaquín Bibiano.",
+    "source": "Árbol Geneanet lmvillena (resumen de búsqueda) · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)",
     "status": "probable",
     "generation": 6,
     "branch": "m"
@@ -365,10 +365,10 @@
     "name": "Luisa Torres-Cabrera y González de la Laguna",
     "birth": "1851",
     "death": "1914-03-07",
-    "birthplace": "",
-    "deathplace": "",
+    "birthplace": "Guareña",
+    "deathplace": "Cáceres",
     "notes": "",
-    "source": "Árbol Geneanet lmvillena (resumen de búsqueda)",
+    "source": "Árbol Geneanet lmvillena (resumen de búsqueda) · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)",
     "status": "probable",
     "generation": 6,
     "branch": "m"
@@ -379,7 +379,7 @@
     "death": "1859-10-04",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
+    "notes": "El 23 de agosto de 1850 se le concedió la sucesión en los dos títulos, conde de los Acevedos y conde de la Torre de Mayoralgo.\nhttps://www.boe.es/datos/pdfs/BOE//1850/5899/A00004-00004.pdf",
     "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos",
     "status": "probable",
     "generation": 7,
@@ -401,9 +401,9 @@
     "name": "José Bibiano de Mayoralgo y Ovando",
     "birth": "1785",
     "death": "1838-05-14",
-    "birthplace": "",
-    "deathplace": "",
-    "notes": "Fecha dudosa: según las fuentes habría tenido unos 16 años al nacer su hijo Miguel. Las fuentes tampoco coinciden sobre su madre.",
+    "birthplace": "Cáceres",
+    "deathplace": "Brozas",
+    "notes": "Declaró su matrimonio el 6 de septiembre de 1800, con unos 15 años. Eso hace posible que su hijo Miguel naciera en 1801. La declaración nombra como madre a Isabel de Ovando y Vera; algunos árboles dicen Lucrecia Manuela de Ovando.",
     "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos",
     "status": "probable",
     "generation": 8,
@@ -412,11 +412,11 @@
    {
     "name": "María Asunción de Vera y Carvajal",
     "birth": "1779",
-    "death": "",
-    "birthplace": "",
+    "death": "1811",
+    "birthplace": "Mérida",
     "deathplace": "",
     "notes": "",
-    "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Fallecimiento: Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/",
     "status": "probable",
     "generation": 8,
     "branch": "m"
@@ -687,12 +687,12 @@
    },
    {
     "name": "Micaela de Mayoralgo Torres-Cabrera",
-    "birth": "",
-    "death": "",
+    "birth": "1882-09-14",
+    "death": "1960-10-13",
     "birthplace": "",
-    "deathplace": "",
+    "deathplace": "Madrid",
     "notes": "Vivía en octubre de 1945.",
-    "source": "Esquela de Dolores Mayoralgo, 2 octubre 1945, recogida en Movimiento nobiliario · https://ramhg.es/movimiento-nobiliario-1941-1950/",
+    "source": "Esquela de Dolores Mayoralgo, 2 octubre 1945, recogida en Movimiento nobiliario · https://ramhg.es/movimiento-nobiliario-1941-1950/ · Fechas: Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)",
     "status": "verified",
     "generation": 5,
     "branch": "m"
@@ -815,6 +815,330 @@
     "source": "Historia de la Telefonía · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
     "status": "probable",
     "generation": 4,
+    "branch": "m"
+   },
+   {
+    "name": "Antonio Torres de Castro y Fernández",
+    "birth": "",
+    "death": "1894-06-12",
+    "birthplace": "",
+    "deathplace": "Cáceres",
+    "notes": "Corredor de comercio en Cáceres.",
+    "source": "Gaceta de Madrid, 24 septiembre 1894 · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf",
+    "status": "verified",
+    "generation": 6,
+    "branch": "m"
+   },
+   {
+    "name": "Felisa Hurtado Calaff",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Viuda de Antonio Torres de Castro en 1894.",
+    "source": "Gaceta de Madrid, 24 septiembre 1894 · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf",
+    "status": "verified",
+    "generation": 6,
+    "branch": "m"
+   },
+   {
+    "name": "Joaquín Bibiano de Mayoralgo y Ovando",
+    "birth": "1825-10-07",
+    "death": "1878-08-22",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Conde de la Torre de Mayoralgo.",
+    "source": "Gaceta de Madrid, 3 enero 1901 · https://www.boe.es/datos/pdfs/BOE//1901/003/A00027-00027.pdf · Fechas: Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)",
+    "status": "verified",
+    "generation": 6,
+    "branch": "m"
+   },
+   {
+    "name": "María Matilde de Mayoralgo y Ovando",
+    "birth": "",
+    "death": "1925",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Heredó el título de su hermano Joaquín Bibiano. Después pasó a su sobrino Miguel de Mayoralgo y Torres-Cabrera.",
+    "source": "Gaceta de Madrid, 1901 y 1925 · https://www.boe.es/datos/pdfs/BOE//1901/003/A00027-00027.pdf · https://www.boe.es/datos/pdfs/BOE//1925/211/A00687-00687.pdf",
+    "status": "verified",
+    "generation": 6,
+    "branch": "m"
+   },
+   {
+    "name": "José María de Mayoralgo y Golfín",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Señor de la Torre de Mayoralgo. Se casó dos veces.",
+    "source": "Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/",
+    "status": "probable",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "Isabel de Ovando y Vera",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/",
+    "status": "probable",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "Miguel de Mayoralgo Enríquez Ovando y Perero",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Árbol Geneanet (resumen de búsqueda)",
+    "status": "possible",
+    "generation": 10,
+    "branch": "m"
+   },
+   {
+    "name": "Cayetana Golfín Portocarrero",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Árbol Geneanet (resumen de búsqueda)",
+    "status": "possible",
+    "generation": 10,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando de la Laguna",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Natural de Grado (Asturias).",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera",
+    "status": "probable",
+    "generation": 8,
+    "branch": "m"
+   },
+   {
+    "name": "María Josefa de León",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Natural de Fuente del Maestre (Badajoz).",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera",
+    "status": "probable",
+    "generation": 8,
+    "branch": "m"
+   },
+   {
+    "name": "Vicente Antonio de Vera Ladrón de Guevara y Ulloa",
+    "birth": "1762-03-15",
+    "death": "1797",
+    "birthplace": "Badajoz",
+    "deathplace": "Madrid",
+    "notes": "Primer conde de los Acevedos.",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos",
+    "status": "probable",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "María Manuela de Carvajal y Flores",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Condado_de_los_Acevedos",
+    "status": "probable",
+    "generation": 9,
+    "branch": "m"
+   },
+   {
+    "name": "Vicente Javier de Vera Ladrón de Guevara y Torres",
+    "birth": "",
+    "death": "1762-12-26",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Sexto conde de la Roca y militar.",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 10,
+    "branch": "m"
+   },
+   {
+    "name": "María Polonia de Ulloa y Carvajal",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 10,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando Francisco de Vera y Ladrón de Guevara",
+    "birth": "1650",
+    "death": "1708-05-17",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Cuarto conde de la Roca.",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 11,
+    "branch": "m"
+   },
+   {
+    "name": "Juana María de Torres y Escobar",
+    "birth": "",
+    "death": "1723-09-06",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 11,
+    "branch": "m"
+   },
+   {
+    "name": "Mariana de Vera y Acevedo",
+    "birth": "",
+    "death": "1685",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 12,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando Ladrón de Guevara",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 12,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando de Vera y Zúñiga",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "También llamado Fernando de Acevedo y Vera. Hermano de Juan Antonio de Vera (1583-1658), primer conde de la Roca, diplomático y escritor.",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 13,
+    "branch": "m"
+   },
+   {
+    "name": "Aldonza de Vargas",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 13,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando de Vera y Vargas",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Militar.",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 14,
+    "branch": "m"
+   },
+   {
+    "name": "María de Zúñiga y Dávila",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 14,
+    "branch": "m"
+   },
+   {
+    "name": "Juan de Vera y Vargas",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 15,
+    "branch": "m"
+   },
+   {
+    "name": "Teresa de Figueroa",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 15,
+    "branch": "m"
+   },
+   {
+    "name": "Luis Dávila y Zúñiga",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Gentilhombre del emperador Carlos V y embajador en Roma.",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 15,
+    "branch": "m"
+   },
+   {
+    "name": "María de Zúñiga Manuel y Sotomayor",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Segunda marquesa de Mirabel.",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 15,
+    "branch": "m"
+   },
+   {
+    "name": "Jerónimo de Figueroa",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "status": "probable",
+    "generation": 16,
     "branch": "m"
    }
   ],
@@ -1427,6 +1751,384 @@
     "type": "spouse",
     "status": "probable",
     "source": "Deducido de los apellidos de sus hijos · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+   },
+   {
+    "a": 59,
+    "b": 68,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 59,
+    "b": 69,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 60,
+    "b": 68,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 60,
+    "b": 69,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 61,
+    "b": 68,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 61,
+    "b": 69,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 62,
+    "b": 68,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 62,
+    "b": 69,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 63,
+    "b": 68,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 63,
+    "b": 69,
+    "type": "parent",
+    "status": "probable",
+    "source": "Deducido de los apellidos, la ciudad y las fechas · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 68,
+    "b": 69,
+    "type": "spouse",
+    "status": "verified",
+    "source": "Gaceta de Madrid, 24 septiembre 1894 · https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
+   },
+   {
+    "a": 70,
+    "b": 71,
+    "type": "sibling",
+    "status": "verified",
+    "source": "Gaceta de Madrid, 3 enero 1901 · https://www.boe.es/datos/pdfs/BOE//1901/003/A00027-00027.pdf"
+   },
+   {
+    "a": 29,
+    "b": 71,
+    "type": "sibling",
+    "status": "probable",
+    "source": "El título pasó a Miguel como «sobrino carnal» de Matilde · Gaceta de Madrid, 1925 · https://www.boe.es/datos/pdfs/BOE//1925/211/A00687-00687.pdf"
+   },
+   {
+    "a": 29,
+    "b": 70,
+    "type": "sibling",
+    "status": "probable",
+    "source": "Hermano de Matilde · https://www.boe.es/datos/pdfs/BOE//1901/003/A00027-00027.pdf"
+   },
+   {
+    "a": 56,
+    "b": 29,
+    "type": "parent",
+    "status": "probable",
+    "source": "Hermanos de Dolores según su esquela de 1945 · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)"
+   },
+   {
+    "a": 56,
+    "b": 30,
+    "type": "parent",
+    "status": "probable",
+    "source": "Hermanos de Dolores según su esquela de 1945 · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)"
+   },
+   {
+    "a": 57,
+    "b": 29,
+    "type": "parent",
+    "status": "probable",
+    "source": "Hermanos de Dolores según su esquela de 1945 · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)"
+   },
+   {
+    "a": 57,
+    "b": 30,
+    "type": "parent",
+    "status": "probable",
+    "source": "Hermanos de Dolores según su esquela de 1945 · Los Sánchez Arjona, cap. XXIV (resumen de búsqueda)"
+   },
+   {
+    "a": 33,
+    "b": 34,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Declaración de matrimonio, 6 septiembre 1800 · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 33,
+    "b": 72,
+    "type": "parent",
+    "status": "probable",
+    "source": "Declaración de matrimonio de su hijo, 1800 · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 33,
+    "b": 73,
+    "type": "parent",
+    "status": "probable",
+    "source": "Declaración de matrimonio de su hijo, 1800 · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 72,
+    "b": 73,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Declaración de matrimonio de su hijo, 1800 · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 38,
+    "b": 72,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol Geni (resumen de búsqueda). Su madre está por aclarar, porque el padre se casó dos veces"
+   },
+   {
+    "a": 72,
+    "b": 74,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol Geneanet (resumen de búsqueda)"
+   },
+   {
+    "a": 72,
+    "b": 75,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol Geneanet (resumen de búsqueda)"
+   },
+   {
+    "a": 74,
+    "b": 75,
+    "type": "spouse",
+    "status": "possible",
+    "source": "Árbol Geneanet (resumen de búsqueda)"
+   },
+   {
+    "a": 36,
+    "b": 76,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
+   },
+   {
+    "a": 36,
+    "b": 77,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
+   },
+   {
+    "a": 76,
+    "b": 77,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Torres_Cabrera"
+   },
+   {
+    "a": 34,
+    "b": 78,
+    "type": "parent",
+    "status": "probable",
+    "source": "Condado de los Acevedos · https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 34,
+    "b": 79,
+    "type": "parent",
+    "status": "probable",
+    "source": "Condado de los Acevedos · https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 78,
+    "b": 79,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Condado de los Acevedos · https://es.wikipedia.org/wiki/Condado_de_los_Acevedos · Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/"
+   },
+   {
+    "a": 78,
+    "b": 80,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 78,
+    "b": 81,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 80,
+    "b": 81,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 80,
+    "b": 82,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 80,
+    "b": 83,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 82,
+    "b": 83,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 82,
+    "b": 84,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 82,
+    "b": 85,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 84,
+    "b": 85,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 84,
+    "b": 86,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 84,
+    "b": 87,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 86,
+    "b": 87,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 86,
+    "b": 88,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 86,
+    "b": 89,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 88,
+    "b": 89,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 88,
+    "b": 90,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 88,
+    "b": 91,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 90,
+    "b": 91,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 89,
+    "b": 92,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 89,
+    "b": 93,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 92,
+    "b": 93,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 91,
+    "b": 94,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
    }
   ]
  },
@@ -1516,6 +2218,14 @@
    "title": "Nace el 9 de abril",
    "status": "probable",
    "url": "https://historiatelefonia.com/protagonistas/personajes/"
+  },
+  {
+   "year": 1894,
+   "person": 68,
+   "place": "Cáceres",
+   "title": "Fallece el 12 de junio",
+   "status": "verified",
+   "url": "https://www.boe.es/datos/pdfs/BOE//1894/267/A01044-01044.pdf"
   },
   {
    "year": 1897,
@@ -1612,6 +2322,14 @@
    "title": "Fallece a los 53 años",
    "status": "verified",
    "url": "https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1940.pdf"
+  },
+  {
+   "year": 1941,
+   "person": 27,
+   "place": "Madrid",
+   "title": "Sancionado por responsabilidades políticas",
+   "status": "verified",
+   "url": "https://www.boe.es/datos/pdfs/BOE//1942/008/C00157-00186.pdf"
   },
   {
    "year": 1942,
@@ -1863,7 +2581,34 @@
     60,
     61,
     62,
-    63
+    63,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
    ]
   }
  ],
