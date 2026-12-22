@@ -1718,27 +1718,219 @@
     "branch": "m"
    },
    {
-    "name": "Andrés Docio",
+    "name": "Andrés Docio Docio",
     "birth": "",
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Padre de Virgilio. La familia recuerda su nombre; el apellido se deduce del primero de su hijo. Se desconoce su segundo apellido.",
+    "notes": "Padre de Virgilio. La familia recuerda su nombre y sus dos apellidos. Como los dos son Docio, su padre y su madre llevaban el mismo apellido; no se sabe si eran parientes.",
     "source": "Relato familiar · padres de Virgilio",
     "status": "family",
     "generation": 4,
     "branch": "m"
    },
    {
-    "name": "Priscila Cantero",
+    "name": "Priscila Cantero Valdivieso",
     "birth": "",
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Madre de Virgilio. La familia recuerda su nombre; el apellido se deduce del segundo de su hijo. Se desconoce su segundo apellido.",
+    "notes": "Madre de Virgilio. La familia recuerda su nombre y sus dos apellidos.",
     "source": "Relato familiar · padres de Virgilio",
     "status": "family",
     "generation": 4,
+    "branch": "m"
+   },
+   {
+    "name": "Alfonso XI de Castilla",
+    "birth": "1311-08-13",
+    "death": "1350-03-26",
+    "birthplace": "Salamanca",
+    "deathplace": "Gibraltar",
+    "notes": "Rey de Castilla, llamado el Justiciero. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_XI_de_Castilla",
+    "status": "verified",
+    "generation": 22,
+    "branch": "m"
+   },
+   {
+    "name": "Leonor de Guzmán",
+    "birth": "1310",
+    "death": "1351",
+    "birthplace": "Sevilla",
+    "deathplace": "Talavera de la Reina",
+    "notes": "Noble sevillana. No estuvo casada con Alfonso XI. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Leonor_de_Guzm%C3%A1n",
+    "status": "verified",
+    "generation": 22,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando IV de Castilla",
+    "birth": "1285-12-06",
+    "death": "1312-09-07",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Rey de Castilla. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Fernando_IV_de_Castilla",
+    "status": "verified",
+    "generation": 23,
+    "branch": "m"
+   },
+   {
+    "name": "Constanza de Portugal",
+    "birth": "1290-01-03",
+    "death": "1313-11-18",
+    "birthplace": "",
+    "deathplace": "Sahagún",
+    "notes": "Hija del rey Dionisio I de Portugal. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Constanza_de_Portugal_(1290-1313)",
+    "status": "verified",
+    "generation": 23,
+    "branch": "m"
+   },
+   {
+    "name": "Sancho IV de Castilla",
+    "birth": "1258-05-12",
+    "death": "1295-04-25",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Rey de Castilla. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Sancho_IV_de_Castilla",
+    "status": "verified",
+    "generation": 24,
+    "branch": "m"
+   },
+   {
+    "name": "María de Molina",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Reina de Castilla. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Mar%C3%ADa_de_Molina",
+    "status": "verified",
+    "generation": 24,
+    "branch": "m"
+   },
+   {
+    "name": "Alfonso X de Castilla",
+    "birth": "1221-11-23",
+    "death": "1284-04-04",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Rey de Castilla, llamado el Sabio. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_X_de_Castilla",
+    "status": "verified",
+    "generation": 25,
+    "branch": "m"
+   },
+   {
+    "name": "Violante de Aragón",
+    "birth": "1236",
+    "death": "",
+    "birthplace": "Zaragoza",
+    "deathplace": "Roncesvalles",
+    "notes": "Reina de Castilla, hija de Jaime I de Aragón. Murió en 1300 o 1301. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Violante_de_Arag%C3%B3n",
+    "status": "verified",
+    "generation": 25,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando III de Castilla",
+    "birth": "",
+    "death": "1252-05-30",
+    "birthplace": "Peleas de Arriba",
+    "deathplace": "Sevilla",
+    "notes": "Rey de Castilla y de León, llamado el Santo. Nació en 1199 o 1201. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Fernando_III_de_Castilla",
+    "status": "verified",
+    "generation": 26,
+    "branch": "m"
+   },
+   {
+    "name": "Beatriz de Suabia",
+    "birth": "1205",
+    "death": "1235-11-05",
+    "birthplace": "Núremberg",
+    "deathplace": "Toro",
+    "notes": "Noble alemana, reina de Castilla y de León. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Beatriz_de_Suabia",
+    "status": "verified",
+    "generation": 26,
+    "branch": "m"
+   },
+   {
+    "name": "Alfonso IX de León",
+    "birth": "1171-08-15",
+    "death": "1230-09-24",
+    "birthplace": "Zamora",
+    "deathplace": "Sarria",
+    "notes": "Rey de León. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_IX_de_Le%C3%B3n",
+    "status": "verified",
+    "generation": 27,
+    "branch": "m"
+   },
+   {
+    "name": "Berenguela de Castilla",
+    "birth": "",
+    "death": "1246-11-08",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Reina de Castilla. Nació en 1179 o 1180. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Berenguela_de_Castilla",
+    "status": "verified",
+    "generation": 27,
+    "branch": "m"
+   },
+   {
+    "name": "Alfonso VIII de Castilla",
+    "birth": "1155-11-11",
+    "death": "1214",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Rey de Castilla. Murió en la noche del 5 al 6 de octubre de 1214. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_VIII_de_Castilla",
+    "status": "verified",
+    "generation": 28,
+    "branch": "m"
+   },
+   {
+    "name": "Leonor Plantagenet",
+    "birth": "1160-10-13",
+    "death": "1214-10-31",
+    "birthplace": "Domfront",
+    "deathplace": "Burgos",
+    "notes": "Reina de Castilla, hija del rey Enrique II de Inglaterra. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Leonor_Plantagenet",
+    "status": "verified",
+    "generation": 28,
+    "branch": "m"
+   },
+   {
+    "name": "Enrique II de Inglaterra",
+    "birth": "1133-03-05",
+    "death": "1189-07-06",
+    "birthplace": "Le Mans",
+    "deathplace": "Chinon",
+    "notes": "Rey de Inglaterra, primero de la casa de Plantagenet. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Enrique_II_de_Inglaterra",
+    "status": "verified",
+    "generation": 29,
+    "branch": "m"
+   },
+   {
+    "name": "Leonor de Aquitania",
+    "birth": "1122",
+    "death": "1204-04-01",
+    "birthplace": "Poitiers",
+    "deathplace": "Fontevraud",
+    "notes": "Duquesa de Aquitania y reina de Inglaterra. Los enlaces entre los reyes están bien documentados. Que sean antepasados de la familia depende de los enlaces probables que hay por debajo de Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Leonor_de_Aquitania",
+    "status": "verified",
+    "generation": 29,
     "branch": "m"
    }
   ],
@@ -3254,6 +3446,167 @@
     "type": "spouse",
     "status": "family",
     "source": "Relato familiar · padres de Virgilio"
+   },
+   {
+    "a": 132,
+    "b": 145,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Enrique_II_de_Castilla"
+   },
+   {
+    "a": 132,
+    "b": 146,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Enrique_II_de_Castilla"
+   },
+   {
+    "a": 145,
+    "b": 147,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_XI_de_Castilla"
+   },
+   {
+    "a": 145,
+    "b": 148,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_XI_de_Castilla"
+   },
+   {
+    "a": 147,
+    "b": 148,
+    "type": "spouse",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_XI_de_Castilla"
+   },
+   {
+    "a": 147,
+    "b": 149,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Fernando_IV_de_Castilla"
+   },
+   {
+    "a": 147,
+    "b": 150,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Fernando_IV_de_Castilla"
+   },
+   {
+    "a": 149,
+    "b": 150,
+    "type": "spouse",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Fernando_IV_de_Castilla"
+   },
+   {
+    "a": 149,
+    "b": 151,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Sancho_IV_de_Castilla"
+   },
+   {
+    "a": 149,
+    "b": 152,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Sancho_IV_de_Castilla"
+   },
+   {
+    "a": 151,
+    "b": 152,
+    "type": "spouse",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Sancho_IV_de_Castilla"
+   },
+   {
+    "a": 151,
+    "b": 153,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_X_de_Castilla"
+   },
+   {
+    "a": 151,
+    "b": 154,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_X_de_Castilla"
+   },
+   {
+    "a": 153,
+    "b": 154,
+    "type": "spouse",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Alfonso_X_de_Castilla"
+   },
+   {
+    "a": 153,
+    "b": 155,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Fernando_III_de_Castilla"
+   },
+   {
+    "a": 153,
+    "b": 156,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Fernando_III_de_Castilla"
+   },
+   {
+    "a": 155,
+    "b": 156,
+    "type": "spouse",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Fernando_III_de_Castilla"
+   },
+   {
+    "a": 156,
+    "b": 157,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Berenguela_de_Castilla"
+   },
+   {
+    "a": 156,
+    "b": 158,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Berenguela_de_Castilla"
+   },
+   {
+    "a": 157,
+    "b": 158,
+    "type": "spouse",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Berenguela_de_Castilla"
+   },
+   {
+    "a": 158,
+    "b": 159,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Leonor_Plantagenet"
+   },
+   {
+    "a": 158,
+    "b": 160,
+    "type": "parent",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Leonor_Plantagenet"
+   },
+   {
+    "a": 159,
+    "b": 160,
+    "type": "spouse",
+    "status": "verified",
+    "source": "https://es.wikipedia.org/wiki/Leonor_Plantagenet"
    }
   ]
  },
@@ -3784,7 +4137,23 @@
     130,
     131,
     132,
-    133
+    133,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
    ]
   }
  ],
