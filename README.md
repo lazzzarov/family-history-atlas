@@ -1,5 +1,7 @@
 # Family History Atlas
 
+[LEARNINGS.md](LEARNINGS.md) sums up the research: what is known in each branch, how sure it is, and what was searched without success.
+
 ## Static site
 
 Family data, names included, lives in `data/family.json`. `index.html` holds the interface.
@@ -21,7 +23,7 @@ The hosted atlas uses the owner-only Sites login. Keep that audience unchanged. 
 
 ## Published interface
 
-`site/` holds what only the published page uses: `views.js` (Abanico, Árbol and Camino, the person panel and search) and `views.css`. `build-static.mjs` copies the folder and loads it after the script in `index.html`, whose data and tree layout it reuses. `site/vendor/` has D3, Motion and the Newsreader and Inter fonts with their licences; all are free to use. `#abanico`, `#arbol` and `#camino` link to each view. Animations are off for visitors who ask for reduced motion.
+`site/` holds what only the published page uses: `views.js` (Abanico, Árbol and Camino, the person panel and search) and `views.css`. `build-static.mjs` copies the folder and loads it after the script in `index.html`, whose data and tree layout it reuses. `site/vendor/` has D3, Motion and the Newsreader and Inter fonts with their licences; all are free to use. `#abanico`, `#arbol` and `#camino` link to each view. The first visit plays a short film of the tree from the oldest ancestor to today, then the fan opens first. Animations are off for visitors who ask for reduced motion.
 
 ## Language and views
 

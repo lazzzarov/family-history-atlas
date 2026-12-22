@@ -650,13 +650,13 @@
     "branch": "p"
    },
    {
-    "name": "Natalia (hija de Elsa)",
+    "name": "Natalia Bosch Baeza",
     "birth": "",
     "death": "",
     "birthplace": "",
     "deathplace": "",
     "notes": "",
-    "source": "Relato familiar",
+    "source": "Relato familiar · Biografía de Elsa Baeza, BuenaMusica · https://buenamusica.com/elsa-baeza/biografia",
     "status": "family",
     "generation": 1,
     "branch": "p"
@@ -3276,6 +3276,18 @@
     "status": "probable",
     "generation": 12,
     "branch": "p"
+   },
+   {
+    "name": "Alejandro Lazarov Díez",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
+    "branch": ""
    }
   ],
   "edges": [
@@ -6141,6 +6153,20 @@
     "type": "spouse",
     "status": "probable",
     "source": "Luis de Roa y Ursúa, El Reyno de Chile, pág. 625 del PDF · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0068852.pdf#page=625"
+   },
+   {
+    "a": 273,
+    "b": 1,
+    "status": "family",
+    "source": "Relato familiar",
+    "type": "parent"
+   },
+   {
+    "a": 273,
+    "b": 2,
+    "status": "family",
+    "source": "Relato familiar",
+    "type": "parent"
    }
   ]
  },
@@ -6573,7 +6599,8 @@
     98,
     99,
     100,
-    101
+    101,
+    273
    ]
   },
   {

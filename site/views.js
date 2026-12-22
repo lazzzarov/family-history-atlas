@@ -26,18 +26,24 @@ const best=i=>{const p=[...up[i]].sort((a,b)=>depth(b)-depth(a))[0];return p==nu
 const through=i=>{const find=(a,t)=>{if(a===i)return t;for(const p of up[a]){const r=find(p,[...t,p]);if(r)return r}};return find(0,[0])}
 const attr=s=>esc(s).replaceAll('"','&quot;')
 
-document.body.insertAdjacentHTML('beforeend','<div id="stage"><div id="ages"></div><div id="canvas"><svg id="fan" role="group"><g></g></svg><div id="world"><svg></svg></div></div><div id="walk" hidden></div><div id="intro"></div><div class="pill" id="modes"></div><div class="pill" id="find"><input id="who" type="search" autocomplete="off"></div><div id="hits"></div><p id="hint"></p><div class="pill" id="legend"></div><div class="pill" id="zoomer"><button id="unfold"></button><button id="z-out">−</button><button id="z-fit"></button><button id="z-in">+</button></div></div><aside id="sheet"></aside>')
+document.body.insertAdjacentHTML('beforeend','<div id="stage"><div id="ages"></div><div id="canvas"><svg id="fan" role="group"><g></g></svg><div id="world"><svg></svg></div></div><div id="walk" hidden></div><div id="intro"></div><div class="pill" id="modes"></div><div class="pill" id="find"><input id="who" type="search" autocomplete="off"></div><div id="hits"></div><p id="hint"></p><div id="tip"></div><div id="film"><div></div><button id="skip"></button></div><div class="pill" id="legend"></div><div class="pill" id="zoomer"><button id="replay"></button><button id="unfold"></button><button id="z-out">−</button><button id="z-fit"></button><button id="z-in">+</button></div></div><aside id="sheet"></aside>')
 document.querySelector('header').after($('stage'))
-let mode=({'#abanico':'fan','#arbol':'tree','#camino':'walk'})[location.hash]||'fan',root=0,chosen=-1,spots=new Map(),box,route=best(0),drawn='',rowsAt=[],scale=1
+let mode=({'#abanico':'fan','#arbol':'tree','#camino':'walk'})[location.hash]||'fan',root=0,chosen=-1,spots=new Map(),box,route=best(0),drawn='',rowsAt=[],ageTags=[],scale=1,painted=1,settle=0,hotLine=-1,film=null
+const ROWH=182
+treeState.line=-1;treeState.open=new Set(people.keys())
 const g=d3.select('#fan g'),stage=d3.select('#canvas'),world=$('world')
-const zoomer=d3.zoom().scaleExtent([.04,14]).on('zoom',e=>{const t=e.transform;scale=t.k
- if(mode==='fan'){g.attr('transform',t);sharpen()}else{world.style.transform='translate('+t.x+'px,'+t.y+'px) scale('+t.k+')';$('ages').innerHTML=rowsAt.map(([y,text])=>'<span style="top:'+Math.round(t.y+y*t.k)+'px">'+text+'</span>').join('')}})
+const zoomer=d3.zoom().scaleExtent([.015,14]).on('zoom',e=>{const t=e.transform,el=mode==='fan'?$('fan'):world;scale=t.k
+ // While moving, the drawing is one layer the graphics card slides around; it is redrawn sharp when it stops or the size changes a lot.
+ if(t.k>painted*2.2||t.k<painted/2.2||!settle){el.classList.remove('moving');painted=t.k;requestAnimationFrame(()=>settle&&el.classList.add('moving'))}
+ clearTimeout(settle);settle=setTimeout(()=>{settle=0;painted=scale;el.classList.remove('moving');if(mode==='fan')sharpen()},160)
+ el.style.transform='translate('+t.x+'px,'+t.y+'px) scale('+t.k+')'
+ if(mode==='tree'){world.classList.toggle('tiny',t.k<.27);const every=Math.ceil(26/((ROWH)*t.k));ageTags.forEach((s,j)=>{const y=t.y+rowsAt[j][0]*t.k-11,on=(rowsAt.length-1-j)%every===0&&y>-30&&y<innerHeight;s.style.visibility=on?'':'hidden';if(on)s.style.transform='translateY('+y.toFixed(1)+'px)'})}})
 stage.call(zoomer).on('dblclick.zoom',null)
 // Names appear only once they are large enough to read
 let waiting=false
 function sharpen(){if(waiting)return;waiting=true;requestAnimationFrame(()=>{waiting=false;for(const x of document.querySelectorAll('.lbl'))x.classList.toggle('far',x.dataset.f*scale<4.6)})}
 const area=()=>[$('canvas').clientWidth,$('canvas').clientHeight],small=()=>innerWidth<=850
-function show(b,ms=800,max=5){const [w,h]=area(),top=small()?118:66,low=small()?140:92,k=Math.max(.04,Math.min(max,(w-40)/(b[2]-b[0]),(h-top-low)/(b[3]-b[1])))
+function show(b,ms=800,max=5){const [w,h]=area(),top=small()?118:66,low=small()?170:mode==='tree'?116:92,k=Math.max(.015,Math.min(max,(w-40)/(b[2]-b[0]),(h-top-low)/(b[3]-b[1])))
  const t=d3.zoomIdentity.translate(w/2-k*(b[0]+b[2])/2,top+(h-top-low)/2-k*(b[1]+b[3])/2).scale(k);(ms&&!still?stage.transition().duration(ms).ease(d3.easeCubicInOut):stage).call(zoomer.transform,t)}
 
 // Splits a name so that it fills its box
@@ -77,10 +83,11 @@ function drawFan(){
 const cards=new Map(),caps=new Map(),wires=new Map()
 function drawTree(anchor){
  const v=branchView(people.map((_,i)=>i),links),shown=new Set(v.shown),r=relations(v.shown,links.filter(e=>shown.has(e[0])&&shown.has(e[1])))
- const {levels,rows,x}=arrange(v.shown,r),left=Math.min(...x.values())-120,pos=new Map(),high=182
+ const {levels,rows,x}=arrange(v.shown,r),left=Math.min(...x.values())-120,pos=new Map(),high=ROWH
  rows.forEach((ids,j)=>ids.forEach(i=>pos.set(i,[Math.round(x.get(i)-left),j*high+80])))
- rowsAt=levels.map((n,j)=>[j*high+80,generation(n)]);spots=new Map([...pos].map(([i,[a,b]])=>[i,[a,b,430]]))
+ rowsAt=levels.map((n,j)=>[j*high+80,generation(n)]);$('ages').innerHTML=rowsAt.map(a=>'<span>'+a[1]+'</span>').join('');ageTags=[...$('ages').children];spots=new Map([...pos].map(([i,[a,b]])=>[i,[a,b,430]]))
  box=[0,0,Math.max(...[...pos.values()].map(p=>p[0]))+120,rows.length*high-20]
+ world.style.width=box[2]+'px';world.style.height=box[3]+'px'
  const fresh=[],keep=(map,key,make)=>{let el=map.get(key);if(!el){el=make();map.set(key,el);fresh.push(el)}return el}
  const old=new Map([...cards].map(([i,el])=>[i,[el.offsetLeft,el.offsetTop]]))
  for(const [map,has] of [[cards,i=>pos.has(i)],[caps,i=>v.toggles.has(i)]])for(const [i,el] of map)if(!has(i)){el.remove();map.delete(i)}
@@ -89,7 +96,7 @@ function drawTree(anchor){
   const el=keep(cards,i,()=>{const b=document.createElement('button');b.dataset.id=b.dataset.i=i;world.append(b);return b})
   el.className='node '+who(i).status+(i===focusId?' active':'');el.style.cssText='left:'+(a-NODE_W/2)+'px;top:'+(b-NODE_H/2)+'px;--c:'+col(i)
   el.innerHTML='<i>'+letters(i)+'</i><span>'+name(i)+'<small>'+dates(i)+'</small></span>'
-  const was=old.get(i);if(was&&!still&&(was[0]!==a-NODE_W/2||was[1]!==b-NODE_H/2))move(el,{x:[was[0]-a+NODE_W/2-(anchor?.dx||0),0],y:[was[1]-b+NODE_H/2-(anchor?.dy||0),0]},{duration:.55,ease:[.2,.8,.2,1]}).then(()=>el.style.opacity='')
+  const was=old.get(i);if(was&&!still&&pos.size<90&&(was[0]!==a-NODE_W/2||was[1]!==b-NODE_H/2))move(el,{x:[was[0]-a+NODE_W/2-(anchor?.dx||0),0],y:[was[1]-b+NODE_H/2-(anchor?.dy||0),0]},{duration:.55,ease:[.2,.8,.2,1]}).then(()=>el.style.opacity='')
  }
  for(const [i,on] of v.toggles){const [a,b]=pos.get(i),el=keep(caps,i,()=>{const b=document.createElement('button');b.dataset.up=i;world.append(b);return b})
   el.className='up';el.style.cssText='left:'+a+'px;top:'+(b-NODE_H/2-27)+'px;--c:'+col(i);el.setAttribute('aria-expanded',on)
@@ -109,7 +116,8 @@ function drawTree(anchor){
  for(const [k,[d,color,s,c,ps]] of want){let el=wires.get(k);if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','path');svg.append(el);wires.set(k,el);grow.push(el)}
   el.setAttribute('d',d);el.setAttribute('class','wire');el.style.stroke=color;el.style.strokeWidth=s==='mate'||s==='sib'?3:s==='possible'?3:4.5;el.style.strokeDasharray=s==='possible'?'2 9':''
   el.dataset.a=c;el.dataset.b=ps.join(' ');if(s==='mate'||s==='sib')el.dataset.side=1}
- if(!still){const order=fresh.sort((a,b)=>b.offsetTop-a.offsetTop)
+ if(!still&&fresh.length>150)M.animate(world,{opacity:[0,1]},{duration:.6})
+ else if(!still){const order=fresh.sort((a,b)=>b.offsetTop-a.offsetTop)
   if(order.length)move(order,{opacity:[0,1],y:[first?46:26,0]},{duration:.6,delay:M.stagger(Math.min(.03,.9/order.length)),ease:[.2,.8,.2,1]}).then(()=>order.forEach(x=>x.style.opacity=''))
   if(grow.length)move(grow,{opacity:[0,1]},{duration:.7,delay:.35}).then(()=>grow.forEach(x=>x.style.opacity=''))}
  return pos}
@@ -141,7 +149,8 @@ function drawWalk(jump){
  if(jump!=null)steps[jump]?.scrollIntoView({block:'center',behavior:'instant'});tick()}
 
 // Shows the whole tree when its cards stay readable, otherwise the part around the chosen person
-function frame(ms){const [w,h]=area(),home=spots.get(treeState.home)||spots.get(focusId)||spots.get(0)||[0,0],a=small()?210:Math.min(760,w*.62)
+function frame(ms){if(treeState.line===-1)return show(box,ms,1.05)
+ const [w,h]=area(),home=spots.get(treeState.home)||spots.get(focusId)||spots.get(0)||[0,0],a=small()?210:Math.min(760,w*.62)
  if(Math.min(w/(box[2]-box[0]),(h-160)/(box[3]-box[1]))>(small()?.5:.55))show(box,ms,1.05);else show([home[0]-a,home[1]-(small()?410:430),home[0]+a,home[1]+(small()?90:150)],ms,1.05)}
 
 // Highlights the route between the chosen person and the starting point
@@ -151,6 +160,27 @@ function light(){
   for(const c of document.querySelectorAll('#fan .cell,#fan .lbl')){const on=hot.has(c.dataset.t);c.classList.toggle('hot',on);if(on)c.style.setProperty('--k',hot.get(c.dataset.t))}}
  else{const hot=new Set(),climb=i=>{if(i===chosen){hot.add(i);return true}let ok=false;for(const p of up[i])if(climb(p))ok=true;if(ok)hot.add(i);return ok};if(chosen>0)climb(0)
   for(const [i,el] of cards)el.classList.toggle('hot',hot.has(i));for(const el of wires.values())el.classList.toggle('hot',!el.dataset.side&&hot.has(+el.dataset.a)&&el.dataset.b.split(' ').some(b=>hot.has(+b)))}}
+function own(){const on=mode==='tree'&&hotLine>=0;$('stage').classList.toggle('own-line',on);if(!on)return
+ for(const [i,el] of cards)el.classList.toggle('own',lineOf(i)===hotLine);for(const el of wires.values())el.classList.toggle('own',lineOf(+el.dataset.a)===hotLine)}
+// Opening film: follows the longest known line from the oldest ancestor down to today, then shows everyone.
+function play(){
+ if(film)film();shut();chosen=-1;hotLine=-1;focusId=0
+ if(mode!=='tree'||treeState.line!==-1||treeState.open.size<N){mode='tree';treeState.line=-1;treeState.open=new Set(people.keys());drawn='';render()}
+ light();own();stage.interrupt()
+ const line=best(0).reverse(),pts=line.map(i=>spots.get(i)),rowOf=i=>Math.round((spots.get(i)[1]-80)/ROWH),late=[]
+ const add=(row,el)=>{(late[row]??=[]).push(el);el.classList.add('wait')}
+ for(const [i,el] of cards)add(rowOf(i),el);for(const [i,el] of caps)add(rowOf(i),el);for(const el of wires.values())add(rowOf(+el.dataset.a),el)
+ const X=d3.interpolateBasis(pts.map(p=>p[0])),Y=d3.interpolateBasis(pts.map(p=>p[1])),[w,h]=area(),k=small()?.5:.62,length=line.length*330
+ const stageEl=$('stage'),cap=$('film');stageEl.classList.add('filming')
+ let shown=-1,told=-1,start=0,frameId=0
+ const reveal=to=>{while(shown<to){shown++;for(const el of late[shown]||[])el.classList.remove('wait')}}
+ const end=()=>{cancelAnimationFrame(frameId);film=null;reveal(late.length);stageEl.classList.remove('filming');cap.querySelector('div').innerHTML='';for(const el of world.querySelectorAll('.wait'))el.classList.remove('wait');if(mode==='tree')show(box,2000,1.05)}
+ film=end
+ const tick=now=>{start||=now;const p=Math.min(1,(now-start)/length),n=Math.min(line.length-1,Math.floor(p*line.length)),i=line[n]
+  reveal(rowOf(i));stage.call(zoomer.transform,d3.zoomIdentity.translate(w/2-k*X(p),h*.56-k*Y(p)).scale(k))
+  if(n!==told){told=n;const y=year(i,'birth');cap.querySelector('div').innerHTML='<b>'+(n===line.length-1?L('Hoy','Today'):y||century(est[i]))+'</b><span>'+name(i)+'</span>'}
+  if(p<1)frameId=requestAnimationFrame(tick);else frameId=setTimeout(()=>film&&end(),500)}
+ frameId=requestAnimationFrame(tick)}
 function go(i,ms=900){const s=spots.get(i);if(!s||mode==='walk')return;const [x,y,r]=s,off=!small()&&chosen>=0?r*.5:0,low=small()&&chosen>=0?r*.9:0;show([x-r+off,y-r*.7+low,x+r+off,y+r*.7+low],ms,mode==='tree'?1.15:5)}
 
 // Person panel
@@ -174,19 +204,19 @@ function panel(i,arrive){
  if(!opened)move(box,small()?{y:['105%','0%'],x:'0%'}:{x:['105%','0%'],y:'0%'},{type:'spring',stiffness:260,damping:30})
  if(arrive&&!still)move('#sheet .who-is,#sheet .acts,#sheet .tabs,#facts>*',{opacity:[0,1],y:[16,0]},{duration:.4,delay:M.stagger(.045,{startDelay:opened?0:.12})})}
 function shut(){if(!$('sheet').classList.contains('open'))return;chosen=-1;light();const done=()=>{if(chosen<0)$('sheet').classList.remove('open')};move($('sheet'),small()?{y:'105%'}:{x:'105%'},{duration:.25}).then(done)}
-function open(i,travel){chosen=i;focusId=i;panel(i,true);if(tab!=='Tree')return
+function open(i,travel){film?.();if(hotLine>=0){hotLine=-1;own();if(tab==='Tree')chrome()}chosen=i;focusId=i;panel(i,true);if(tab!=='Tree')return
  if(mode==='tree'&&(travel||!cards.has(i))){treeState.seen=null;drawTree()}
  if(mode==='tree')for(const [j,el] of cards)el.classList.toggle('active',j===i)
  light();if(travel)go(i)}
 pick=i=>{open(i,true)}
 
-const HINT={fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Pulsa + para ver a los padres. Los puntos marcan enlaces sin confirmar.','Press + to see the parents. Dotted lines are unproven links.'),walk:()=>''}
+const HINT={fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Acércate para leer los nombres o pulsa una ficha. Los puntos marcan enlaces sin confirmar.','Zoom in to read names, or press a card. Dotted lines are unproven links.'),walk:()=>''}
 function chrome(){
  $('modes').innerHTML=[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')],['walk',L('Camino','Path')]].map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
- const line=mode==='tree'?treeState.line??lineOf(focusId):-2
+ const line=mode==='tree'?hotLine:-2
  $('legend').innerHTML=lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')+(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1)+'">'+L('Toda la familia','Whole family')+'</button>':'')
- $('who').placeholder=L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('unfold').hidden=mode!=='tree';$('unfold').textContent=treeState.open.size<N?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
- $('hint').textContent=HINT[mode]();const w=mode==='walk';$('walk').hidden=!w;$('canvas').hidden=$('zoomer').hidden=$('ages').hidden=$('intro').hidden=w
+ $('who').placeholder=L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
+ $('hint').textContent=HINT[mode]();const w=mode==='walk';$('walk').hidden=!w;$('canvas').hidden=$('zoomer').hidden=w
  document.querySelector('#fan').style.display=mode==='fan'?'':'none';world.hidden=mode!=='tree';$('ages').hidden=mode!=='tree'
  $('intro').hidden=mode!=='fan'}
 const base=render
@@ -200,29 +230,36 @@ render=function(){
  else if(mode==='fan')drawFan()
  else{if(!same||drawn.slice(4,6)!==lang){for(const m of [cards,caps,wires]){for(const el of m.values())el.remove();m.clear()}}
   drawTree();chrome();frame(same?700:0)}
- light()}
-function change(m){if(m===mode)return;mode=m;chosen=-1;shut();$('sheet').classList.remove('open');history.replaceState(null,'','#'+({fan:'abanico',tree:'arbol',walk:'camino'})[m]);if(!still)M.animate($('canvas'),{opacity:[0,1]},{duration:.5});render()}
+ light();own()}
+function change(m){if(film)film();if(m===mode)return;hotLine=-1;mode=m;chosen=-1;shut();$('sheet').classList.remove('open');history.replaceState(null,'','#'+({fan:'abanico',tree:'arbol',walk:'camino'})[m]);if(!still)M.animate($('canvas'),{opacity:[0,1]},{duration:.5});render()}
 for(const id of ['q','year','layer','branch','depth'])$(id).oninput=()=>render()
 $('modes').onclick=e=>{const m=e.target.dataset.mode;if(m)change(m)}
 $('legend').onclick=e=>{const b=e.target.closest('[data-line]');if(!b)return;const n=+b.dataset.line
- if(mode==='tree'){shut();return setBranch(n)}
- const own=people.map((_,i)=>i).filter(i=>lineOf(i)===n&&routes[i]&&i)
- if(mode==='walk'){route=best(0);const end=own.sort((a,b)=>far[b]-far[a])[0];route=through(end);return render()}
- const zoomIn=()=>{const pts=own.map(i=>spots.get(i)).filter(Boolean);if(!pts.length)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);show([Math.min(...xs)-110,Math.min(...ys)-110,Math.max(...xs)+110,Math.max(...ys)+110],1300)}
- shut();if(root){root=0;render();setTimeout(zoomIn,1700)}else zoomIn()}
+ const mine=people.map((_,i)=>i).filter(i=>lineOf(i)===n&&routes[i]&&i)
+ if(mode==='walk'){const end=mine.sort((a,b)=>far[b]-far[a])[0];route=through(end);return render()}
+ const zoomIn=()=>{const pts=(n<0?[]:mine).map(i=>spots.get(i)).filter(Boolean);if(!pts.length)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);show([Math.min(...xs)-110,Math.min(...ys)-110,Math.max(...xs)+110,Math.max(...ys)+110],1300)}
+ shut();if(mode==='tree'){hotLine=n===hotLine?-1:n;own();chrome();return hotLine<0?show(box,1100,1.05):zoomIn()}
+ if(root){root=0;render();setTimeout(zoomIn,1700)}else zoomIn()}
 const press=e=>{const t=e.target.closest('[data-i]'),u=e.target.closest('[data-up]');if(u)return toggleParents(+u.dataset.up);if(t)open(+t.dataset.i);else shut()}
-$('canvas').addEventListener('click',press);$('fan').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
+$('canvas').addEventListener('click',press);$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
+ const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
+$('canvas').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));$('fan').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
 $('walk').onclick=e=>{const t=e.target.closest('[data-turn]');if(!t)return press(e);const k=+t.dataset.k;route=[...route.slice(0,k),...best(+t.dataset.turn)];drawn=mode+lang+root+route;drawWalk(k)}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shut')return shut();if(b.dataset.part){part=b.dataset.part;return panel(chosen)}if(b.dataset.i)return open(+b.dataset.i,true)
  const i=chosen,to=m=>{tab='Tree';mode=m;chosen=-1;$('sheet').classList.remove('open');drawn='';history.replaceState(null,'','#'+({fan:'abanico',tree:'arbol',walk:'camino'})[m])}
  if(b.dataset.do==='walk'){const w=through(i);route=[...w.slice(0,-1),...best(i)];to('walk');render();drawWalk(w.length-1)}
  if(b.dataset.do==='fan'){root=i===root?0:i;to('fan');render()}
- if(b.dataset.do==='tree'){to('tree');focusId=i;treeState.seen=null;treeState.line=null;render();setTimeout(()=>open(i,true),still?0:500)}}
+ if(b.dataset.do==='tree'){to('tree');focusId=i;hotLine=-1;if(!cards.size||treeState.line!==-1){treeState.line=-1;treeState.open=new Set(people.keys())}render();setTimeout(()=>open(i,true),still?0:500)}}
 $('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.length<2?'':people.map((_,i)=>i).filter(i=>q.split(/\s+/).every(w=>norm(plain(i)).includes(w))).slice(0,14).map(i=>'<button data-i="'+i+'"><i class="dot" style="background:'+col(i)+'"></i><span>'+name(i)+'<small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></span></button>').join('')||'<small style="padding:12px">'+L('No hay nadie con ese nombre.','Nobody has that name.')+'</small>'}
 $('hits').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
-$('unfold').onclick=()=>{shut();if(treeState.line==null)treeState.line=lineOf(focusId);setAllOpen(treeState.open.size<N)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>show(box,900,1.1)
-addEventListener('keydown',e=>{if(e.key==='Escape'){shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if(tab==='Tree'&&mode!=='walk'&&chosen<0)show(box,0,1.1)},200)})
+$('replay').onclick=play;$('skip').onclick=()=>film?.()
+for(const k of ['pointerdown','wheel'])$('canvas').addEventListener(k,()=>film?.(),{capture:true,passive:true})
+$('unfold').onclick=()=>{shut();hotLine=-1;setAllOpen(treeState.open.size<N)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{hotLine=-1;own();chrome();show(box,900,1.1)}
+addEventListener('keydown',e=>{if(e.key==='Escape'){film?.();shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if(tab==='Tree'&&mode!=='walk'&&chosen<0&&!film)show(box,0,1.1)},200)})
 addEventListener('hashchange',()=>{const m=({'#abanico':'fan','#arbol':'tree','#camino':'walk'})[location.hash];if(m){tab='Tree';change(m)}})
-render()
+// First visit: the whole tree and its film. After that the fan opens first.
+let newcomer=false;try{newcomer=!still&&!location.hash&&!localStorage.getItem('atlas-seen');localStorage.setItem('atlas-seen','1')}catch{}
+if(newcomer)mode='tree'
+render();if(newcomer)play()
 {const put=(a,b)=>$('intro').innerHTML='<p><strong>'+a+'</strong> '+L('personas','people')+' · <strong>'+b+'</strong> '+L('generaciones','generations')+'</p>';if(still||mode!=='fan')put(N,oldestGen);else M.animate(0,1,{duration:2,ease:[.2,.8,.2,1],onUpdate:k=>put(Math.round(N*k),Math.round(oldestGen*k))})}
 }

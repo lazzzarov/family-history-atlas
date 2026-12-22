@@ -25,18 +25,18 @@ section,aside{background:var(--card);border:0;border-radius:24px;box-shadow:0 1p
 /* Stage */
 body.explore{height:100dvh;display:flex;flex-direction:column;overflow:hidden}body.explore main{display:none}
 #stage{position:relative;flex:1;min-height:0;overflow:hidden;display:none}.explore #stage{display:block}
-#stage::before{content:"";position:absolute;inset:-30%;background:radial-gradient(38% 42% at 25% 60%,#a9c4e23d,transparent),radial-gradient(40% 40% at 75% 35%,#f0b8ae3d,transparent),radial-gradient(35% 40% at 40% 20%,#f0d08a33,transparent),radial-gradient(30% 35% at 70% 85%,#b4d79f33,transparent);animation:drift 38s ease-in-out infinite alternate}
+#stage::before{content:"";position:absolute;inset:-30%;background:radial-gradient(38% 42% at 25% 60%,#a9c4e23d,transparent),radial-gradient(40% 40% at 75% 35%,#f0b8ae3d,transparent),radial-gradient(35% 40% at 40% 20%,#f0d08a33,transparent),radial-gradient(30% 35% at 70% 85%,#b4d79f33,transparent);will-change:transform;animation:drift 38s ease-in-out infinite alternate}
 #stage::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:76px;background:linear-gradient(var(--bg),#f5f6f100);pointer-events:none}
 @keyframes drift{to{transform:translate(6%,-5%) rotate(8deg) scale(1.12)}}
 #canvas{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden}#canvas:active{cursor:grabbing}
-#fan{position:absolute;inset:0;width:100%;height:100%}#world{position:absolute;left:0;top:0;transform-origin:0 0}#world>svg{position:absolute;overflow:visible;left:0;top:0;pointer-events:none}
+#fan,#world{position:absolute;left:0;top:0;transform-origin:0 0}#fan{width:1px;height:1px;overflow:visible}.moving{will-change:transform}.moving *{pointer-events:none!important}#world>svg{position:absolute;overflow:visible;left:0;top:0;pointer-events:none}
 .pill{position:absolute;z-index:3;display:flex;align-items:center;gap:2px;padding:4px;background:#fffffce8;border-radius:26px;box-shadow:0 1px 2px #0001,0 8px 28px #0000001a}
 .pill button{border:0;border-radius:22px;padding:0 15px;background:none;white-space:nowrap}.pill button:hover{background:var(--hit)}.pill [aria-pressed=true],.pill [aria-pressed=true]:hover{background:var(--ink);color:var(--card)}
 #modes{top:8px;left:50%;transform:translateX(-50%)}#find{top:8px;right:20px;padding-left:16px}#find input{border:0;background:none;outline:0;width:180px;padding:0}#find:focus-within{box-shadow:0 0 0 2px var(--ink)}
 #hits{position:absolute;z-index:4;top:70px;right:20px;width:min(350px,calc(100vw - 32px));max-height:52vh;overflow:auto;background:var(--card);border-radius:20px;box-shadow:0 12px 40px #0003;padding:6px}#hits:empty{display:none}
 #hits button,.kin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:14px}#hits button:hover,.kin:hover{background:var(--hit)}
 #hits small,.kin small,#sheet small{font-size:13px;color:var(--soft);display:block}
-#legend{bottom:18px;left:20px;max-width:calc(100vw - 260px);overflow-x:auto;scrollbar-width:none}#legend button{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 13px;flex:none}
+#legend{bottom:18px;left:20px;max-width:calc(100vw - 500px);overflow-x:auto;scrollbar-width:none}#legend button{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 13px;flex:none}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
 #zoomer{bottom:18px;right:20px}#zoomer button{min-width:44px}
 #hint{position:absolute;z-index:2;left:26px;bottom:80px;margin:0;font-size:13px;color:var(--soft);max-width:min(620px,calc(100vw - 48px));pointer-events:none}#hint:not(:empty),#intro p{background:#f5f6f1c7;border-radius:10px;box-shadow:0 0 0 5px #f5f6f1c7}
@@ -56,7 +56,15 @@ body.explore{height:100dvh;display:flex;flex-direction:column;overflow:hidden}bo
 .up::after{content:"";position:absolute;inset:-9px -5px}
 .wire{fill:none;stroke-linecap:round;transition:opacity .35s}.lit .wire:not(.hot){opacity:.22}.lit .node:not(.hot){opacity:.42}.lit .node:hover{opacity:1}
 .wire.hot{stroke:var(--ink)!important;stroke-dasharray:2 9!important;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-11}}
-#ages{position:absolute;left:0;top:0;bottom:0;pointer-events:none}#ages span{position:absolute;left:18px;font-size:12px;color:var(--soft);background:#f5f6f1d9;border-radius:10px;padding:2px 9px;white-space:nowrap}
+#ages{position:absolute;left:0;top:0;bottom:0;pointer-events:none}#ages span{position:absolute;left:18px;top:0;will-change:transform;font-size:12px;color:var(--soft);background:#f5f6f1d9;border-radius:10px;padding:2px 9px;white-space:nowrap}
+/* Far away, cards are plain colour tiles: quicker to draw and easier to read as a shape */
+.node,.up{contain:layout style paint}.up{contain:layout style}.tiny .node>*,.tiny .up{visibility:hidden}.tiny .node{background:var(--c);box-shadow:none;border-width:0}.tiny .node.active{background:var(--ink)}.tiny .wire{stroke-width:9px!important;opacity:.75}
+.own-line .node:not(.own),.own-line .wire:not(.own){opacity:.25}
+.wait{opacity:0!important}.up{transition:opacity .5s,scale .2s var(--pop)}.filming .node,.filming .wire{transition:opacity .7s}
+#tip{position:absolute;z-index:4;left:0;top:0;padding:6px 13px;border-radius:14px;background:var(--ink);color:var(--card);font-size:14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}#tip.on{opacity:1}
+#film{display:none}.filming #film{display:block}.filming :is(#hint,#legend,#zoomer,#find,#ages,#intro){visibility:hidden}
+#film div{position:absolute;z-index:3;left:6vw;bottom:9vh;pointer-events:none;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}#film b{display:block;font:400 clamp(64px,13vw,168px)/.9 var(--serif);font-variant-numeric:tabular-nums}#film span{font:400 clamp(20px,2.6vw,34px) var(--serif)}
+#skip{position:absolute;z-index:4;right:20px;bottom:18px;border:0;border-radius:24px;padding:0 22px;background:var(--ink);color:var(--card)}
 /* Path */
 #walk{position:absolute;inset:0;overflow:auto;padding:88px 20px 45vh;scroll-behavior:smooth;transition:background 1s}
 #walk>div{max-width:1040px;margin:auto;position:relative}#walk h2.big{font:400 clamp(34px,5.4vw,64px)/1.02 var(--serif);margin:14px 0 14px;max-width:16ch;text-wrap:balance}#walk h2.big span{display:inline-block;white-space:pre}

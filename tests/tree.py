@@ -76,5 +76,17 @@ return out}''')
   page.evaluate('setAllOpen(true)')
   page.wait_for_timeout(2600)
   assert page.evaluate("[...document.querySelectorAll('.node,.wire')].every(e=>+getComputedStyle(e).opacity===1)"),('hidden cards',line)
+ # First visit plays the film once, from the oldest ancestor to today, and ends with everybody on screen.
+ page=browser.new_context(viewport={'width':1280,'height':850}).new_page()
+ page.goto((root/'dist/public/index.html').as_uri())
+ assert page.locator('.filming').count()==1
+ page.wait_for_function("!document.querySelector('.filming')",timeout=25000)
+ page.wait_for_timeout(2600)
+ assert page.locator('.wait').count()==0
+ assert page.evaluate("[...document.querySelectorAll('.node')].length===people.length&&[...document.querySelectorAll('.node')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})")
+ page.click('#legend [data-line="2"]')
+ assert page.locator('.node.own').count()==page.evaluate('lines[2].people.length')
+ page.reload()
+ assert page.locator('.filming').count()==0
  browser.close()
 print('Fan, path and branch tree: nobody missing, no overlaps, folding, selection and timeline years passed')

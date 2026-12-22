@@ -399,7 +399,10 @@ function arrange(ids,r){
   up(i)
  }
  const rows=levels.map(g=>row.get(g)),x=new Map()
- rows.forEach(v=>v.forEach((i,k)=>x.set(i,(k-(v.length-1)/2)*SLOT)))
+ // Relatives sit close together; strangers, and above all different family lines, get more air.
+ const air=(a,b)=>r.partners.get(a).includes(b)||r.siblings.get(a).includes(b)?0:lineOf(a)===lineOf(b)?40:240
+ const offset=new Map(rows.map(v=>{let at=0;return [v,v.map((i,k)=>k?at+=SLOT+air(v[k-1],i):0)]}))
+ rows.forEach(v=>v.forEach((i,k)=>x.set(i,offset.get(v)[k]-offset.get(v).at(-1)/2)))
  const mean=v=>v.reduce((t,i)=>t+x.get(i),0)/v.length
  const wish=(v,i)=>{
   const ps=r.parents.get(i),cs=r.children.get(i),w=[]
@@ -414,23 +417,23 @@ function arrange(ids,r){
   return w.length?w.reduce((a,b)=>a+b)/w.length:null
  }
  for(let n=0;n<80;n++)for(const v of n%2?rows:[...rows].reverse()){
-  const want=v.map(i=>wish(v,i)),blocks=[]
+  const want=v.map(i=>wish(v,i)),o=offset.get(v),blocks=[]
   v.forEach((i,k)=>{
    let t=want[k],weight=1
    if(t==null){
     weight=.05
     const near=want.map((w,j)=>w==null?null:j).filter(j=>j!=null).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k))[0]
-    t=near==null?x.get(i):want[near]+(k-near)*SLOT
+    t=near==null?x.get(i):want[near]+o[k]-o[near]
    }
    // Least-squares placement that keeps the order and the spacing.
-   blocks.push({at:t-k*SLOT,weight,size:1})
+   blocks.push({at:t-o[k],weight,size:1})
    while(blocks.length>1&&blocks.at(-2).at>blocks.at(-1).at){
     const q=blocks.pop(),p=blocks.at(-1)
     p.at=(p.at*p.weight+q.at*q.weight)/(p.weight+q.weight);p.weight+=q.weight;p.size+=q.size
    }
   })
   let k=0
-  for(const q of blocks)for(let c=0;c<q.size;c++,k++)x.set(v[k],q.at+k*SLOT)
+  for(const q of blocks)for(let c=0;c<q.size;c++,k++)x.set(v[k],q.at+o[k])
  }
  return {levels,rows,x}
 }

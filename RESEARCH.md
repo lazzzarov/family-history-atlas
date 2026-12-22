@@ -1,5 +1,7 @@
 # Research notebook • 22 December 2026
 
+> This is the first notebook, kept for its archive enquiry templates. Its counts are out of date. See [LEARNINGS.md](LEARNINGS.md) for the current state.
+
 The atlas contains 13 profiles across five candidate generations. Its three corroborated links form one published family group across three generations. There is no complete civil-record chain back from the private root. Of the 12 proposed parent-child links, four come from the family, one is probable, and four remain possible. No original vital registration has yet been obtained. Source keys correspond to the 26 entries in Documents, including finding aids. Counts of catalogue entries do not represent certificates.
 
 ## What changed

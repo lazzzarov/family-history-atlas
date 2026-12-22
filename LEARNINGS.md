@@ -1,0 +1,76 @@
+# What we have learned
+
+Written 22 December 2026. The site has 274 people: 33 are backed by a source that states the fact, 49 come from the family, 171 are probable and 21 are only possible. Each profile on the site lists its own sources. This file keeps the picture as a whole, including the searches that failed.
+
+This repository is public. For living relatives, record names and relationships only.
+
+## Where each branch stands
+
+| Branch | Oldest person so far | How solid |
+|---|---|---|
+| Lazarov | Leon Lazarov and Rebecca | User-made trees and a Romanian compilation. No document. |
+| Lessner | Avram Lessner and Clara | One user-made tree. Valerio confirmed only that his mother's father had a small timber factory. |
+| Baeza · Pacheco | Johanes de Larraín, about 1480 | Printed genealogies, so probable. The poet's own parents are not directly proven. |
+| Docio | Andrés Docio Docio and Priscila Cantero Valdivieso | Family memory. |
+| Díez Mestre | Demetrio Mestre Fernández, born 1894 | Family memory, with public records of his career. |
+| Rosado · Mayoralgo | Royal lines to the 12th century | Strong for the recent Rosado and Mayoralgo generations. Older links are mostly probable. |
+
+## Lazarov
+
+- Valerio said his paternal grandfather was Russian, fled after the 1917 Revolution and married in Romania. Sara, given as a sister of his father Avram, had a child in 1924, so she was born about 1907 or earlier. The two do not fit easily. Both depend on weak evidence.
+- Avram died about mid-1942, worked out from Valerio's age in an interview.
+- Geni and MyHeritage agree on six siblings for Avram. They may have copied each other, so count them as one source.
+- Not found: Leon's town, parents or dates, and Rebecca's maiden name.
+- Not our family: Valeriu Lazarov of Neamț county (his family came from Bulgaria) and Leon Nissimov Lazarov of Kyustendil (born 1918).
+
+## Lessner
+
+- Clara's maiden name, birthplace, dates and parents are unknown.
+- A pharmacist, Leon Lesner, lived in Târgu Ocna in the 1940s. The surname is rare there, so he may be a relative. Nothing links him yet.
+- Not our family: the Lessners of Tapolca, Hungary. The Clara Lessner (1884–1976) on Ancestry shows no Romanian link.
+
+## Baeza · Pacheco
+
+- The poet wrote down his four grandparents' surnames: Baeza, Espiñeira, Flores and Echaurren. They match Alberto Baeza Espiñeira and Julia Flores Echaurren. No record found names them as his parents.
+- Adolfo's father was Agustín Baeza Bravo de Naveda, not Antonio.
+- Andrés Baeza as a son of Francisco Baeza Rodríguez is only possible. The printed marriage date of 1780 clashes with a birth about 1768.
+- Manuel Riesco de la Vega was one man with three wives, and is probably an ancestor twice.
+- Pedro Flores de Cienfuegos, born 1722, would have married at 82. Either a date is wrong or two men have been merged.
+- Not found: Elsa Pacheco Reyes's parents in Bayamo, and the first Baeza in Chile.
+- Natalia Bosch Baeza is confirmed by a published biography of Elsa Baeza. It gives Joaquín Kremel as the father, which does not fit the surname Bosch, so the site names no father.
+
+## Docio
+
+- Moral de la Reina (Valladolid) is the best place to look. An Andrés Docio lived there in 1864 and a Bartolomé Cantero Sánchez in 1871. Neither is linked to the family.
+- An index lists a marriage of Felipe Cantero and Felipa Valdivieso there. They could be Priscila's parents.
+
+## Díez Mestre
+
+- An Anacleto Mestre was in business in Medina del Campo in 1891, three years before Demetrio was born there. An Anacleto Mestre Fernández appears in a 1938 gazette. They could be Demetrio's father and brother. No document says so.
+- Not found: the first name of Demetrio's wife (surname Carretero), and the origin of José María Díez Posadas.
+
+## Rosado · Mayoralgo
+
+- Dolores Durán's father may be Dr Leocadio Durán Cantos, a Cáceres physician (1870–1933). Place, age and dates fit.
+- Joaquín de Mayoralgo y Ovando is not his brother Joaquín Bibiano, who died in 1878.
+- The line to Enrique II of Castile, and through him to earlier kings, rests on published genealogies. A separate claimed descent from Edward III of England is unproven and left out.
+- Not found: the parents of José Rosado Gómez, Antonio Torres de Castro and Felisa Hurtado Calaff.
+
+## Lessons on method
+
+1. A certificate beats everything. A single marriage record often names both sets of parents.
+2. Ten websites repeating one tree are one source.
+3. The same name is not the same person. Check place, age and both surnames.
+4. Old printed genealogies are useful but contain errors. Links that rest on them stay "probable".
+5. Scans misread names: a broken line hid Anacleto Mestre Fernández in our first search. Try parts of a name.
+6. Search in the language of the record, and try several spellings: Lessner, Lesner; Lazarov, Lazarof.
+7. A search summary is a clue, not evidence. Open the page before relying on it.
+8. Write down failed searches so nobody repeats them.
+9. Keep conflicting dates side by side until a document settles them.
+
+## Where the useful sources were
+
+- Memoria Chilena: Roa y Ursúa, Mujica, Figueroa and Thayer Ojeda, for the Chilean families.
+- BOE and Gaceta de Madrid: posts, exams and appointments.
+- Published interviews with Valerio Lazarov, for the Romanian side.
+- MyHeritage, Geni, JewishGen and several local archives could not be read automatically. They need a person in a browser.
