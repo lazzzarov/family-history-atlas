@@ -134,12 +134,12 @@
     "branch": "p"
    },
    {
-    "name": "Leon",
+    "name": "Leon Lazarov",
     "birth": "",
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Leon procede de una recopilación rumana que no cita su fuente. En una entrevista, Valerio contó que su abuelo paterno era ruso, huyó de Rusia tras la Revolución de 1917 y se casó en Rumanía, pero no dijo su nombre. Las fechas no encajan bien: si se casó después de 1917, su hijo habría sido padre con unos 17 años o menos.\nhttps://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
+    "notes": "Padre de Avram según una recopilación rumana. Geni también da a un Avram como hijo de Leon y Rebecca, con seis hermanos; por los nombres parece el mismo, pero nadie lo ha documentado.\nEn una entrevista, Valerio contó que su abuelo paterno era ruso, huyó tras la Revolución de 1917 y se casó en Rumanía, pero no dijo su nombre. Si el árbol de Geni es correcto, Leon ya tenía una hija nacida hacia 1907 o antes. La fecha de la huida o la de la boda podrían estar mal recordadas.\nhttps://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
     "source": "R",
     "status": "family",
     "generation": 4,
@@ -151,7 +151,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
+    "notes": "Se desconoce su apellido de soltera.",
     "source": "R",
     "status": "family",
     "generation": 4,
@@ -1151,6 +1151,78 @@
     "source": "Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia",
     "status": "probable",
     "generation": 4,
+    "branch": "p"
+   },
+   {
+    "name": "Sara (Surica) Lazarov",
+    "birth": "",
+    "death": "1971",
+    "birthplace": "",
+    "deathplace": "Holon",
+    "notes": "Falleció en Holon (Israel) en 1971. Estuvo casada con Nahman Natan Braunstein. Tuvo un hijo en 1924, así que nació hacia 1907 o antes. Es hermana de Avram según Geni, sin documentos que lo confirmen.",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577",
+    "status": "possible",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Zelig (Jeki) Lazarov",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano o hermana de Avram según Geni. Sin documentos que lo confirmen.",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577",
+    "status": "possible",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Samuel (Sergiu) Lazarov",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano o hermana de Avram según Geni. Sin documentos que lo confirmen.",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577",
+    "status": "possible",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Toni Marcovici",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano o hermana de Avram según Geni. Sin documentos que lo confirmen.",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577",
+    "status": "possible",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Clara Cohen",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano o hermana de Avram según Geni. Sin documentos que lo confirmen.",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577",
+    "status": "possible",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Sheina (Jeni) Brudiu",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano o hermana de Avram según Geni. Sin documentos que lo confirmen.",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577",
+    "status": "possible",
+    "generation": 3,
     "branch": "p"
    }
   ],
@@ -2155,6 +2227,90 @@
     "type": "spouse",
     "status": "probable",
     "source": "Padres de Elza en el mismo árbol · Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia"
+   },
+   {
+    "a": 96,
+    "b": 11,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 96,
+    "b": 12,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 97,
+    "b": 11,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 97,
+    "b": 12,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 98,
+    "b": 11,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 98,
+    "b": 12,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 99,
+    "b": 11,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 99,
+    "b": 12,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 100,
+    "b": 11,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 100,
+    "b": 12,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 101,
+    "b": 11,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
+   },
+   {
+    "a": 101,
+    "b": 12,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Sara (Surica) Lazarov (resumen de búsqueda) · https://www.geni.com/people/Sara-Surica-Lazarov-Braunstein/375695102270012577"
    }
   ]
  },
@@ -2218,6 +2374,10 @@
   "Tenerife": [
    -16.5,
    28.3
+  ],
+  "Holon": [
+   34.78,
+   32.02
   ]
  },
  "events": [
@@ -2532,7 +2692,13 @@
     48,
     49,
     50,
-    51
+    51,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
    ]
   },
   {
