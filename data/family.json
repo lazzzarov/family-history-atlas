@@ -103,7 +103,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Valerio era hijo único. Contó que su madre no quedó en buenas relaciones con la familia de su marido.\nhttps://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/",
+    "notes": "Valerio era hijo único. Contó que su madre no quedó en buenas relaciones con la familia de su marido.\nhttps://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/\nGeni le atribuye al menos dos hermanos, sin mostrar sus nombres.",
     "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
     "status": "family",
     "generation": 3,
@@ -494,14 +494,14 @@
     "branch": "m"
    },
    {
-    "name": "Padre de Elza Lessner (nombre desconocido)",
+    "name": "Avram Lessner",
     "birth": "",
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Abuelo materno de Valerio. Tenía una pequeña fábrica de madera, según contó el propio Valerio. Acogió a Valerio y a su madre tras la muerte del padre, hacia 1942. Se desconocen su nombre y su localidad.",
-    "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
-    "status": "verified",
+    "notes": "Tenía una pequeña fábrica de madera, según contó su nieto Valerio. Acogió a Valerio y a su madre tras la muerte del padre, hacia 1942. Su nombre procede de un árbol de Geni, que editan los usuarios; falta un documento que lo confirme.",
+    "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/ · Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia",
+    "status": "probable",
     "generation": 4,
     "branch": "p"
    },
@@ -1140,6 +1140,18 @@
     "status": "probable",
     "generation": 16,
     "branch": "m"
+   },
+   {
+    "name": "Clara Lessner",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Se desconoce su apellido de soltera. Geni la muestra como madre de Elza.",
+    "source": "Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia",
+    "status": "probable",
+    "generation": 4,
+    "branch": "p"
    }
   ],
   "edges": [
@@ -1512,7 +1524,7 @@
     "b": 41,
     "type": "parent",
     "status": "probable",
-    "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/"
+    "source": "Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia"
    },
    {
     "a": 3,
@@ -2129,6 +2141,20 @@
     "type": "parent",
     "status": "probable",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+   },
+   {
+    "a": 8,
+    "b": 95,
+    "type": "parent",
+    "status": "probable",
+    "source": "Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia"
+   },
+   {
+    "a": 41,
+    "b": 95,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Padres de Elza en el mismo árbol · Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia"
    }
   ]
  },
@@ -2513,7 +2539,8 @@
    "name": "Lessner",
    "people": [
     8,
-    41
+    41,
+    95
    ]
   },
   {
