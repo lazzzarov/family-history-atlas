@@ -6,5 +6,8 @@ mkdirSync('dist/server',{recursive:true})
 writeFileSync('dist/server/index.js', [
   'const html = '+JSON.stringify(page),
   'const schema = '+JSON.stringify(read('migrations/0001_history.sql')),
-  validation, read('worker/handler.mjs')
+  validation,
+  page.slice(page.indexOf('const people='),page.indexOf('const places=')),
+  page.slice(page.indexOf('const original='),page.indexOf('function install(')),
+  read('worker/import.mjs'),read('worker/handler.mjs')
 ].join('\n'))

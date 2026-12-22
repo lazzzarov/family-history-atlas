@@ -31,6 +31,15 @@ try:
   a=client(1280)
   c=client(390)
   assert a.locator('.node').count()==13
+  with open('research/archival-items.json') as file:
+   items=json.load(file)
+  for tab in ['Documents','Timeline']:
+   click(a,tab)
+   for item in items:
+    a.fill('#q',item['reference' if tab=='Documents' else 'title'])
+    assert item['title'] in a.locator('#view').inner_text()
+  a.fill('#q','')
+  click(a,'Tree')
   click(c,'Edit profile')
   fill(c,'name','Stale')
   for i,role in enumerate(['parent','child','spouse','sibling']):

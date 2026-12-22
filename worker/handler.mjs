@@ -22,12 +22,13 @@ export default {
           // Safe on a freshly provisioned binding, including deployments without a migration runner.
           await db.prepare(schema).run()
           const rev = url.searchParams.get('version')
+          if (rev === null) await applyOnce(db,env)
           if (rev !== null && !/^\d{1,9}$/.test(rev)) return fail(400)
           const row = rev === null
             ? await db.prepare('SELECT * FROM atlas_revisions ORDER BY version DESC LIMIT 1').first()
             : await db.prepare('SELECT * FROM atlas_revisions WHERE version=?').bind(Number(rev)).first()
           if (!row && rev && rev !== '0') return fail(404)
-          return json({version:row?.version ?? 0, tree:row ? JSON.parse(row.snapshot) : null})
+          return json({version:row?.version ?? 0, tree:unpack(row)})
         }
         if (request.method !== 'POST') return fail(405)
         // Sites authenticates the sole owner. Service credentials cannot write.

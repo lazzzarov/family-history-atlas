@@ -22,6 +22,10 @@ aside,.node{overflow-wrap:anywhere}
 No automatic network requests. External records open only when selected. Dates with no known year appear at the latest cutoff.</footer></main>
 <script>
 const sources={
+d:["Portrait of the poet","Biblioteca Nacional de Chile · 03BND-ES0003120 · One colour print · 10.2 × 14.8 cm · es","1987-03-12 · Alberto Baeza Flores · Santiago, Chile. The catalogue dates this portrait to 12 March 1987 and lists Santiago as the production location. The photographer is unidentified. No inference about residence is made. Catalogue or institutional description only. Accessed 2026-12-22.","https://www.chilepatrimonios.gob.cl/index.php/ficha?doi=03BND-ES0003120"],
+c:["A presidential visit","Archivo General de la Nación, Dominican Republic · Presidencia de la República / 1.1.07 // 0024.041 · Six black-and-white polyester negatives · es","1985-04-08 · Alberto Baeza Flores · Dominican Republic. The presidential photo collection documents the poet’s visit to Salvador Jorge Blanco and names Hatuey de Camps among those present. The catalogue lists open access. No reproduction is included. Catalogue or institutional description only. Accessed 2026-12-22.","https://colecciones.agn.gob.do/opac/ficha.php?codopac=OP003&idpag=1649608317&informatico=00183656PI&presenta=normaimg"],
+b:["Opening night of Cerbul de Aur","Televiziunea Română · Cerbul de Aur · Istoric · Festival history · ro","1968-03-05 · Valeriu Lazarov · Brașov, Romania. Romanian Television credits Valeriu Lazarov as artistic director on the team for the inaugural Golden Stag festival at Brașov’s Dramatic Theatre. This is a professional credit, not a residential address. Catalogue or institutional description only. Accessed 2026-12-22.","https://cerbuldeaur.tvr.ro/2018/ro/istoric/"],
+a:["A letter from Bayamo","Biblioteca Nacional de Chile · 03BND-AE0006655 · Manuscript · two pages · es","1951-10-30 · Alberto Baeza Flores · Bayamo, Cuba. The library catalogues a letter from Alberto Baeza Flores to Gabriela Mistral in Rapallo. Bayamo is the sender’s location. The Italian destination does not establish a family migration. Catalogue or institutional description only. Accessed 2026-12-22.","https://www.chilepatrimonios.gob.cl/index.php/ficha?doi=03BND-AE0006655"],
 O:["Academia Dominicana de la Historia · Clío 178","Spanish · oral history · p. 197","Montserrat Prats recalls «Elsa Baeza, la cantante, que era hija de Alberto» — Elsa Baeza, the singer, who was Alberto’s daughter. María Ugarte names Valerio Lazarov as Elsa’s husband. Independent support for the father–daughter link.","https://academiadominicanahistoria.org.do/wp-content/uploads/2017/07/178.pdf#page=197"],
 Y:["RTVE · Irreal Madrid","Spanish · 1969 · full program","Written and directed by Valerio Lazarov. The archive describes the 1970 Monte Carlo award.","https://www.rtve.es/play/videos/programas-y-concursos-en-el-archivo-de-rtve/irreal-madrid-1969/2861481/"],
 Z:["RTVE · Osaka Show","Spanish · 28 June 1970 · full program","Written and directed by Lazarov, filmed at Expo ’70. The filming location is not proof of residence.","https://www.rtve.es/play/videos/musica-en-el-archivo-de-rtve/osaka-show/3450603/"],
@@ -38,15 +42,15 @@ T:["Antena 3 · Elsa Baeza","Spanish · 6 Feb 2026","Interview coverage confirms
 J:["Jurnalul · Final interview","Romanian · published 18 Aug 2009","«bunicul din partea tatalui era rus» — My paternal grandfather was Russian. Lazarov recalled his grandfather fleeing Russia after the 1917 revolution and marrying in Romania. He named neither the man nor his hometown.","https://jurnalul.ro/special-jurnalul/interviuri/valeriu-lazarov-ultimul-interviu-518263.html"],
 M:["Mediafax · Obituary","English · 11 Aug 2009","Bârlad, 20 December 1935. Death 11 August 2009.","https://www.mediafax.ro/engleza/romanian-tv-producer-valeriu-lazarov-dies-at-73-4738176"],
 R:["Romanian compilation","Romanian · 2014 · lead only","«fiul lui Avram Lazarov (fiul lui Leon şi Rebecca) şi Elza (n. Lessner)» — son of Avram Lazarov (son of Leon and Rebecca) and Elza, née Lessner. No civil registration verified.","https://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/"],
-E:["RTVE · Historia del pop","Spanish · 22 July 2017","«Hija del escritor y poeta chileno Alberto Baeza Flores» — Daughter of the Chilean writer and poet. Names Elsa Pacheco Reyes as mother. Reports 2 January 1947.","https://www.rtve.es/play/audios/historia-del-pop-en-espanol/0945-historia-del-pop-espanol-220717-elsa-baeza-2017-07-21t13-57-55407/4126906/"],
-W:["Elsa Baeza · alternative date","Spanish · editable biography","Reports 2 January 1944. Check Bayamo civil registers for both years.","https://es.wikipedia.org/wiki/Elsa_Baeza"],
+E:["RTVE · Historia del pop","Spanish · 22 July 2017","«Hija del escritor y poeta chileno Alberto Baeza Flores» — Daughter of the Chilean writer and poet. Names Elsa Pacheco Reyes as mother. Conflicting source note: reports 2 January 1947. The day and month are unconfirmed.","https://www.rtve.es/play/audios/historia-del-pop-en-espanol/0945-historia-del-pop-espanol-220717-elsa-baeza-2017-07-21t13-57-55407/4126906/"],
+W:["Elsa Baeza · alternative date","Spanish · editable biography","Reports 2 January 1944. Day and month are unconfirmed.","https://es.wikipedia.org/wiki/Elsa_Baeza"],
 C:["Aisthesis · Chile","Spanish · PDF p. 17","Birth of Alberto Baeza Flores on 11 January 1914 in Santiago.","https://estetica.uc.cl/images/stories/Aisthesis1/Aisthesis2/los%20crticos%20chilenos%20opinan.pdf#page=17"],
 L:["Espacio Laical","Spanish · note 17","Reports arrival in Cuba in 1939, work in Bayamo and death in Miami in 1998.","https://espaciolaical.net/wp-content/uploads/098-106-Vindicacion-de-Manolo-Castro.pdf#page=9"],
 D:["Biblioteca Nacional de Chile","Spanish · 4 Oct 1966","Ricardo Paseyro addressed a letter to the poet in Madrid. This is a mailing destination.","https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-propertyvalue-981282.html"],
 S:["CeDInCI · Letter I","Spanish · AR ARCEDINCI FA-029-1-97","27 May 1969. Letter by Baeza Flores for the Centro de Estudios Democráticos de América Latina. San José is a catalogue association.","https://archivos.cedinci.org/index.php/carta-de-alberto-baeza-flores-por-centro-de-estudios-democraticos-de-america-latina"],
 U:["CeDInCI · Letter II","Spanish · AR ARCEDINCI FA-029-1-98","3 August 1969. Second letter catalogued under San José, Costa Rica. Residence remains unknown.","https://archivos.cedinci.org/index.php/carta-de-alberto-baeza-flores"],
 V:["RTVE · Inicios en TVE","Spanish · 3 Jan 2006 · video","Three-minute archival retrospective on Lazarov's early television work.","https://www.rtve.es/play/videos/personajes-en-el-archivo-de-rtve/inicios-valerio-lazarov-tve/565031/"],
-B:["Granma · Registro Civil Bayamo","Finding aid · 1898–1975","Search the birth registers for 1944 and 1947. No individual entry examined.","https://archivoprovincialgranma.wordpress.com/2014/02/27/registro-civil-bayamo/"],
+B:["Granma · Registro Civil Bayamo","Finding aid · 1898–1975","Check the Bayamo birth registers. No individual entry examined.","https://archivoprovincialgranma.wordpress.com/2014/02/27/registro-civil-bayamo/"],
 H:["Chile · Civil registration","FamilySearch · 1630787","Search January 1914 Santiago births under Flores and Flórez. Registration district unknown.","https://www.familysearch.org/en/search/collection/1630787"],
 Q:["Bârlad · Civil office","Romanian · contact directory","Ask what proof of descent is needed to confirm parents in the 1935 birth record.","https://primariabarlad.ro/storage/2014/10/contact-starea-civila.pdf"],
 X:["Spain · Birth certificates","Ministry of Justice","Confirm municipality before requesting literal certificates on the maternal branch.","https://sede.mjusticia.gob.es/tramites/certificado-nacimiento"]
@@ -55,20 +59,20 @@ const people=[
 ["Private root",0,"","F","Add the private family overlay to trace the younger generations."],
 ["Valerio",1,"p","AT","The married couple's son is named in two accounts. His connection to the private root requires a record."],
 ["Maternal parent",1,"m","F","Parentage pending civil evidence."],
-["Valerio Lazarov",2,"p","MAJVYZO","Valeriu Lazarov, television director and producer. His interview recalls losing his father at six and a half and moving to his maternal grandfather's home. His grandfather owned a small sawmill."],
-["Elsa Baeza",2,"p","EWTO","Singer from Bayamo. Two sources give the same day and month but disagree on the birth year."],
+["Valerio Lazarov",2,"p","MAJVYZOb","Valeriu Lazarov, television director and producer. His interview recalls losing his father at six and a half and moving to his maternal grandfather's home. His grandfather owned a small sawmill."],
+["Elsa Baeza",2,"p","EWTO","Singer from Bayamo. Published accounts conflict. The exact day remains unconfirmed."],
 ["Maternal grandfather",2,"m","F","Occupation and family links remain unverified."],
 ["Maternal grandmother",2,"m","F","Confirm the municipality of birth. No noble lineage has been established."],
 ["Avram Lazarov",3,"p","R","Candidate father. The interview does not name him."],
 ["Elza Lessner",3,"p","R","Candidate mother. Seek a birth act naming both parents."],
-["Alberto Baeza Flores",3,"p","CELDSUINOG","Chilean poet and writer. Letters connect his work to Madrid and San José. Neither address proves relocation."],
+["Alberto Baeza Flores",3,"p","CELDSUINOGacd","Chilean poet and writer. Letters connect his work to Madrid and San José. Neither address proves relocation."],
 ["Elsa Pacheco Reyes",3,"p","EI","Cuban mother named by RTVE."],
 ["Leon",4,"p","R","Surname unknown. Identification with the relative who left Russia remains unproven."],
 ["Rebecca",4,"p","R","Surname unknown. Named in one compilation."]
 ]
 const links=[[0,1,"family","F"],[0,2,"family","F"],[1,3,"verified","AT"],[1,4,"verified","AT"],[2,5,"family","F"],[2,6,"family","F"],[3,7,"possible","R"],[3,8,"possible","R"],[4,9,"verified","EO"],[4,10,"probable","E"],[7,11,"possible","R"],[7,12,"possible","R"]]
 const places={"Santiago":[-70.67,-33.45],"Bârlad":[27.67,46.23],"Bayamo":[-76.64,20.38],"Madrid":[-3.7,40.42],"San José":[-84.09,9.93],"Miami":[-80.19,25.76],"Cáceres":[-6.37,39.47]}
-const events=[[1914,9,"Santiago","Birth · 11 January","C"],[1935,3,"Bârlad","Birth · 20 December","M"],[1939,9,"","Arrival in Cuba · exact port unknown","L"],[1943,9,"","Journey to the Dominican Republic · already married to Elsa Pacheco Reyes","I"],[1944,4,"Bayamo","Disputed birth · 2 January","W"],[1947,4,"Bayamo","Disputed birth · 2 January","E"],[1966,9,"Madrid","Letter destination · 4 October","D"],[1968,3,"","Arrival in Spain from Romania","A"],[1969,3,"","Irreal Madrid · writer and director","Y"],[1969,9,"San José","Letter catalogue · 27 May","S"],[1969,9,"San José","Letter catalogue · 3 August","U"],[1970,3,"Miami","Marriage to Elsa Baeza · 15 January","A"],[1970,3,"","Osaka Show · broadcast 28 June","Z"],[1973,3,"","Divorce from Elsa Baeza","A"],[1998,9,"Miami","Death","L"],[2009,3,"Madrid","Death · 11 August","AM"]]
+const events=[[1987,9,"Santiago","1987-03-12 · Portrait of the poet · Santiago, Chile","d"],[1985,9,"","1985-04-08 · A presidential visit · Dominican Republic","c"],[1968,3,"","1968-03-05 · Opening night of Cerbul de Aur · Brașov, Romania","b"],[1951,9,"Bayamo","1951-10-30 · A letter from Bayamo · Bayamo, Cuba","a"],[1914,9,"Santiago","Birth · 11 January","C"],[1935,3,"Bârlad","Birth · 20 December","M"],[1939,9,"","Arrival in Cuba · exact port unknown","L"],[1943,9,"","Journey to the Dominican Republic · already married to Elsa Pacheco Reyes","I"],[1966,9,"Madrid","Letter destination · 4 October","D"],[1968,3,"","Arrival in Spain from Romania","A"],[1969,3,"","Irreal Madrid · writer and director","Y"],[1969,9,"San José","Letter catalogue · 27 May","S"],[1969,9,"San José","Letter catalogue · 3 August","U"],[1970,3,"Miami","Marriage to Elsa Baeza · 15 January","A"],[1970,3,"","Osaka Show · broadcast 28 June","Z"],[1973,3,"","Divorce from Elsa Baeza","A"],[1998,9,"Miami","Death","L"],[2009,3,"Madrid","Death · 11 August","AM"]]
 
 const $=id=>document.getElementById(id)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -77,7 +81,7 @@ let tab='Tree',focusId=3,zoom=1,overlay={}
 const name=i=>esc(overlay.names?.[i]||people[i][0])
 function filter(all,year,branch,depth){
  const ids=people.map((p,i)=>i).filter(i=>{
- let p=people[i],birth=current?Number(current.members[i].birth.slice(0,4)):i===0?overlay.year:({3:1935,4:1944,9:1914})[i]
+ let p=people[i],birth=current?Number(current.members[i].birth.slice(0,4)):i===0?overlay.year:({3:1935,9:1914})[i]
  return (all||[1,3,4,9,10].includes(i))&&(!branch||!p[2]||p[2]===branch)&&(depth===4||p[1]<=depth)&&(birth?birth<=year:year===2026)
  })
  return {ids,edges:links.filter(([a,b,s])=>ids.includes(a)&&ids.includes(b)&&(all||s==='verified'))}
@@ -94,6 +98,7 @@ function exportData(){
  const persons=people.map(([label,generation,branch,s,bio],id)=>({id,label,localName:overlay.names?.[id],generation,branch,sourceIds:[...s],bio}))
  const relationships=current?current.edges:links.map(([child,parent,status,s])=>({child,parent,status,sourceIds:[...s]}))
  const records=[...events]
+ if(current)current.members.forEach((m,i)=>{for(const key of ['birth','death'])if(m[key])records.push([+m[key].slice(0,4),i,m[key+'place'],'Profile · '+key+' · '+m[key],''])})
  if(overlay.names&&!current)records.push([overlay.year,0,overlay.city,'Reported birth','F'])
  downloadData(JSON.stringify({version:1,tree:current,people:persons,relationships,events:records.map(([year,person,place,title,s])=>({year,person,place,title,sourceIds:[...s]})),places,sources,overlay},null,2),'archive.private.json')
 }
@@ -187,17 +192,17 @@ function validateTree(tree){
 let current=null, revision=-1, seed=null, busy=false, loading=false
 const original=people.slice(), baseLinks=links.slice()
 const blank=()=>({name:'',birth:'',death:'',birthplace:'',deathplace:'',notes:'',source:'',status:'family',generation:0,branch:''})
-function initial(){
+function initial(seedData){
  const members=original.map(([label,generation,branch,s],i)=>({
-  ...blank(),name:seed.names[i]||label,generation,branch,source:s,
-  birth: i===0?String(seed.year):({3:'1935-12-20',9:'1914-01-11'})[i]||'',
-  birthplace:i===0?seed.city:({3:'Bârlad',9:'Santiago'})[i]||'',
+  ...blank(),name:seedData.names[i]||label,generation,branch,source:s,
+  birth: i===0?String(seedData.year):({3:'1935-12-20',9:'1914-01-11'})[i]||'',
+  birthplace:i===0?seedData.city:({3:'Bârlad',9:'Santiago'})[i]||'',
   death:({3:'2009-08-11',9:'1998'})[i]||'',deathplace:({3:'Madrid',9:'Miami'})[i]||''
  }))
  return {members,edges:baseLinks.map(([a,b,status,source])=>({a,b,status,source,type:'parent'}))}
 }
 function install(data,id=0){
- const model=validateTree(data.tree||initial())
+ const model=validateTree(data.tree||initial(seed))
  current=model
  revision=data.version
  people.splice(0,people.length,...model.members.map((m,i)=>[original[i]?.[0]||m.name,m.generation,m.branch,original[i]?.[3]||'',original[i]?.[4]||'']))
@@ -299,7 +304,7 @@ function restore(){
  if(f.file.size>800000)throw Error('Backup too large')
  const data=f.file.size?JSON.parse(await f.file.text()):await request('/api/tree?version='+f.rev)
  if(!Object.hasOwn(data,'tree')||f.file.size&&!data.tree)throw Error('Choose a full atlas backup')
- return [data.tree||initial(),0]
+ return [data.tree||initial(seed),0]
  })
 }
 function tools(i){
@@ -316,7 +321,7 @@ function render(){
  let matches=ids.filter(i=>norm(current?Object.values(current.members[i]).join(' '):name(i)).includes(q))
  if(tab==='Tree'&&matches.length&&!matches.includes(focusId))focusId=matches[0]
  let es=[...events]
- if(current&&all){
+ if(current){
   current.members.forEach((m,i)=>{
    for(const key of ['birth','death'])if(m[key])es.push([+m[key].slice(0,4),i,m[key+'place'],'Profile · '+key+' · '+m[key],m.status])
   })
