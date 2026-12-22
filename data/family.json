@@ -115,7 +115,7 @@
     "death": "1998",
     "birthplace": "Santiago",
     "deathplace": "Miami",
-    "notes": "Escribió que por sus padres heredaba raíces de los Baeza, los Flores, los Espiñeira y los Echaurren. De joven fue secretario particular de Pablo Neruda. En marzo de 1942 se casó en Bayamo con Elsa Pacheco Reyes.\nhttps://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html",
+    "notes": "Escribió que por sus padres heredaba raíces de los Baeza, los Flores, los Espiñeira y los Echaurren.\nFue periodista desde los 17 años, dejó los estudios de Derecho por la literatura y trabajó como secretario particular de Pablo Neruda hasta 1939. Ese año fue a La Habana en misión cultural del Gobierno de Chile. En marzo de 1942 se casó en Bayamo con Elsa Pacheco Reyes.\nEn Santo Domingo fundó la revista La Poesía Sorprendida. Tuvo que dejar su puesto por defender el derecho de asilo. Desde 1945 enseñó en Bayamo, hasta que el golpe de Batista de 1952 lo expulsó de sus clases. En La Habana ganó varios premios por sus libros y reportajes.\nEn 1958 recorrió América con su mujer y su hija Elsa. Tras la Revolución cubana, la familia se fue a México y después a París. Vivió en Madrid en 1966 y 1967.\nhttps://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html",
     "source": "CELDSUINOGacd",
     "status": "family",
     "generation": 3,
@@ -2232,6 +2232,78 @@
     "status": "family",
     "generation": 3,
     "branch": "m"
+   },
+   {
+    "name": "Andrés Baeza",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/R/Riesco/",
+    "status": "possible",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "Manuela Bravo de Naveda y Ahumada",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Otra fuente la llama Carmela.",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/R/Riesco/",
+    "status": "possible",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "José Manuel Ortúzar e Ibáñez de Ovalle",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/O/Ortuzar/",
+    "status": "possible",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "María Ignacia Castillo y Urízar",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/O/Ortuzar/",
+    "status": "possible",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "José Joaquín de Zamudio Echenique",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/F/Florez/",
+    "status": "possible",
+    "generation": 7,
+    "branch": "p"
+   },
+   {
+    "name": "Rafaela del Carmen Astorga Camus",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/F/Florez/",
+    "status": "possible",
+    "generation": 7,
+    "branch": "p"
    }
   ],
   "edges": [
@@ -4187,6 +4259,69 @@
     "type": "parent",
     "status": "family",
     "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+   },
+   {
+    "a": 167,
+    "b": 186,
+    "type": "parent",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/R/Riesco/"
+   },
+   {
+    "a": 167,
+    "b": 187,
+    "type": "parent",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/R/Riesco/"
+   },
+   {
+    "a": 186,
+    "b": 187,
+    "type": "spouse",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/R/Riesco/"
+   },
+   {
+    "a": 170,
+    "b": 188,
+    "type": "parent",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/O/Ortuzar/"
+   },
+   {
+    "a": 170,
+    "b": 189,
+    "type": "parent",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/O/Ortuzar/"
+   },
+   {
+    "a": 188,
+    "b": 189,
+    "type": "spouse",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/O/Ortuzar/"
+   },
+   {
+    "a": 174,
+    "b": 190,
+    "type": "parent",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/F/Florez/"
+   },
+   {
+    "a": 174,
+    "b": 191,
+    "type": "parent",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/F/Florez/"
+   },
+   {
+    "a": 190,
+    "b": 191,
+    "type": "spouse",
+    "status": "possible",
+    "source": "Genealogía de Chile (resumen de búsqueda) · https://www.genealog.cl/Chile/F/Florez/"
    }
   ]
  },
@@ -4266,6 +4401,10 @@
   "Valparaíso": [
    -71.61,
    -33.05
+  ],
+  "París": [
+   2.35,
+   48.86
   ]
  },
  "events": [
@@ -4518,18 +4657,32 @@
      "url": "https://cuentayrazon.es/archivo/Num051_017.pdf"
     },
     {
-     "year": 1951,
+     "year": 1945,
      "place": "Bayamo",
-     "text": "Escribe a Gabriela Mistral desde Bayamo",
-     "status": "probable",
-     "url": "https://www.chilepatrimonios.gob.cl/index.php/ficha?doi=03BND-AE0006655"
+     "text": "Empieza a trabajar como profesor. Enseña en la Escuela Técnica Industrial hasta 1952",
+     "status": "verified",
+     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html"
+    },
+    {
+     "year": 1953,
+     "place": "La Habana",
+     "text": "Ya en La Habana con su familia, gana varios premios literarios",
+     "status": "verified",
+     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html"
+    },
+    {
+     "year": 1962,
+     "place": "París",
+     "text": "Trabaja en París. En septiembre participa en un encuentro de escritores en Berlín",
+     "status": "verified",
+     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html"
     },
     {
      "year": 1966,
      "place": "Madrid",
-     "text": "Pasa temporadas en Madrid en 1966 y 1967",
-     "status": "probable",
-     "url": "https://cuentayrazon.es/archivo/Num051_017.pdf"
+     "text": "Vive en Madrid en 1966 y 1967",
+     "status": "verified",
+     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653972.html"
     },
     {
      "year": 1969,
@@ -4542,8 +4695,8 @@
      "year": 1978,
      "place": "Madrid",
      "text": "Se instala en Los Arroyos, cerca de Madrid",
-     "status": "probable",
-     "url": "https://cuentayrazon.es/archivo/Num051_017.pdf"
+     "status": "verified",
+     "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653940.html"
     },
     {
      "year": 1998,
@@ -4632,7 +4785,13 @@
     179,
     180,
     181,
-    182
+    182,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191
    ]
   },
   {
