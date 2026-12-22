@@ -384,7 +384,7 @@ function arrange(ids,r){
  const put=list=>{for(const i of list)if(!seen.has(i)){seen.add(i);row.get(people[i][1]).push(i)}}
  const others=(i,not)=>r.partners.get(i).filter(j=>j!==not).sort((a,b)=>r.children.get(a).length-r.children.get(b).length)
  const shared=(i,j)=>r.parents.get(j).filter(p=>r.parents.get(i).includes(p)).length
- const sibs=(i,before)=>[...r.siblings.get(i)].sort((a,b)=>before?shared(i,a)-shared(i,b):shared(i,b)-shared(i,a))
+ const sibs=(i,before)=>[...r.siblings.get(i)].sort((a,b)=>before?shared(i,a)-shared(i,b):shared(i,b)-shared(i,a)).flatMap(j=>before?[...others(j),j]:[j,...others(j)])
  const up=i=>{
   const [f,m]=r.parents.get(i)
   if(f==null||seen.has(f)&&(m==null||seen.has(m)))return

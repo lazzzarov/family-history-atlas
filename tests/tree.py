@@ -22,6 +22,13 @@ with sync_playwright() as p:
    closed,clash=page.evaluate(LAYOUT)
    assert closed and not clash,(width,line,'closed')
    page.evaluate('setAllOpen(true)')
+   # Someone with a single partner is drawn beside them, unless that partner had others.
+   apart=page.evaluate('''()=>{const at=i=>{const e=document.querySelector(`[data-id="${i}"]`);return e&&[e.offsetLeft,e.offsetTop]}
+const mates=new Map();for(const e of links)if(kind(e)==='spouse')for(const [x,y] of [[e[0],e[1]],[e[1],e[0]]])mates.set(x,[...mates.get(x)||[],y])
+const row=[...document.querySelectorAll('.node')].map(e=>[e.offsetLeft,e.offsetTop]),out=[]
+for(const [i,js] of mates)if(js.length===1&&mates.get(js[0]).length===1&&!links.some(e=>kind(e)==='parent'&&e[0]===i)){const p=at(i),q=at(js[0]);if(p&&q&&row.some(r=>r[1]===p[1]&&r[0]>Math.min(p[0],q[0])&&r[0]<Math.max(p[0],q[0])))out.push(people[i][0])}
+return out}''')
+   assert not apart,(width,line,apart)
    opened,clash=page.evaluate(LAYOUT)
    assert opened>=closed and not clash,(width,line,'open')
    if line<0: assert opened==total,'Some people cannot be reached'
