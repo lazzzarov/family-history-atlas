@@ -644,7 +644,7 @@ function timeline(ids,rows,count){
  if(!dated.length)return '<h2>'+tr('Timeline')+'</h2>'+(rows||'<p>'+tr('No matching events.')+'</p>')
  const earliest=Math.min(...dated.flatMap(i=>lifespan(i).filter(Boolean)))
  const start=fromYear||Math.floor(earliest/20)*20,end=2030,at=y=>(Math.max(start,Math.min(end,y))-start)/(end-start)*100
- const step=end-start>160?50:20,ticks=[]
+ const step=end-start>400?100:end-start>160?50:20,ticks=[]
  for(let y=Math.ceil(start/step)*step;y<end;y+=step)ticks.push(y)
  const groups=(lines.length?lines.map((l,n)=>[l.name,LINE_COLORS[n],dated.filter(i=>lineOf(i)===n)]):[])
  const rest=dated.filter(i=>lineOf(i)<0)

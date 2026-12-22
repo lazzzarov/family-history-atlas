@@ -38,6 +38,10 @@ with sync_playwright() as p:
    page.evaluate('i=>{setBranch(0);pick(i)}',i)
    assert page.locator('.node.active').count()==1,i
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  # Year labels on the timeline must not run into each other.
+  page.locator('#nav button').nth(2).click()
+  spots=page.evaluate("[...document.querySelectorAll('.grid b')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]}).sort((a,b)=>a[0]-b[0])")
+  assert spots and all(x[1]<=y[0] for x,y in zip(spots,spots[1:])),('years',width)
   assert not errors,errors
  browser.close()
-print('Branch tree: no overlaps, everyone reachable, folding and selection passed')
+print('Branch tree: no overlaps, everyone reachable, timeline years, folding and selection passed')

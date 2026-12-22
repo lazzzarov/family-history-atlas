@@ -867,12 +867,12 @@
    },
    {
     "name": "José María de Mayoralgo y Golfín",
-    "birth": "",
-    "death": "",
+    "birth": "1723",
+    "death": "1804",
     "birthplace": "",
     "deathplace": "",
     "notes": "Señor de la Torre de Mayoralgo. Se casó dos veces.",
-    "source": "Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/",
+    "source": "Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/ · Fechas: Rodríguez González y Martín Pulido, Coloquios de Extremadura (resumen de búsqueda) · https://www.chdetrujillo.com/wp-content/uploads/Rodr%C3%ADguez-Gonz%C3%A1lez-y-otros-2013.pdf",
     "status": "probable",
     "generation": 9,
     "branch": "m"
@@ -883,8 +883,8 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
-    "source": "Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/",
+    "notes": "Segunda esposa de José María de Mayoralgo.",
+    "source": "Estudio sobre el I conde de los Acevedos, Coloquios de Extremadura (resumen de búsqueda) · https://chdetrujillo.com/aportaciones-a-la-biografia-del-noble-extremeno-don-vicente-antonio-de-vera-ladron-de-guevara-conde-de-los-acevedos-gentilhombre-de-camara-del-rey-carlos-iv-1761-1797/ · Rodríguez González y Martín Pulido, Coloquios de Extremadura (resumen de búsqueda) · https://www.chdetrujillo.com/wp-content/uploads/Rodr%C3%ADguez-Gonz%C3%A1lez-y-otros-2013.pdf",
     "status": "probable",
     "generation": 9,
     "branch": "m"
@@ -1040,7 +1040,7 @@
     "birthplace": "",
     "deathplace": "",
     "notes": "También llamado Fernando de Acevedo y Vera. Hermano de Juan Antonio de Vera (1583-1658), primer conde de la Roca, diplomático y escritor.",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · Real Academia de la Historia · https://historia-hispanica.rah.es/biografias/44522-juan-antonio-de-vera-y-zuniga",
     "status": "probable",
     "generation": 13,
     "branch": "m"
@@ -1064,7 +1064,7 @@
     "birthplace": "",
     "deathplace": "",
     "notes": "Militar.",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · Real Academia de la Historia · https://historia-hispanica.rah.es/biografias/44522-juan-antonio-de-vera-y-zuniga",
     "status": "probable",
     "generation": 14,
     "branch": "m"
@@ -1076,7 +1076,7 @@
     "birthplace": "",
     "deathplace": "",
     "notes": "",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · Real Academia de la Historia · https://historia-hispanica.rah.es/biografias/44522-juan-antonio-de-vera-y-zuniga",
     "status": "probable",
     "generation": 14,
     "branch": "m"
@@ -1107,12 +1107,12 @@
    },
    {
     "name": "Luis Dávila y Zúñiga",
-    "birth": "",
-    "death": "",
-    "birthplace": "",
-    "deathplace": "",
-    "notes": "Gentilhombre del emperador Carlos V y embajador en Roma.",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
+    "birth": "1504",
+    "death": "1573",
+    "birthplace": "Plasencia",
+    "deathplace": "Plasencia",
+    "notes": "Gentilhombre del emperador Carlos V y embajador en Roma. También llamado Luis de Ávila. Escribió sobre la guerra de Alemania de Carlos V.",
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · https://es.wikipedia.org/wiki/Luis_de_%C3%81vila",
     "status": "probable",
     "generation": 15,
     "branch": "m"
@@ -1123,7 +1123,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Segunda marquesa de Mirabel.",
+    "notes": "Segunda marquesa de Mirabel. Prima de su marido Luis. Sus padres no estaban casados.",
     "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca",
     "status": "probable",
     "generation": 15,
@@ -1224,6 +1224,390 @@
     "status": "probable",
     "generation": 3,
     "branch": "p"
+   },
+   {
+    "name": "Esteban Dávila y Álvarez de Toledo",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Segundo conde del Risco. Según Wikipedia murió en 1504, el mismo año que se da para su padre.",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila",
+    "status": "probable",
+    "generation": 16,
+    "branch": "m"
+   },
+   {
+    "name": "Elvira de Zúñiga y Guzmán",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila",
+    "status": "probable",
+    "generation": 16,
+    "branch": "m"
+   },
+   {
+    "name": "Fadrique de Zúñiga y Sotomayor",
+    "birth": "1475",
+    "death": "1537",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Primer marqués de Mirabel. Escribió un libro de cetrería.",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf",
+    "status": "probable",
+    "generation": 16,
+    "branch": "m"
+   },
+   {
+    "name": "Ana de Castro",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Tuvo a María con Fadrique fuera del matrimonio.",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf",
+    "status": "probable",
+    "generation": 16,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro Dávila y Bracamonte",
+    "birth": "",
+    "death": "1504",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Primer conde del Risco, señor de las Navas y Villafranca.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "Elvira de Toledo",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro de Zúñiga y Manrique de Lara",
+    "birth": "",
+    "death": "1484",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hijo mayor del primer duque de Béjar. Murió antes que su padre.",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "Teresa de Guzmán",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Las fuentes dicen que nació en 1446 y se casó en 1454, con unos 8 años. Una de las dos fechas puede estar mal.",
+    "source": "https://es.wikipedia.org/wiki/Condado_del_Risco",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "Juan Serrano",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Mayordomo del obispo de Plasencia, natural de Ávila.",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "María de Castro",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Camarera de la duquesa de Béjar.",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "Francisco de Zúñiga y Manrique de Lara",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Señor de Mirabel y de Berantevilla.",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "Juana Manuel de Sotomayor",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Otra fuente la llama María.",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf",
+    "status": "probable",
+    "generation": 17,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro Dávila, señor de las Navas",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "María de Bracamonte",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "Fernando Álvarez de Toledo",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Cuarto señor de Oropesa.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "Mayor Carrillo de Mendoza",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "Juan Alonso Pérez de Guzmán",
+    "birth": "1410",
+    "death": "1468",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Primer duque de Medina Sidonia.",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "Elvira de Guzmán",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Las fuentes no coinciden sobre sus padres.",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "Álvaro de Zúñiga y Guzmán",
+    "birth": "",
+    "death": "1488-06-10",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Segundo conde de Plasencia y primer duque de Béjar. Es antepasado por dos caminos: por sus hijos Pedro y Francisco.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "Leonor Manrique de Lara y Castilla",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 18,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro de Zúñiga, conde de Plasencia",
+    "birth": "1383",
+    "death": "1453",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Primer conde de Plasencia y justicia mayor de Castilla.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 19,
+    "branch": "m"
+   },
+   {
+    "name": "Isabel de Guzmán",
+    "birth": "",
+    "death": "1449-04-25",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Señora de Gibraleón.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 19,
+    "branch": "m"
+   },
+   {
+    "name": "Pedro Manrique de Lara y Mendoza",
+    "birth": "",
+    "death": "1440",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Señor de Amusco y adelantado mayor de León.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 19,
+    "branch": "m"
+   },
+   {
+    "name": "Leonor de Castilla",
+    "birth": "1393",
+    "death": "1470-09-07",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Nieta del rey Enrique II.",
+    "source": "https://es.wikipedia.org/wiki/Leonor_de_Castilla_(1393-1470)",
+    "status": "probable",
+    "generation": 19,
+    "branch": "m"
+   },
+   {
+    "name": "Diego López de Zúñiga",
+    "birth": "",
+    "death": "1417",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Señor de Béjar y justicia mayor de Castilla.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 20,
+    "branch": "m"
+   },
+   {
+    "name": "Juana de Leiva",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Algunos árboles la hacen descender de Eduardo III de Inglaterra. Parece una leyenda y no se incluye.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 20,
+    "branch": "m"
+   },
+   {
+    "name": "Álvar Pérez de Guzmán",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Señor de Gibraleón.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 20,
+    "branch": "m"
+   },
+   {
+    "name": "Elvira de Ayala",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 20,
+    "branch": "m"
+   },
+   {
+    "name": "Fadrique de Castilla",
+    "birth": "",
+    "death": "1394",
+    "birthplace": "",
+    "deathplace": "Almodóvar del Río",
+    "notes": "Duque de Benavente, hijo del rey Enrique II fuera del matrimonio. Murió preso en el castillo de Almodóvar del Río en 1394, según Salazar y Acha; Wikipedia dice 1414.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 20,
+    "branch": "m"
+   },
+   {
+    "name": "Leonor Sánchez de Castilla",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Prima hermana de Fadrique.",
+    "source": "https://es.wikipedia.org/wiki/Leonor_de_Castilla_(1393-1470)",
+    "status": "probable",
+    "generation": 20,
+    "branch": "m"
+   },
+   {
+    "name": "Enrique II de Castilla",
+    "birth": "1334-01-13",
+    "death": "1379-05-29",
+    "birthplace": "Sevilla",
+    "deathplace": "Santo Domingo de la Calzada",
+    "notes": "Rey de Castilla, primero de la casa de Trastámara. El enlace depende de todos los anteriores, algunos sin documento original a la vista.",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf · https://es.wikipedia.org/wiki/Enrique_II_de_Castilla",
+    "status": "probable",
+    "generation": 21,
+    "branch": "m"
+   },
+   {
+    "name": "Beatriz Ponce de León",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf",
+    "status": "probable",
+    "generation": 21,
+    "branch": "m"
    }
   ],
   "edges": [
@@ -2149,14 +2533,14 @@
     "b": 88,
     "type": "parent",
     "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · Real Academia de la Historia · https://historia-hispanica.rah.es/biografias/44522-juan-antonio-de-vera-y-zuniga"
    },
    {
     "a": 86,
     "b": 89,
     "type": "parent",
     "status": "probable",
-    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca"
+    "source": "https://es.wikipedia.org/wiki/Ducado_de_la_Roca · Real Academia de la Historia · https://historia-hispanica.rah.es/biografias/44522-juan-antonio-de-vera-y-zuniga"
    },
    {
     "a": 88,
@@ -2318,6 +2702,328 @@
     "type": "spouse",
     "status": "probable",
     "source": "Árbol de Geni (Elza Lazarov) y de MyHeritage (Avram Lazarov), capturas aportadas por la familia"
+   },
+   {
+    "a": 92,
+    "b": 102,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 92,
+    "b": 103,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 102,
+    "b": 103,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 93,
+    "b": 104,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf · https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 93,
+    "b": 105,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf · https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 102,
+    "b": 106,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf · https://es.wikipedia.org/wiki/Condado_del_Risco"
+   },
+   {
+    "a": 102,
+    "b": 107,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf · https://es.wikipedia.org/wiki/Condado_del_Risco"
+   },
+   {
+    "a": 106,
+    "b": 107,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf · https://es.wikipedia.org/wiki/Condado_del_Risco"
+   },
+   {
+    "a": 103,
+    "b": 108,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 103,
+    "b": 109,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 108,
+    "b": 109,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Luis_de_%C3%81vila"
+   },
+   {
+    "a": 105,
+    "b": 110,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf"
+   },
+   {
+    "a": 105,
+    "b": 111,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf"
+   },
+   {
+    "a": 110,
+    "b": 111,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf"
+   },
+   {
+    "a": 104,
+    "b": 112,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf · https://es.wikipedia.org/wiki/Marquesado_de_Mirabel"
+   },
+   {
+    "a": 104,
+    "b": 113,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf · https://es.wikipedia.org/wiki/Marquesado_de_Mirabel"
+   },
+   {
+    "a": 112,
+    "b": 113,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 15 (2012) · https://ramhg.es/wp-content/uploads/2024/09/anales-15_2012-01_salazar.pdf · https://es.wikipedia.org/wiki/Marquesado_de_Mirabel"
+   },
+   {
+    "a": 106,
+    "b": 114,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 106,
+    "b": 115,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 114,
+    "b": 115,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 107,
+    "b": 116,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 107,
+    "b": 117,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 116,
+    "b": 117,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 109,
+    "b": 118,
+    "type": "parent",
+    "status": "possible",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara · https://es.wikipedia.org/wiki/Condado_del_Risco"
+   },
+   {
+    "a": 109,
+    "b": 119,
+    "type": "parent",
+    "status": "possible",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara · https://es.wikipedia.org/wiki/Condado_del_Risco"
+   },
+   {
+    "a": 108,
+    "b": 120,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara · Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 108,
+    "b": 121,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara · Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 120,
+    "b": 121,
+    "type": "spouse",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Pedro_de_Z%C3%BA%C3%B1iga_y_Manrique_de_Lara · Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 112,
+    "b": 120,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Mirabel"
+   },
+   {
+    "a": 112,
+    "b": 121,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Marquesado_de_Mirabel"
+   },
+   {
+    "a": 120,
+    "b": 122,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 120,
+    "b": 123,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 122,
+    "b": 123,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 121,
+    "b": 124,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 121,
+    "b": 125,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 124,
+    "b": 125,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 122,
+    "b": 126,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 122,
+    "b": 127,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 126,
+    "b": 127,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 123,
+    "b": 128,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 123,
+    "b": 129,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 128,
+    "b": 129,
+    "type": "spouse",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 125,
+    "b": 130,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Leonor_de_Castilla_(1393-1470)"
+   },
+   {
+    "a": 125,
+    "b": 131,
+    "type": "parent",
+    "status": "probable",
+    "source": "https://es.wikipedia.org/wiki/Leonor_de_Castilla_(1393-1470)"
+   },
+   {
+    "a": 130,
+    "b": 132,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
+   },
+   {
+    "a": 130,
+    "b": 133,
+    "type": "parent",
+    "status": "probable",
+    "source": "Salazar y Acha, Anales de la RAMHG 11 (2008) · https://ramhg.es/wp-content/uploads/2024/09/anales-11_2008-01_salazar.pdf"
    }
   ]
  },
@@ -2385,6 +3091,10 @@
   "Holon": [
    34.78,
    32.02
+  ],
+  "Plasencia": [
+   -6.09,
+   40.03
   ]
  },
  "events": [
@@ -2808,7 +3518,39 @@
     91,
     92,
     93,
-    94
+    94,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
    ]
   }
  ],
