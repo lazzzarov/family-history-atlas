@@ -775,7 +775,7 @@
     "death": "1971-02-21",
     "birthplace": "Medina del Campo",
     "deathplace": "Madrid",
-    "notes": "Pariente de Jesús María Díez Mestre según la familia; probablemente su abuelo materno, porque los hijos de Demetrio se apellidan Mestre Carretero, igual que la madre de Jesús María. Empleado de Telefónica desde al menos 1931, delegado en Canarias en 1933 y después director general. Procurador en Cortes entre 1943 y 1946. Medina del Campo lo declaró hijo predilecto en 1941.",
+    "notes": "Abuelo materno de Jesús María Díez Mestre. La familia confirma que la madre de Jesús María era hermana de Policarpo, Fermín y Juan, los hijos conocidos de Demetrio. Empleado de Telefónica desde al menos 1931, delegado en Canarias en 1933 y después director general. Procurador en Cortes entre 1943 y 1946. Medina del Campo lo declaró hijo predilecto en 1941.",
     "source": "Relato familiar · Historia de la Telefonía · https://historiatelefonia.com/protagonistas/personajes/",
     "status": "family",
     "generation": 4,
@@ -787,7 +787,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
+    "notes": "La familia cree que fue médico. Un José María Diez Posada, médico civil, fue nombrado alférez médico en febrero de 1937 y ascendido a teniente médico en noviembre. Puede ser él, pero falta confirmarlo.\nhttps://www.boe.es/datos/pdfs/BOE//1937/122/A00460-00460.pdf\nhttps://www.boe.es/datos/pdfs/BOE//1937/391/A04348-04349.pdf",
     "source": "Relato familiar",
     "status": "family",
     "generation": 3,
@@ -799,7 +799,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Probablemente hija de Demetrio Mestre Fernández. Los hijos conocidos de Demetrio llevan los mismos dos apellidos, Mestre Carretero. Ningún documento visto nombra a María Montserrat como hija suya.\nhttps://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
+    "notes": "Hija de Demetrio Mestre Fernández. La familia confirma que sus hermanos eran Policarpo, Fermín y Juan, los hijos conocidos de Demetrio.\nhttps://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
     "source": "Relato familiar",
     "status": "family",
     "generation": 3,
@@ -813,7 +813,7 @@
     "deathplace": "",
     "notes": "Se desconoce su nombre. El apellido se deduce del segundo apellido de sus hijos.\nhttps://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
     "source": "Historia de la Telefonía · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
-    "status": "probable",
+    "status": "family",
     "generation": 4,
     "branch": "m"
    },
@@ -2196,6 +2196,42 @@
     "status": "probable",
     "generation": 8,
     "branch": "p"
+   },
+   {
+    "name": "Policarpo Mestre Carretero",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "En 1941 fue admitido al examen de ayudante de ingeniero aeronáutico y en 1962 recibió la Cruz del Mérito Naval.\nhttps://www.boe.es/datos/pdfs/BOE//1941/086/A02029-02034.pdf\nhttps://www.boe.es/buscar/doc.php?id=BOE-A-1962-2819",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
+    "status": "family",
+    "generation": 3,
+    "branch": "m"
+   },
+   {
+    "name": "Fermín Mestre Carretero",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
+    "status": "family",
+    "generation": 3,
+    "branch": "m"
+   },
+   {
+    "name": "Juan Mestre Carretero",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/",
+    "status": "family",
+    "generation": 3,
+    "branch": "m"
    }
   ],
   "edges": [
@@ -2791,22 +2827,22 @@
     "a": 66,
     "b": 64,
     "type": "parent",
-    "status": "probable",
-    "source": "Los hijos conocidos de Demetrio llevan los mismos dos apellidos, Mestre Carretero. Ningún documento visto nombra a María Montserrat como hija suya · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
    },
    {
     "a": 66,
     "b": 67,
     "type": "parent",
-    "status": "probable",
-    "source": "Los hijos conocidos de Demetrio llevan los mismos dos apellidos, Mestre Carretero. Ningún documento visto nombra a María Montserrat como hija suya · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
    },
    {
     "a": 64,
     "b": 67,
     "type": "spouse",
-    "status": "probable",
-    "source": "Deducido de los apellidos de sus hijos · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
    },
    {
     "a": 59,
@@ -4109,6 +4145,48 @@
     "type": "spouse",
     "status": "probable",
     "source": "Virgilio Figueroa, Diccionario histórico, biográfico y bibliográfico de Chile, tomo II, págs. 625-626 · https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0003472.pdf"
+   },
+   {
+    "a": 183,
+    "b": 64,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+   },
+   {
+    "a": 183,
+    "b": 67,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+   },
+   {
+    "a": 184,
+    "b": 64,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+   },
+   {
+    "a": 184,
+    "b": 67,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+   },
+   {
+    "a": 185,
+    "b": 64,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
+   },
+   {
+    "a": 185,
+    "b": 67,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · la familia confirma a los hermanos de María Montserrat · Historia de la Telefonía (resumen de búsqueda) · https://historiatelefonia.com/2026/11/01/1963-las-comunicaciones-telefonicas-en-el-yate-azor/"
    }
   ]
  },
@@ -4585,7 +4663,10 @@
     64,
     65,
     66,
-    67
+    67,
+    183,
+    184,
+    185
    ]
   },
   {
