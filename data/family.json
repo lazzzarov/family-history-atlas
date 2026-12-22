@@ -331,7 +331,7 @@
     "death": "1954-06-14",
     "birthplace": "Navalmoral de la Mata",
     "deathplace": "Madrid",
-    "notes": "Abogado, diputado liberal por Navalmoral de la Mata, director general de los Registros, subsecretario de la Presidencia (1917) y de Gobernación (1918), senador por León (1919-1920) y diputado por Badajoz en 1936. El aviso de boda de su hijo Diego, en 1931, lo identifica como el subsecretario.\nhttps://www.boe.es/datos/pdfs/BOE//1917/318/A00320-00320.pdf\nhttps://www.boe.es/datos/pdfs/BOE//1918/091/A00003-00003.pdf",
+    "notes": "Abogado, diputado liberal por Navalmoral de la Mata, director general de los Registros, subsecretario de la Presidencia (1917) y de Gobernación (1918), senador por León (1919-1920) y diputado por Badajoz en 1936. El aviso de boda de su hijo Diego, en 1931, lo identifica como el subsecretario.\nhttps://www.boe.es/datos/pdfs/BOE//1917/318/A00320-00320.pdf\nhttps://www.boe.es/datos/pdfs/BOE//1918/091/A00003-00003.pdf\nSin confirmar: según la Wikipedia en catalán, que cita el ABC del 29 de julio de 1938, huyó a Francia durante la Guerra Civil y se unió al bando nacional. Un consejo de guerra en San Sebastián lo condenó a muerte por rebelión en 1938, pena conmutada por 20 años de prisión. No se ha podido consultar el artículo original.\nhttps://ca.wikipedia.org/wiki/Jos%C3%A9_Rosado_Gil",
     "source": "Boda de Diego Rosado Mayoralgo, 4 septiembre 1931, recogida en Movimiento nobiliario · https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1931.pdf · Lugar, fallecimiento y escaños: https://ca.wikipedia.org/wiki/Jos%C3%A9_Rosado_Gil",
     "status": "verified",
     "generation": 5,
@@ -1466,6 +1466,14 @@
    "title": "Ascendido a alférez provisional de Infantería · identificación probable",
    "status": "probable",
    "url": "https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1938.pdf"
+  },
+  {
+   "year": 1938,
+   "person": 27,
+   "place": "",
+   "title": "Condenado en consejo de guerra en San Sebastián · sin confirmar",
+   "status": "possible",
+   "url": "https://ca.wikipedia.org/wiki/Jos%C3%A9_Rosado_Gil"
   },
   {
    "year": 1939,
