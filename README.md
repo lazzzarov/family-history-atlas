@@ -21,7 +21,7 @@ The hosted atlas uses the owner-only Sites login. Keep that audience unchanged. 
 
 ## Language and views
 
-Spanish is the default; the header button switches to English and remembers the choice on that device. English text in the code is the lookup key for the `ES` dictionary, with `ES_BIOS` and `ES_SOURCES` beside it. `node test.mjs` fails if a source, event, profile or labelled control lacks Spanish. **Close family** derives siblings and co-parents from shared links for display only. **Full tree** shows every visible profile, oldest generation first.
+Spanish is the default; the header button switches to English and remembers the choice on that device. English text in the code is the lookup key for the `ES` dictionary, with `ES_BIOS` and `ES_SOURCES` beside it. `node test.mjs` fails if a source, event, profile or labelled control lacks Spanish. **Close family** derives siblings and co-parents from shared links for display only. **Full tree** shows one family line at a time, oldest generation first, with older generations folded until opened from a card. **Whole family** shows every line. `tests/tree.py` checks this layout on the public build; it needs `CHROMIUM` set as for `tests/browser.py`.
 
 ## Maintenance
 
