@@ -283,7 +283,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Alistado en Moral de la Reina (Valladolid), reemplazo de 1923; nacido hacia 1902. Comparte los dos apellidos con Virgilio. Podrían ser hermanos, pero ningún documento nombra a sus padres. El apellido Docio ya estaba en Moral de la Reina en 1778: un bautismo nombra a Joaquín Docio, Gerónima Garrido y su hija Gertrudis. No se ha probado que sean antepasados.\nhttps://www.geneaordonez.es/datos/getperson.php?personID=I118352&tree=MiArbol\nEl pueblo se llamó oficialmente Moral de la Paz desde 1869 hasta noviembre de 1912, así que su partida de nacimiento puede figurar con ese nombre.\nhttps://www.boe.es/datos/pdfs/BOE/1912/335/A00586-00586.pdf",
+    "notes": "Alistado en Moral de la Reina (Valladolid), reemplazo de 1923; nacido hacia 1902. Comparte los dos apellidos con Virgilio. Podrían ser hermanos, pero ningún documento nombra a los padres de Evilasio. La familia dice que los de Virgilio se llamaban Andrés y Priscila. El apellido Docio ya estaba en Moral de la Reina en 1778: un bautismo nombra a Joaquín Docio, Gerónima Garrido y su hija Gertrudis. No se ha probado que sean antepasados.\nhttps://www.geneaordonez.es/datos/getperson.php?personID=I118352&tree=MiArbol\nEl pueblo se llamó oficialmente Moral de la Paz desde 1869 hasta noviembre de 1912, así que su partida de nacimiento puede figurar con ese nombre.\nhttps://www.boe.es/datos/pdfs/BOE/1912/335/A00586-00586.pdf",
     "source": "Gaceta, 30 octubre 1923 · https://www.boe.es/datos/pdfs/BOE/1923/303/A00409-00421.pdf",
     "status": "possible",
     "generation": 3,
@@ -1715,6 +1715,30 @@
     "source": "Árbol genealógico en línea, descendientes de Virgilio Docio Cantero, captura aportada por la familia",
     "status": "family",
     "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Andrés Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Padre de Virgilio. La familia recuerda su nombre; el apellido se deduce del primero de su hijo. Se desconoce su segundo apellido.",
+    "source": "Relato familiar · padres de Virgilio",
+    "status": "family",
+    "generation": 4,
+    "branch": "m"
+   },
+   {
+    "name": "Priscila Cantero",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Madre de Virgilio. La familia recuerda su nombre; el apellido se deduce del segundo de su hijo. Se desconoce su segundo apellido.",
+    "source": "Relato familiar · padres de Virgilio",
+    "status": "family",
+    "generation": 4,
     "branch": "m"
    }
   ],
@@ -3209,6 +3233,27 @@
     "type": "parent",
     "status": "family",
     "source": "Árbol genealógico en línea, descendientes de Virgilio Docio Cantero, captura aportada por la familia"
+   },
+   {
+    "a": 14,
+    "b": 143,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · padres de Virgilio"
+   },
+   {
+    "a": 14,
+    "b": 144,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar · padres de Virgilio"
+   },
+   {
+    "a": 143,
+    "b": 144,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar · padres de Virgilio"
    }
   ]
  },
@@ -3635,7 +3680,9 @@
     21,
     22,
     141,
-    142
+    142,
+    143,
+    144
    ]
   },
   {
