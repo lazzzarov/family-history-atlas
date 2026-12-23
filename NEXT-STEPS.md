@@ -7,6 +7,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] ¿Quién era el tío farmacéutico Leon, en Târgu Ocna?
 - [ ] ¿Joaquín Kremel es nombre artístico, o cambió de apellido? ¿De dónde viene el Bosch de Natalia?
 - [ ] ¿De dónde era José María Díez Posadas?
+- [ ] ¿Cuándo y dónde murieron José María Díez Posadas y María Montserrat Mestre Carretero? Hace falta para pedir los certificados de defunción. No aparecen en las búsquedas; probar el archivo de ABC
 - [ ] Nombre de pila y pueblo de la abuela Carretero. ¿Suena «Anacleto» o una carpintería en Medina?
 - [ ] ¿El padre de Dolores Durán era médico en Cáceres?
 
