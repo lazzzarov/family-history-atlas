@@ -3866,7 +3866,7 @@
     "branch": "m"
    },
    {
-    "name": "Alba (hija de Pilar)",
+    "name": "Alba Marrero Docio",
     "birth": "",
     "death": "",
     "birthplace": "",
@@ -3878,7 +3878,7 @@
     "branch": "m"
    },
    {
-    "name": "Teresa (hija de Pilar)",
+    "name": "Teresa Marrero Docio",
     "birth": "",
     "death": "",
     "birthplace": "",
@@ -3890,7 +3890,7 @@
     "branch": "m"
    },
    {
-    "name": "Hugo (hijo de María Dolores)",
+    "name": "Hugo Tárrega Docio",
     "birth": "",
     "death": "",
     "birthplace": "",
@@ -3983,6 +3983,66 @@
     "source": "Relato familiar",
     "status": "family",
     "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Elia Tárrega Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Lucas Díez Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Marga (esposa de Lucas)",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Enzo Díez",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
+    "branch": "m"
+   },
+   {
+    "name": "Aria Díez",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
     "branch": "m"
    }
   ],
@@ -7472,6 +7532,83 @@
     "type": "parent",
     "status": "family",
     "source": "Relato familiar"
+   },
+   {
+    "a": 322,
+    "b": 136,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 323,
+    "b": 136,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 325,
+    "b": 135,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 332,
+    "b": 19,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 333,
+    "b": 5,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 333,
+    "b": 6,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 333,
+    "b": 334,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 335,
+    "b": 333,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 335,
+    "b": 334,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 336,
+    "b": 333,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 336,
+    "b": 334,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
    }
   ]
  },
@@ -8090,7 +8227,8 @@
     328,
     329,
     330,
-    331
+    331,
+    332
    ]
   },
   {
@@ -8104,7 +8242,10 @@
     67,
     183,
     184,
-    185
+    185,
+    333,
+    335,
+    336
    ]
   },
   {
