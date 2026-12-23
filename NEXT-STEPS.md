@@ -42,7 +42,8 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Rebecca: buscar `Bercu` y `Bercovici` en Bârlad; padres Haim y Estera
 - [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
 - [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
-- [ ] ¿Es Leon Lessner, hermano de Elza, el farmacéutico de Târgu Ocna?
+- [ ] ¿Es Leon Lessner, hermano de Elza, el farmacéutico de Solca (1942) y de Târgu Ocna (1949)?
+- [ ] Lessner en los registros judíos de Bucovina de JewishGen: Solca, Suceava, Gura Humorului, Câmpulung y Rădăuți
 - [ ] Comunidad judía de Bârlad, 1869–1899: microfilm en los Archivos Centrales de la Historia del Pueblo Judío, Jerusalén (referencia I.206)
 - [ ] Libro de Corneliu Stoica, *Obștea evreilor din Târgu Ocna* (2019)
 

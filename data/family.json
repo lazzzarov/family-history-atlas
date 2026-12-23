@@ -3319,8 +3319,8 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Sin confirmar. Geni lo da como hijo de Avram y Clara Lessner y hermano de Elza.\nPista: podría ser el tío farmacéutico Leon, de Târgu Ocna. Falta un documento que lo una a esta familia.",
-    "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187",
+    "notes": "Sin confirmar. Geni lo da como hijo de Avram y Clara Lessner y hermano de Elza.\nPista: hubo un farmacéutico judío llamado Leon Lessner en Solca, distrito de Suceava. En marzo de 1942 su farmacia figura entre las que el Estado declaró vacantes tras quitárselas a sus dueños judíos.\nUn libro de memoria de los judíos de Bucovina nombra al farmacéutico Leo Lessner entre los supervivientes de Solca.\nEn 1949 aparece un Leon Lesner en Târgu Ocna, en la nacionalización de las farmacias. Podría ser el mismo hombre.\nFalta un documento que una al farmacéutico con esta familia.",
+    "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187\nHistoria de los judíos de Bucovina, Solca · https://www.jewishgen.org/yizkor/Bukowinabook/buk2_108a.html",
     "status": "possible",
     "generation": 3,
     "branch": "p"
@@ -7278,6 +7278,30 @@
      "g1942b-1.webp",
      898,
      434
+    ]
+   ]
+  },
+  {
+   "id": "g1942l",
+   "kind": "gazette",
+   "year": 1942,
+   "people": [
+    276
+   ],
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Monitorul_Oficial_al_Rom%C3%A2niei._Partea_1_1942-03-09,_nr._058.pdf",
+   "title": [
+    "Farmacia quitada a un Leon Lessner, Solca (sin confirmar)",
+    "Pharmacy taken from a Leon Lessner, Solca (unconfirmed)"
+   ],
+   "text": [
+    "«Solca, fosta farm. evr. Lessner Leon»: antigua farmacia judía de Leon Lessner. No está probado que sea el hermano de Elza.",
+    "“Solca, fosta farm. evr. Lessner Leon”: former Jewish pharmacy of Leon Lessner. It is not proven that he was Elza’s brother."
+   ],
+   "images": [
+    [
+     "g1942l-1.webp",
+     720,
+     450
     ]
    ]
   },

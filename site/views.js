@@ -193,7 +193,7 @@ let part='story'
 const story=i=>{const bio=i===0?'':lang==='es'&&people[i][4]?ES_BIOS[i]:people[i][4];return [bio,who(i).notes].filter(Boolean).join('\n').replace(/https?:\/\/\S+/g,'').replace(/\n{2,}/g,'\n').trim()}
 function sourcesOf(i){const s=who(i).source||'',out=[],add=(t,u)=>{if(!out.some(o=>o[0]===t&&o[1]===u))out.push([t,u])}
  if(/^[A-Za-z]{1,20}$/.test(s))for(const k of s){if(sources[k])add(src(k)[0],sources[k][3]||'')}
- else for(const t of s.split(' · ')){const u=t.match(/https?:\/\/\S+/)?.[0];if(u){const last=out.at(-1);if(last&&!last[1])last[1]=u;else add(new URL(u).host.replace('www.',''),u)}else if(t.trim())add(t.trim(),'')}
+ else for(const t of s.split(/ · |\n/)){const u=t.match(/https?:\/\/\S+/)?.[0];if(u){const last=out.at(-1);if(last&&!last[1])last[1]=u;else add(new URL(u).host.replace('www.',''),u)}else if(t.trim())add(t.trim(),'')}
  for(const k of people[i][3]||'')if(sources[k]&&!out.some(o=>o[1]===sources[k][3]))add(src(k)[0],sources[k][3]||'')
  for(const u of (who(i).notes.match(/https?:\/\/\S+/g)||[]))if(!out.some(o=>o[1]===u))add(new URL(u).host.replace('www.',''),u)
  return out}
