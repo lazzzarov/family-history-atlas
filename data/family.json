@@ -127,7 +127,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Se casó con Alberto Baeza Flores en Bayamo, Cuba, en marzo de 1942. No se han encontrado sus padres.\nEra de Bayamo, según escribió su marido en 1954.",
+    "notes": "Se casó con Alberto Baeza Flores en Bayamo, Cuba, en marzo de 1942. Hija de Gumersindo Pacheco y Narcisa Reyes, según la familia. Los dos apellidos coinciden.\nEra de Bayamo, según escribió su marido en 1954.",
     "source": "EI",
     "status": "family",
     "generation": 3,
@@ -3324,6 +3324,30 @@
     "status": "possible",
     "generation": 3,
     "branch": "p"
+   },
+   {
+    "name": "Gumersindo Pacheco",
+    "birth": "",
+    "death": "",
+    "birthplace": "Bayamo",
+    "deathplace": "",
+    "notes": "Abuelo materno de Elsa Baeza, nacido en Bayamo (Cuba), según la familia. No es el escritor Gumersindo «Sindo» Pacheco, nacido en Cabaiguán en 1956.",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 4,
+    "branch": "p"
+   },
+   {
+    "name": "Narcisa Reyes",
+    "birth": "",
+    "death": "",
+    "birthplace": "Bayamo",
+    "deathplace": "",
+    "notes": "Abuela materna de Elsa Baeza, nacida en Bayamo (Cuba), según la familia.",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 4,
+    "branch": "p"
    }
   ],
   "edges": [
@@ -6252,6 +6276,27 @@
     "type": "sibling",
     "status": "possible",
     "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187"
+   },
+   {
+    "a": 10,
+    "b": 277,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 10,
+    "b": 278,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 277,
+    "b": 278,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
    }
   ]
  },
@@ -6799,7 +6844,9 @@
     269,
     270,
     271,
-    272
+    272,
+    277,
+    278
    ]
   },
   {

@@ -36,7 +36,8 @@ This repository is public. For living relatives, record names and relationships 
 - Andrés Baeza as a son of Francisco Baeza Rodríguez is only possible. The printed marriage date of 1780 clashes with a birth about 1768.
 - Manuel Riesco de la Vega was one man with three wives, and is probably an ancestor twice.
 - Pedro Flores de Cienfuegos, born 1722, would have married at 82. Either a date is wrong or two men have been merged.
-- Not found: Elsa Pacheco Reyes's parents in Bayamo, and the first Baeza in Chile.
+- Elsa Pacheco Reyes's parents were Gumersindo Pacheco and Narcisa Reyes, both born in Bayamo (family memory; no document yet). The town burned in 1869, so earlier records are mostly lost.
+- Not found: the first Baeza in Chile.
 - Natalia Bosch Baeza is confirmed by a published biography of Elsa Baeza. The family and that biography both name Joaquín Kremel as the father. The surnames differ: Kremel may be a stage name, or he changed his surname. This is still unconfirmed.
 
 ## Docio
@@ -77,3 +78,5 @@ This repository is public. For living relatives, record names and relationships 
 - Leon Lazarov owned a hardware shop in Romania called La Două Ciocane (At the Two Hammers). His name is on the shop sign in a family photo. The photo shows no town or date. A neighbouring sign ends in “LENDID”. Bârlad had a Hotel Splendid on its main street until the 1940 earthquake (Ziarul Obiectiv), so the shop was probably there, and the photo earlier than that.
 - Unconfirmed, from user-made trees that may copy each other: Rebecca's maiden name was Bercu or Bercovici, her parents were Haim and Estera of Bârlad, and Elza Lessner had a brother Leon.
 - The 1924–25 Romanian trade directory (Library of Congress, image 510) lists a “Lessner Avram” in timber in Neamț county. It was read from index text only. The village still has to be checked on the page.
+- The Târgu Ocna pharmacist: the 1949 pharmacy decree lists a “Leon Lesner, Tg.-Ocna”, and a March 1942 gazette lists the pharmacy taken from a Jewish owner called Leon Lessner, apparently in Solca, Bukovina. They may be two men, or one who moved. Both were read only through search summaries. Nothing links him to Avram and Clara yet.
+- The Bârlad Jewish community's records for 1869–1899 are on microfilm at the Central Archives for the History of the Jewish People in Jerusalem, from the Bucharest archive, reference I.206. This is the best place to look for Haim and Estera Bercu.

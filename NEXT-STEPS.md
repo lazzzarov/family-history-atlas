@@ -43,6 +43,8 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
 - [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
 - [ ] ¿Es Leon Lessner, hermano de Elza, el farmacéutico de Târgu Ocna?
+- [ ] Comunidad judía de Bârlad, 1869–1899: microfilm en los Archivos Centrales de la Historia del Pueblo Judío, Jerusalén (referencia I.206)
+- [ ] Libro de Corneliu Stoica, *Obștea evreilor din Târgu Ocna* (2019)
 
 **Geni** (cuenta)
 - [ ] Perfiles de Leon, Rebecca, Clara y Elza: apellido de nacimiento y fechas
@@ -82,7 +84,8 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 
 ## 8. Baeza y Pacheco
 - [ ] Nacimiento de Alberto Baeza Flores, Santiago de Chile, 11 de enero de 1914
-- [ ] Boda en Bayamo, marzo de 1942, o cualquier certificado de Elsa Pacheco Reyes: daría a sus padres
+- [ ] Registro Civil de Bayamo: nacimiento de Elsa Pacheco Reyes y su boda de marzo de 1942. El de nacimiento suele dar también los nombres de los abuelos.
+- [ ] Gumersindo Pacheco y Narcisa Reyes: años de nacimiento, boda y segundos apellidos; parroquia del Santísimo Salvador de Bayamo
 - [ ] FamilySearch (cuenta): parroquias de Rancagua y Santiago
 - [ ] Guillermo de la Cuadra Gormaz, *Familias chilenas*, tomo I (1982)
 - [ ] Artículo sobre los Baeza-Torquemada en genealogia.cl
