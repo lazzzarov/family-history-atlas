@@ -42,6 +42,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Rebecca: buscar `Bercu` y `Bercovici` en Bârlad; padres Haim y Estera
 - [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
 - [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
+- [ ] Elza en Israel: preguntar año, ciudad y si se volvió a casar. Buscar `אלזה לזרוב`, `אלזה לסנר`, `אלזה לזרוב לסנר` en IGRA (inmigración y cambios de nombre), BillionGraves y la sociedad funeraria de Rehovot
 - [ ] ¿Vivieron los Lessner en Rehovot (Israel)? Preguntar a la familia por Avram, Leon, Berta y Natalia
 - [ ] Rehovot: pedir a la sociedad funeraria (jevrá kadishá) la ficha de Avraham Lesner, muerto el 19 de junio de 1972: esposa, hijos y lugar de nacimiento
   - Buscador de difuntos («חיפוש נפטרים») en https://kdr.org.il. Buscar `לסנר` y también `לסנער`. Oficina: Binyamin 28, Rehovot, teléfono +972 8 945 1041
