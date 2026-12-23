@@ -45,6 +45,12 @@ const row=[...document.querySelectorAll('.node')].map(e=>[e.offsetLeft,e.offsetT
 for(const [i,js] of mates)if(js.length===1&&mates.get(js[0]).length===1&&!links.some(e=>kind(e)==='parent'&&e[0]===i)){const p=at(i),q=at(js[0]);if(p&&q&&row.some(r=>r[1]===p[1]&&r[0]>Math.min(p[0],q[0])&&r[0]<Math.max(p[0],q[0])))out.push(people[i][0])}
 return out}''')
    assert not apart,(width,line,apart)
+   # Nobody stands between two children of the same couple, except whoever married them.
+   mixed=page.evaluate('''()=>{const v=branchView(people.map((_,i)=>i),links),s=new Set(v.shown),r=relations(v.shown,links.filter(e=>s.has(e[0])&&s.has(e[1]))),out=[]
+for(const row of arrange(v.shown,r).rows.slice(-2)){const at=new Map();row.forEach((i,k)=>{const f=r.parents.get(i);if(f.length===2){const n=f.join();at.set(n,[...at.get(n)||[],k])}})
+ for(const [n,ks] of at)for(let k=ks[0];k<ks.at(-1);k++)if(!ks.includes(k)&&!r.partners.get(row[k]).some(j=>r.parents.get(j).join()===n))out.push(plain(row[k]))}
+return out}''')
+   assert not mixed,(width,line,mixed)
    opened,clash=page.evaluate(LAYOUT)
    assert opened>=closed and not clash,(width,line,'open')
    if line<0: assert opened==total,'Some people cannot be reached'

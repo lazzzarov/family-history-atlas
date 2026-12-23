@@ -378,6 +378,79 @@ function branchView(ids,edges){
  treeState.home=line<0||lineOf(focusId)===line?focusId:inside.filter(i=>lineOf(i)===line).reduce((x,i)=>gen(i)<gen(x)?i:x)
  return {line,shown:inside.filter(i=>shown.has(i)),toggles,more:reachable.size>base.length}
 }
+// Reorders each row by where the parents stand, keeping brothers and sisters together and couples side by side.
+// Tries this for every row, from the youngest up, and keeps the version with the fewest crossed lines.
+function tangle(rows,r,old,from=0,to=rows.length){
+ const at=new Map();rows.forEach((v,j)=>v.forEach((i,k)=>at.set(i,[j,k])))
+ return rows.map((v,j)=>{
+  if(j<from||j>to)return old[j]
+  let cost=0
+  const lines=[]
+  for(const i of v){
+   const ps=r.parents.get(i).filter(p=>at.get(p)[0]===j-1).map(p=>at.get(p)[1])
+   if(ps.length===2&&Math.abs(ps[0]-ps[1])===1)lines.push([(ps[0]+ps[1])/2,at.get(i)[1]]);else for(const p of ps)lines.push([p,at.get(i)[1]])
+   for(const q of r.partners.get(i))if(at.get(q)[0]===j&&at.get(q)[1]>at.get(i)[1])cost+=3*(at.get(q)[1]-at.get(i)[1]-1)
+  }
+  for(let a=0;a<lines.length;a++)for(let b=0;b<a;b++)if((lines[a][0]-lines[b][0])*(lines[a][1]-lines[b][1])<0)cost++
+  return cost
+ })
+}
+function untangle(rows,r){
+ let pairs=0
+ const sort=(v,above,below=[],flip=-1)=>{
+  const now=new Map(v.map((i,k)=>[i,k])),spot=new Map(above.map((i,k)=>[i,k])),here=(m,i)=>m.get(i).filter(j=>now.has(j)),mean=w=>w.reduce((a,b)=>a+b,0)/w.length
+  const pull=i=>{const w=r.parents.get(i).filter(p=>spot.has(p)).map(p=>spot.get(p));return w.length?mean(w):null}
+  // Whoever married in stands beside their partner; everybody else belongs to a group of siblings.
+  const guest=new Map(),kids=(a,b)=>r.children.get(a).filter(c=>r.children.get(b).includes(c)).length
+  for(const i of v)if(!r.parents.get(i).length&&!here(r.siblings,i).length){const host=here(r.partners,i).filter(j=>!guest.has(j)).sort((a,b)=>r.parents.get(b).length-r.parents.get(a).length||now.get(a)-now.get(b))[0];if(host!=null&&![...guest.values()].includes(i))guest.set(i,host)}
+  const team=new Map(),teams=[]
+  for(const i of v)if(!guest.has(i)&&!team.has(i)){const t=[...reach([i],j=>here(r.siblings,j))].filter(j=>!guest.has(j));teams.push(t);for(const j of t)team.set(j,t)}
+  const key=t=>{const w=t.map(pull).filter(k=>k!=null);if(w.length)return mean(w);const cs=t.flatMap(i=>r.children.get(i)).map(c=>below.indexOf(c)).filter(k=>k>=0);return cs.length?mean(cs)*above.length/below.length:mean(t.map(i=>now.get(i)))*above.length/v.length}
+  const order=t=>t.sort((a,b)=>(pull(a)??0)-(pull(b)??0)||now.get(a)-now.get(b))
+  teams.forEach(order)
+  // Two families joined by a marriage become neighbours, with the couple where they meet.
+  const ends=new Map(teams.map(t=>[t,[null,null]])),chain=new Map(teams.map(t=>[t,[t]]))
+  for(const i of [...v].sort((a,b)=>r.children.get(b).length-r.children.get(a).length))if(team.has(i))for(const j of here(r.partners,i)){
+   if(!team.has(j)||chain.get(team.get(i))===chain.get(team.get(j)))continue
+   let [a,b]=[i,j].sort((m,n)=>key(team.get(m))-key(team.get(n))),A=chain.get(team.get(a)),B=chain.get(team.get(b))
+   const free=(c,m,end)=>c.at(end?-1:0)===team.get(m)&&ends.get(team.get(m))[end]==null&&(ends.get(team.get(m))[1-end]!==m||team.get(m).length===1)
+   if(!free(A,a,1)||!free(B,b,0)){[a,b,A,B]=[b,a,B,A];if(!free(A,a,1)||!free(B,b,0))continue}
+   ends.get(team.get(a))[1]=a;ends.get(team.get(b))[0]=b
+   const c=[...A,...B];for(const t of c)chain.set(t,c)
+  }
+  const out=[]
+  // Neighbouring families swap places whenever that uncrosses more lines than it crosses.
+  const blocks=[...new Set(chain.values())].sort((a,b)=>mean(a.map(key))-mean(b.map(key))),pulls=new Map(blocks.map(c=>[c,c.flat().map(pull).filter(k=>k!=null)]))
+  const over=(a,b)=>pulls.get(a).reduce((n,p)=>n+pulls.get(b).filter(q=>q<p).length,0)
+  for(let n=blocks.length;n--;)for(let k=1;k<blocks.length;k++)if(over(blocks[k-1],blocks[k])>over(blocks[k],blocks[k-1]))[blocks[k-1],blocks[k]]=[blocks[k],blocks[k-1]]
+  let seen=0;const place=c=>{const from=out.length;for(const t of c){
+   const [first,last]=ends.get(t),body=t.filter(i=>i!==first&&i!==last)
+   for(const i of [...new Set([first,...body,last])]){
+    if(i==null)continue
+    const g=[...guest].filter(e=>e[1]===i).map(e=>e[0]).sort((a,b)=>kids(b,i)-kids(a,i)||now.get(a)-now.get(b)),left=[],right=[]
+    g.forEach((j,k)=>(i===first&&i!==last?right:i===last&&i!==first?left:k%2?left:right).push(j))
+    out.push(...left.reverse(),i,...right)
+   }
+  }
+  // A married pair of families can also stand the other way round.
+  if(c.length>1&&seen++===flip)out.push(...out.splice(from).reverse())}
+  blocks.forEach(place);pairs=seen
+  return out
+ }
+ const sum=w=>w.reduce((a,b)=>a+b,0),memo=rows.join('|')
+ if(untangle.memo===memo)return untangle.rows
+ let top=rows,score=tangle(rows,r)
+ for(let turn=0,was=-1;turn<4&&was!==sum(score);turn++){
+  was=sum(score)
+  for(let s=rows.length-1;s>0;s--)for(const end of [s+1,rows.length])for(let flip=-1,n=0;flip<n;flip++){
+   const v=[...top];v[s]=sort(v[s],v[s-1],v[s+1],flip);n=pairs
+   for(let j=s+1;j<end;j++)v[j]=sort(v[j],v[j-1],v[j+1])
+   const next=tangle(v,r,score,s,end);if(sum(next)<sum(score)){score=next;top=v}
+  }
+ }
+ untangle.memo=memo;untangle.rows=top
+ return top
+}
 // Orders each row so couples touch and ancestors stay above their own child, then centres families.
 function arrange(ids,r){
  const levels=[...new Set(ids.map(i=>people[i][1]))].sort((a,b)=>b-a),row=new Map(levels.map(g=>[g,[]])),seen=new Set()
@@ -398,7 +471,7 @@ function arrange(ids,r){
   if(near!=null){seen.add(i);line.splice(near+1,0,i)}else{put([i]);put(others(i));put(sibs(i))}
   up(i)
  }
- const rows=levels.map(g=>row.get(g)),x=new Map()
+ const rows=untangle(levels.map(g=>row.get(g)),r),x=new Map()
  // Relatives sit close together; strangers, and above all different family lines, get more air.
  const air=(a,b)=>r.partners.get(a).includes(b)||r.siblings.get(a).includes(b)?0:lineOf(a)===lineOf(b)?40:240
  const offset=new Map(rows.map(v=>{let at=0;return [v,v.map((i,k)=>k?at+=SLOT+air(v[k-1],i):0)]}))
@@ -408,7 +481,8 @@ function arrange(ids,r){
   const ps=r.parents.get(i),cs=r.children.get(i),w=[]
   if(ps.length){
    const kin=v.filter(j=>r.parents.get(j).length===ps.length&&r.parents.get(j).every(p=>ps.includes(p)))
-   w.push(mean(ps)+x.get(i)-mean(kin))
+   // Measured on the packed row, so that a family cannot stretch apart round after round
+   const o=offset.get(v);w.push(mean(ps)+o[v.indexOf(i)]-kin.reduce((t,j)=>t+o[v.indexOf(j)],0)/kin.length)
   }
   if(cs.length){
    const mate=r.partners.get(i).filter(j=>r.children.get(j).some(c=>cs.includes(c))&&Math.abs(v.indexOf(j)-v.indexOf(i))===1)
@@ -422,7 +496,8 @@ function arrange(ids,r){
    let t=want[k],weight=1
    if(t==null){
     weight=.05
-    const near=want.map((w,j)=>w==null?null:j).filter(j=>j!=null).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k))[0]
+    const kin=j=>r.siblings.get(i).includes(v[j])||r.partners.get(i).includes(v[j])
+    const near=want.map((w,j)=>w==null?null:j).filter(j=>j!=null).sort((a,b)=>kin(b)-kin(a)||Math.abs(a-k)-Math.abs(b-k))[0]
     t=near==null?x.get(i):want[near]+o[k]-o[near]
    }
    // Least-squares placement that keeps the order and the spacing.
