@@ -499,7 +499,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Tenía una pequeña fábrica de madera, según contó su nieto Valerio. Acogió a Valerio y a su madre tras la muerte del padre, hacia 1942. Su nombre procede de un árbol de Geni, que editan los usuarios; falta un documento que lo confirme.\nSin confirmar: el anuario comercial de Rumanía de 1924–25 cita a un «Lessner Avram» en la provincia de Neamț, con un almacén de madera de construcción y una explotación forestal. Coinciden el nombre y el oficio, pero nada prueba que sea él.\nTumba en duda: un Avraham Lesner, hijo de Shlomo (Salomón), fue enterrado el 19 de junio de 1972 en Rehovot (Israel). La sociedad funeraria le da 64 años; dos copias de la lápida, 94 y 98. Con 64 habría nacido hacia 1908 y no podría ser el padre de Elza. Falta leer la edad en la lápida.\nEl mismo registro nombra a Avraham y Clara como padres de Leon Lesner, muerto en 1986. Eso encaja con esta familia, pero no prueba que ese Avraham sea el enterrado en 1972.",
+    "notes": "Tenía una pequeña fábrica de madera, según contó su nieto Valerio. Acogió a Valerio y a su madre tras la muerte del padre, hacia 1942. Su nombre procede de un árbol de Geni, que editan los usuarios; falta un documento que lo confirme.\nSin confirmar: el anuario comercial de Rumanía de 1924–25 cita a un «Lessner Avram» en la provincia de Neamț, con un almacén de madera de construcción y una explotación forestal. Coinciden el nombre y el oficio, pero nada prueba que sea él.\nPosible tumba: un Avraham Lesner, hijo de Shlomo (Salomón), fue enterrado el 19 de junio de 1972 en Rehovot (Israel). Dos copias de la lápida le dan 94 y 98 años; el registro funerario, 64. Con 94 habría nacido hacia 1878 y encajaría. Con 64 sería demasiado joven para ser el padre de Leon, nacido hacia 1915. Falta leer la lápida.\nEl mismo registro nombra a Avraham y Clara como padres de Leon, muerto en 1986. También hay una Berta (nacida hacia 1916) y una Natalia (hacia 1921), hijas de un Avraham. Podrían ser hermanas de Elza o esposas de algún Lesner.",
     "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/ · Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia · Anuario comercial de Rumanía 1924–25, Neamț · https://www.loc.gov/resource/gdclccn.ca28001063_1924_1925/?sp=510\nJewishGen, tumba de Avraham Lesner en Rehovot · https://www.jewishgen.org/search/jowbr-record.php?rec=J_ISRAEL_0017624\nRegistro de Rehovot · https://kdr.org.il/deceased/",
     "status": "probable",
     "generation": 4,
@@ -3315,11 +3315,11 @@
    },
    {
     "name": "Leon Lessner",
-    "birth": "",
+    "birth": "1915",
     "death": "1986",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Hermano de Elza, muy probablemente. Geni lo da como hijo de Avram y Clara Lessner.\nLa sociedad funeraria de Rehovot (Israel) registra a un «לסנר ליאון», Leon Lesner, hijo de Avraham y Clara. Son los mismos padres que da Geni. Un índice de JewishGen fecha su muerte el 16 de diciembre de 1986.\nLa familia recuerda que Elza también se fue a Israel.\nPosible registro: un Leon Lessner nacido en 1915, de Piatra Neamț, en una lista de trabajos forzados. No indica los padres.\nNo es el farmacéutico Leon Lessner de Solca, que era hijo de Mechel y Toni.",
+    "notes": "Hermano de Elza, muy probablemente. Geni lo da como hijo de Avram y Clara Lessner.\nEl registro funerario de Rehovot (Israel) dice lo mismo: Leon Lesner, hijo de Avraham y Clara, enterrado el 16 de diciembre de 1986 con 71 años. Nació, por tanto, hacia 1915.\nUna lista de trabajos forzados de la guerra cita a un Leon Lessner nacido en 1915, de Piatra Neamț. Coinciden el nombre y el año.\nLa familia recuerda que Elza también se fue a Israel.\nNo es el farmacéutico Leon Lessner de Solca, que era hijo de Mechel y Toni.",
     "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187\nJewishGen, tumba de Leon Lesner en Rehovot · https://www.jewishgen.org/search/jowbr-record.php?rec=J_ISRAEL_0025840\nJewishGen, lista de reclamaciones de Rumanía (JG0135)\nSociedad funeraria de Rehovot, registro de difuntos · https://kdr.org.il/deceased/",
     "status": "probable",
     "generation": 3,
@@ -3347,6 +3347,18 @@
     "source": "Relato familiar",
     "status": "family",
     "generation": 4,
+    "branch": "p"
+   },
+   {
+    "name": "Silvio Lessner",
+    "birth": "",
+    "death": "2020",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Sin confirmar. El registro funerario de Rehovot (Israel) lo da como hijo de Leon y Beca. Fue enterrado el 18 de diciembre de 2020 con 72 años, así que nació hacia 1948. Sería primo hermano de Valerio, si su padre es este Leon.",
+    "source": "Sociedad funeraria de Rehovot, registro de difuntos · https://kdr.org.il/deceased/",
+    "status": "possible",
+    "generation": 2,
     "branch": "p"
    }
   ],
@@ -6297,6 +6309,13 @@
     "type": "spouse",
     "status": "family",
     "source": "Relato familiar"
+   },
+   {
+    "a": 279,
+    "b": 276,
+    "type": "parent",
+    "status": "possible",
+    "source": "Sociedad funeraria de Rehovot, registro de difuntos · https://kdr.org.il/deceased/"
    }
   ]
  },
@@ -6741,7 +6760,8 @@
     8,
     41,
     95,
-    276
+    276,
+    279
    ]
   },
   {
