@@ -3744,6 +3744,246 @@
     "status": "probable",
     "generation": 14,
     "branch": "p"
+   },
+   {
+    "name": "Iulia Bancila",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "p"
+   },
+   {
+    "name": "Enzo Lazarov",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
+    "branch": "p"
+   },
+   {
+    "name": "Hugo Lazarov",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
+    "branch": "p"
+   },
+   {
+    "name": "Gabriela (esposa de Sergio)",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "p"
+   },
+   {
+    "name": "Zoe Lazarov",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
+    "branch": "p"
+   },
+   {
+    "name": "Enno Krey",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "p"
+   },
+   {
+    "name": "Susana (esposa de Luis)",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 2,
+    "branch": "m"
+   },
+   {
+    "name": "Sofía Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Sandara Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Claudia Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Alba (hija de Pilar)",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Teresa (hija de Pilar)",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Hugo (hijo de María Dolores)",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Mar Rodríguez-Acosta Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Andrés Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Jaime Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Carlota Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Irene Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Marta Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
+   },
+   {
+    "name": "Ana Docio",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "m"
    }
   ],
   "edges": [
@@ -7057,6 +7297,181 @@
     "type": "spouse",
     "status": "probable",
     "source": "Genealogía de Chile, familia Larraín · https://www.genealog.cl/Chile/L/Larrain/"
+   },
+   {
+    "a": 49,
+    "b": 312,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 313,
+    "b": 49,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 313,
+    "b": 312,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 314,
+    "b": 49,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 314,
+    "b": 312,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 48,
+    "b": 315,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 316,
+    "b": 48,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 316,
+    "b": 315,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 51,
+    "b": 317,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 15,
+    "b": 318,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 319,
+    "b": 15,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 319,
+    "b": 318,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 320,
+    "b": 15,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 320,
+    "b": 318,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 321,
+    "b": 16,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 322,
+    "b": 20,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 323,
+    "b": 20,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 324,
+    "b": 19,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 325,
+    "b": 18,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 326,
+    "b": 17,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 327,
+    "b": 17,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 328,
+    "b": 17,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 329,
+    "b": 21,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 330,
+    "b": 21,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 331,
+    "b": 21,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
    }
   ]
  },
@@ -7508,7 +7923,10 @@
     294,
     295,
     296,
-    297
+    297,
+    313,
+    314,
+    316
    ]
   },
   {
@@ -7659,7 +8077,20 @@
     141,
     142,
     143,
-    144
+    144,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331
    ]
   },
   {
