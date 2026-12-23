@@ -205,7 +205,7 @@ function panel(i,arrive){
   sources:()=>sourcesOf(i).map(([t,u])=>/^https?:/.test(u)?'<a class="src" target="_blank" rel="noopener noreferrer" href="'+attr(u)+'">'+esc(t)+' ↗</a>':'<p>'+esc(t)+'</p>').join('')||'<p>'+L('Relato familiar.','Family memory.')+'</p>'}[part]()
  box.style.setProperty('--c',col(i));box.setAttribute('aria-label',plain(i))
  box.innerHTML='<button id="shut" aria-label="'+L('Cerrar','Close')+'">×</button><div class="who-is">'+badge(i)+'<div><h2>'+name(i)+'</h2><small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></div></div><div class="acts">'+(routes[i]&&i?'<button data-do="walk">'+L('Recorrer el camino','Walk the path')+'</button>':'')+(up[i].length?'<button data-do="fan">'+(i===root&&root?L('Volver al inicio','Back to the start'):L('Su abanico','Their fan'))+'</button>':'')+'<button data-do="tree">'+L('Ver en el árbol','Show in tree')+'</button></div><div class="tabs" role="tablist">'+[['story',L('Historia','Story')],['family',L('Familia','Family')],['sources',L('Fuentes','Sources')]].map(([k,t])=>'<button role="tab" data-part="'+k+'" aria-selected="'+(k===part)+'">'+t+'</button>').join('')+'</div><div id="facts">'+body+'</div>'
- box.classList.add('open')
+ box.classList.add('open');if(arrive)box.scrollTop=0
  if(!opened)move(box,small()?{y:['105%','0%'],x:'0%'}:{x:['105%','0%'],y:'0%'},{type:'spring',stiffness:260,damping:30})
  if(arrive&&!still)move('#sheet .who-is,#sheet .acts,#sheet .tabs,#facts>*',{opacity:[0,1],y:[16,0]},{duration:.4,delay:M.stagger(.045,{startDelay:opened?0:.12})})}
 function shut(){if(!$('sheet').classList.contains('open'))return;chosen=-1;light();const done=()=>{if(chosen<0)$('sheet').classList.remove('open')};move($('sheet'),small()?{y:'105%'}:{x:'105%'},{duration:.25}).then(done)}

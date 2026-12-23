@@ -89,5 +89,14 @@ return out}''')
  assert page.locator('.node.own').count()==page.evaluate('lines[2].people.length')
  page.reload()
  assert page.locator('.filming').count()==0
+ # A long story stays inside the window and scrolls to its end.
+ page.evaluate("open(people.findIndex((_,i)=>plain(i)==='Leon Lazarov'),true)")
+ page.wait_for_timeout(1500)
+ box=page.locator('#sheet').bounding_box()
+ assert box['y']>=0 and box['y']+box['height']<=850,('panel off screen',box)
+ page.mouse.move(box['x']+200,box['y']+box['height']-120)
+ page.mouse.wheel(0,5000)
+ page.wait_for_timeout(500)
+ assert page.evaluate("$('sheet').scrollTop>0&&$('facts').getBoundingClientRect().bottom<=innerHeight"),'story cut off'
  browser.close()
 print('Fan, path and branch tree: nobody missing, no overlaps, folding, selection and timeline years passed')
