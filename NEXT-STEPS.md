@@ -43,6 +43,9 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
 - [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
 - [ ] Leer la edad en la lápida de Avraham Lesner (64, 94 o 98): https://billiongraves.com/grave/אברהם-לסנר/20460010
+- [ ] Tumba de Ghizela Weintraub, muerta hacia marzo de 1983, en Holon: nombre del padre (¿Haim?)
+- [ ] Tumba de Wilhelm Braunstein, muerto el 26 de marzo de 2008, en Yarkon: nombre del padre
+- [ ] Preguntar en Geni a quien subió las fotos: reverso del retrato de boda de Avram y Elza y de la foto de grupo con Leon, y permiso para publicarlas
 - [ ] Elza en Israel: preguntar año, ciudad y si se volvió a casar. Buscar `אלזה לזרוב`, `אלזה לסנר`, `אלזה לזרוב לסנר` en IGRA (inmigración y cambios de nombre), BillionGraves y la sociedad funeraria de Rehovot
 - [ ] ¿Vivieron los Lessner en Rehovot (Israel)? Preguntar a la familia por Avram, Leon, Berta y Natalia
 - [ ] Rehovot: pedir a la sociedad funeraria (jevrá kadishá) la ficha de Avraham Lesner, muerto el 19 de junio de 1972: esposa, hijos y lugar de nacimiento
