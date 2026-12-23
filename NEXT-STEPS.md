@@ -42,8 +42,11 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Rebecca: buscar `Bercu` y `Bercovici` en Bârlad; padres Haim y Estera
 - [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
 - [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
-- [ ] ¿Es Leon Lessner, hermano de Elza, el farmacéutico de Solca (1942) y de Târgu Ocna (1949)?
-- [ ] Lessner en los registros judíos de Bucovina de JewishGen: Solca, Suceava, Gura Humorului, Câmpulung y Rădăuți
+- [ ] ¿Vivieron los Lessner en Rehovot (Israel)? Preguntar a la familia por Avram, Leon, Berta y Natalia
+- [ ] Rehovot: pedir a la sociedad funeraria (jevrá kadishá) la ficha de Avraham Lesner, muerto el 19 de junio de 1972: esposa, hijos y lugar de nacimiento
+- [ ] IGRA, con sesión iniciada: Lessner / Lesner (1.137 resultados) y Lazarov (148)
+- [ ] Nacimiento de Leon Lessner en Piatra Neamț, 1915: daría a los padres
+- [ ] Samuel Lazarov, ingeniero, nacido en 1901: acta de nacimiento y boda de 1935 con Angela Nacht en Bucarest
 - [ ] Comunidad judía de Bârlad, 1869–1899: microfilm en los Archivos Centrales de la Historia del Pueblo Judío, Jerusalén (referencia I.206)
 - [ ] Libro de Corneliu Stoica, *Obștea evreilor din Târgu Ocna* (2019)
 
