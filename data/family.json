@@ -627,12 +627,12 @@
    },
    {
     "name": "Joaquín Kremel",
-    "birth": "",
+    "birth": "1947-11-12",
     "death": "",
-    "birthplace": "",
+    "birthplace": "Montgat",
     "deathplace": "",
-    "notes": "Actor. Es el padre de Natalia Bosch Baeza, según la familia. Los apellidos no coinciden: Kremel podría ser su nombre artístico, o quizá cambió de apellido. Falta confirmarlo.",
-    "source": "Relato familiar",
+    "notes": "Actor. Su nombre de nacimiento es Joaquim Bosch Kremel: Bosch es su primer apellido y Kremel el segundo. Por eso su hija se llama Natalia Bosch Baeza.\nHijo de padre austriaco, según Wikipedia. Se casó con Elsa Baeza en 1976 y después se divorciaron.\nDebutó en el teatro en 1972. Trabajó en las series «Los ladrones van a la oficina», «Hostal Royal Manzanares» y «Bandolera».",
+    "source": "Relato familiar · Wikipedia, Joaquín Kremel · https://es.wikipedia.org/wiki/Joaqu%C3%ADn_Kremel",
     "status": "family",
     "generation": 2,
     "branch": "p"
@@ -4044,6 +4044,42 @@
     "status": "family",
     "generation": 0,
     "branch": "m"
+   },
+   {
+    "name": "Alfredo Llorente",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 1,
+    "branch": "p"
+   },
+   {
+    "name": "Quim Llorente Bosch",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
+    "branch": "p"
+   },
+   {
+    "name": "Edward Llorente Bosch",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 0,
+    "branch": "p"
    }
   ],
   "edges": [
@@ -7609,6 +7645,41 @@
     "type": "parent",
     "status": "family",
     "source": "Relato familiar"
+   },
+   {
+    "a": 54,
+    "b": 337,
+    "type": "spouse",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 338,
+    "b": 54,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 338,
+    "b": 337,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 339,
+    "b": 54,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 339,
+    "b": 337,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
    }
   ]
  },
@@ -8194,7 +8265,9 @@
     308,
     309,
     310,
-    311
+    311,
+    338,
+    339
    ]
   },
   {
