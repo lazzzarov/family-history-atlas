@@ -71,7 +71,8 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 **Archivos**
 - [ ] Acta de boda de Avram Lazarov y Elza Lessner: primero Bârlad, después Piatra Neamț y Târgu Ocna
 - [ ] Acta de nacimiento de Valerio Lazarov, 1935
-- [ ] CSIER de Bucarest: tabla de la comunidad de Bârlad de 1906
+- [ ] CSIER de Bucarest: tabla de la comunidad de Bârlad de 1906 (fondo VI, expediente 498)
+- [ ] Registros civiles de Bârlad de 1901 a 1918, digitalizados: https://genealogica.ro/localitati/161801-barlad?activeTab=externe. Nacimientos con padre Lazarov, boda de Leon y Rebecca, muerte de Estera hacia 1918
 - [ ] Farmacéutico Leon Lesner, Târgu Ocna: Decreto 134/1949 y sus actas; anexo VIII de la Ley 119/1948
 - [ ] Libro de Álvaro Santamarina, *Valerio Lazarov: una biografía con zoom* (2005, ISBN 978-84-96280-20-5)
 
@@ -84,6 +85,9 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 ## 6. Díez Mestre
 - [ ] Acta literal de nacimiento de Demetrio Mestre, Medina del Campo, 9 de abril de 1894: da los abuelos
 - [ ] *El Medinense*, 1891
+- [ ] Bautismo de Demetrio Mestre, 1894: buscador del Archivo Diocesano de Valladolid, http://www.archivogeneraldiocesano-va.com/ArchivoBusqueda.web
+- [ ] Certificado literal de defunción de Demetrio Mestre, Madrid, 21 de febrero de 1971
+- [ ] Expediente de hijo predilecto de Medina del Campo, 1941
 
 ## 7. Rosado y Mayoralgo
 - [ ] Boda Rosado–Durán, Cáceres, 1924
@@ -97,6 +101,9 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Nacimiento de Alberto Baeza Flores, Santiago de Chile, 11 de enero de 1914
 - [ ] Registro Civil de Bayamo: nacimiento de Elsa Pacheco Reyes y su boda de marzo de 1942. El de nacimiento suele dar también los nombres de los abuelos.
 - [ ] Gumersindo Pacheco y Narcisa Reyes: años de nacimiento, boda y segundos apellidos; parroquia del Santísimo Salvador de Bayamo
+- [ ] Ceánuri: bautismo de Juan de Ortúzar, 1627, y boda de sus padres (archivo diocesano de Bizkaia)
+- [ ] Aranaz: contrato del 27 de enero de 1545 y testamento de 1554 (Archivo General de Navarra, notarías de Santesteban)
+- [ ] Lista del Ejército Libertador de Cuba, 1901: buscar «Pacheco, Gumersindo» en https://ufdc.ufl.edu/uf00085036/00001
 - [ ] FamilySearch (cuenta): parroquias de Rancagua y Santiago
 - [ ] Guillermo de la Cuadra Gormaz, *Familias chilenas*, tomo I (1982)
 - [ ] Artículo sobre los Baeza-Torquemada en genealogia.cl
