@@ -75,3 +75,5 @@ This repository is public. For living relatives, record names and relationships 
 - Published interviews with Valerio Lazarov, for the Romanian side.
 - MyHeritage, Geni, JewishGen and several local archives could not be read automatically. They need a person in a browser.
 - Leon Lazarov owned a hardware shop in Romania called La Două Ciocane (At the Two Hammers). His name is on the shop sign in a family photo. The photo shows no town or date. A neighbouring sign ends in “LENDID”. Bârlad had a Hotel Splendid on its main street until the 1940 earthquake (Ziarul Obiectiv), so the shop was probably there, and the photo earlier than that.
+- Unconfirmed, from user-made trees that may copy each other: Rebecca's maiden name was Bercu or Bercovici, her parents were Haim and Estera of Bârlad, and Elza Lessner had a brother Leon.
+- The 1924–25 Romanian trade directory (Library of Congress, image 510) lists a “Lessner Avram” in timber in Neamț county. It was read from index text only. The village still has to be checked on the page.

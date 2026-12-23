@@ -38,6 +38,12 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Censo de hombres judíos de 1942 y registro de cementerios (JOWBR)
 - [ ] Libro de memoria de Roman, letra L
 
+**Pistas nuevas, sin confirmar**
+- [ ] Rebecca: buscar `Bercu` y `Bercovici` en Bârlad; padres Haim y Estera
+- [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
+- [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
+- [ ] ¿Es Leon Lessner, hermano de Elza, el farmacéutico de Târgu Ocna?
+
 **Geni** (cuenta)
 - [ ] Perfiles de Leon, Rebecca, Clara y Elza: apellido de nacimiento y fechas
 - [ ] Preguntar a quien los lleva de dónde salen los datos

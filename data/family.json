@@ -103,7 +103,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Valerio era hijo único. Contó que su madre no quedó en buenas relaciones con la familia de su marido.\nhttps://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/\nGeni le atribuye al menos dos hermanos, sin mostrar sus nombres.",
+    "notes": "Valerio era hijo único. Contó que su madre no quedó en buenas relaciones con la familia de su marido.\nhttps://amintiridincomunism.wordpress.com/2014/08/10/sefii-din-mass-media-in-romania-comunista/\nGeni le atribuye al menos dos hermanos. Uno sería Leon Lessner.",
     "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/",
     "status": "family",
     "generation": 3,
@@ -146,14 +146,14 @@
     "branch": "p"
    },
    {
-    "name": "Rebecca",
+    "name": "Rebecca Bercu (sin confirmar)",
     "birth": "",
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Se desconoce su apellido de soltera.",
-    "source": "R",
-    "status": "family",
+    "notes": "Apellido de soltera sin confirmar: Bercu o Bercovici, según varios árboles de Geni, MyHeritage y FamilySearch. Pueden copiarse entre sí y ninguno cita un documento.\nSus padres serían Haim Bercu y Estera, de Bârlad.",
+    "source": "R · Árbol de Geni, perfil de Rebecca Lazarov (Bercu) · https://www.geni.com/people/Rebecca-Lazarov/376492099770007408",
+    "status": "probable",
     "generation": 4,
     "branch": "p"
    },
@@ -499,8 +499,8 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Tenía una pequeña fábrica de madera, según contó su nieto Valerio. Acogió a Valerio y a su madre tras la muerte del padre, hacia 1942. Su nombre procede de un árbol de Geni, que editan los usuarios; falta un documento que lo confirme.",
-    "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/ · Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia",
+    "notes": "Tenía una pequeña fábrica de madera, según contó su nieto Valerio. Acogió a Valerio y a su madre tras la muerte del padre, hacia 1942. Su nombre procede de un árbol de Geni, que editan los usuarios; falta un documento que lo confirme.\nSin confirmar: el anuario comercial de Rumanía de 1924–25 cita a un «Lessner Avram» en la provincia de Neamț, con un almacén de madera de construcción y una explotación forestal. Coinciden el nombre y el oficio, pero nada prueba que sea él.",
+    "source": "Entrevista a Valerio Lazarov por Eveline Păuna · https://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/ · Árbol de Geni, perfil de Elza Lazarov (Lessner), captura aportada por la familia · Anuario comercial de Rumanía 1924–25, Neamț · https://www.loc.gov/resource/gdclccn.ca28001063_1924_1925/?sp=510",
     "status": "probable",
     "generation": 4,
     "branch": "p"
@@ -3288,6 +3288,42 @@
     "status": "family",
     "generation": 0,
     "branch": ""
+   },
+   {
+    "name": "Haim Bercu",
+    "birth": "",
+    "death": "",
+    "birthplace": "Bârlad",
+    "deathplace": "Bârlad",
+    "notes": "Sin confirmar. Geni lo da como padre de Rebecca. Era conocido como Haim Bercovici: el árbol dice «zis Bercovici», «llamado Bercovici» en rumano. Habría nacido hacia 1845 y muerto hacia 1925, en Bârlad. Es un árbol que editan los usuarios y no cita ningún documento.",
+    "source": "Árbol de Geni, perfil de Haim Bercu · https://www.geni.com/people/Haim-Bercu-zis-Bercovici/4026068139000010512",
+    "status": "possible",
+    "generation": 5,
+    "branch": "p"
+   },
+   {
+    "name": "Estera Bercu",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "Bârlad",
+    "notes": "Sin confirmar. Geni la da como madre de Rebecca y esposa de Haim Bercu. Habría muerto hacia 1918 en Bârlad. En una foto antigua de Geni, un pariente la identificó sentada junto a Rebecca. Se desconoce su apellido de soltera.",
+    "source": "Árbol de Geni, perfil de Estera Bercu · https://www.geni.com/people/Estera-Bercu-Bercovici/4026068139000010511",
+    "status": "possible",
+    "generation": 5,
+    "branch": "p"
+   },
+   {
+    "name": "Leon Lessner",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Sin confirmar. Geni lo da como hijo de Avram y Clara Lessner y hermano de Elza.\nPista: podría ser el tío farmacéutico Leon, de Târgu Ocna. Falta un documento que lo una a esta familia.",
+    "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187",
+    "status": "possible",
+    "generation": 3,
+    "branch": "p"
    }
   ],
   "edges": [
@@ -6174,6 +6210,48 @@
     "status": "family",
     "source": "Relato familiar · Biografía de Elsa Baeza, BuenaMusica · https://buenamusica.com/elsa-baeza/biografia",
     "type": "parent"
+   },
+   {
+    "a": 12,
+    "b": 274,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Rebecca Lazarov (Bercu) · https://www.geni.com/people/Rebecca-Lazarov/376492099770007408"
+   },
+   {
+    "a": 12,
+    "b": 275,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Rebecca Lazarov (Bercu) · https://www.geni.com/people/Rebecca-Lazarov/376492099770007408"
+   },
+   {
+    "a": 274,
+    "b": 275,
+    "type": "spouse",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Haim Bercu · https://www.geni.com/people/Haim-Bercu-zis-Bercovici/4026068139000010512"
+   },
+   {
+    "a": 276,
+    "b": 41,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187"
+   },
+   {
+    "a": 276,
+    "b": 95,
+    "type": "parent",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187"
+   },
+   {
+    "a": 8,
+    "b": 276,
+    "type": "sibling",
+    "status": "possible",
+    "source": "Árbol de Geni, perfil de Leon Lessner · https://www.geni.com/people/Leon-Lessner/6000000015064155187"
    }
   ]
  },
@@ -6607,7 +6685,9 @@
     99,
     100,
     101,
-    273
+    273,
+    274,
+    275
    ]
   },
   {
@@ -6615,7 +6695,8 @@
    "people": [
     8,
     41,
-    95
+    95,
+    276
    ]
   },
   {
