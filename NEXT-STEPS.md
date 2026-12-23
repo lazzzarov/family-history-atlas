@@ -44,6 +44,8 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
 - [ ] ¿Vivieron los Lessner en Rehovot (Israel)? Preguntar a la familia por Avram, Leon, Berta y Natalia
 - [ ] Rehovot: pedir a la sociedad funeraria (jevrá kadishá) la ficha de Avraham Lesner, muerto el 19 de junio de 1972: esposa, hijos y lugar de nacimiento
+  - Buscador de difuntos («חיפוש נפטרים») en https://kdr.org.il. Buscar `לסנר` y también `לסנער`. Oficina: Binyamin 28, Rehovot, teléfono +972 8 945 1041
+  - Preguntar por los cuatro: `אברהם לסנר` (19-6-1972, parcela ט ד 22), `לאון לסנר` (16-12-1986, כט ח 18), `ברטה לסנר` (16-4-1998, כה ג 36) y `נטליה לסנר` (9-12-1980, כו ח 10)
 - [ ] IGRA, con sesión iniciada: Lessner / Lesner (1.137 resultados) y Lazarov (148)
 - [ ] Nacimiento de Leon Lessner en Piatra Neamț, 1915: daría a los padres
 - [ ] Samuel Lazarov, ingeniero, nacido en 1901: acta de nacimiento y boda de 1935 con Angela Nacht en Bucarest
