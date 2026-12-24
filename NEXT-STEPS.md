@@ -172,3 +172,13 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Sociedad funeraria de Rehovot (08-9451041): expediente de Avraham Lesner, 1972: ¿64 o 94 años? ¿nombre de su mujer?
 - [ ] Nacimiento de Clara en Tecuci, 1881, acta 145 (Dirección de Galați, GL-F-00280)
 - [ ] Capturas pendientes de la parte E (en el zip): boda de 1902, nacimiento de Avram en 1877, muerte de Rosa en 1904, fichas de Rehovot
+
+## Después de la parte F (Leon Lazarov)
+- [ ] Carta al archivo de Galați: ¿incluye el inventario 1012 (registros de Tutova, 1865–1905) a Bârlad? Boda de Leon Lazarov/Lazarovici y Rebeca Bercovici/Bercu hacia 1885–1900; expedientes de policía 24 y 31 (inventario 1062), que listan súbditos rusos y búlgaros y comerciantes judíos de Bârlad
+- [ ] Carta a la comunidad judía de Bârlad (Str. Sf. Ilie 5): entierro de Leon, de 1936 en adelante
+- [ ] Añadir a la carta de Vaslui: expediente del «concordat preventiv» de Leon Lazaroff, 1930, Tribunal de Tutova (fondo 100)
+- [ ] Archivos Nacionales, Bucarest: expediente BU-F-00523-13-2596, Lazarov L. Samuel (Colegio de Ingenieros)
+- [ ] Preguntar a Mirella Pirkes en Geni por sus álbumes cerrados y por la muerte y el origen de Leon
+- [ ] Iniciar sesión en JewishGen y FamilySearch; repetir la búsqueda del Leon Lazarovici muerto en 1947
+- [ ] Subir las 104 fotos de Geni (zip) cuando lleguen; las de personas vivas, solo cuando la web tenga contraseña
+- [ ] 14 fotos de Geni guardadas fuera de la web porque salen personas vivas o niños sin identificar (rebecca-02, ghizela-01/03, rebecca-bercovici-01, samuel-03, sheina-02, tony-bercovici-01, valeriu-03, wilhelm-01 a 05, zivia-01): subirlas cuando la web tenga contraseña

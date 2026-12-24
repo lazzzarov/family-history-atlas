@@ -784,7 +784,7 @@ function validateTree(tree){
  check(Array.isArray(members)&&members.length>=13&&members.length<=500&&Array.isArray(edges)&&edges.length<=1500)
  for(const m of members){
   exact(m,'birth birthplace branch death deathplace generation name notes source status')
-  check(text(m.name,120)&&m.name.trim()&&text(m.notes,4000)&&text(m.birthplace,150)&&text(m.deathplace,150))
+  check(text(m.name,120)&&m.name.trim()&&text(m.notes,8000)&&text(m.birthplace,150)&&text(m.deathplace,150))
   check(date(m.birth)&&date(m.death)&&(!m.birth||!m.death||m.birth.slice(0,Math.min(m.birth.length,m.death.length))<=m.death.slice(0,Math.min(m.birth.length,m.death.length))),'Check the dates. Use YYYY or YYYY-MM-DD.')
   check(Number.isInteger(m.generation)&&Math.abs(m.generation)<=100&&['','p','m'].includes(m.branch))
   evidence(m)
@@ -899,7 +899,7 @@ function edit(i,adding=false){
  '<label>'+tr('Generation · root 0, parents +1, children −1')+'<input type="number" min="-100" max="100" required name="generation" value="'+m.generation+'"></label>'+
  select('Branch','branch',[['',tr('Both / unknown')],['p',tr('Paternal')],['m',tr('Maternal')]],m.branch)+
  select(adding?'Profile and link status':'Profile status','status',choices(statusOptions),m.status)+field('Source or reference','source',m.source,500)+
- '<label>'+tr('Notes')+'<textarea name="notes" maxlength="4000">'+esc(m.notes)+'</textarea></label>',f=>{
+ '<label>'+tr('Notes')+'<textarea name="notes" maxlength="8000">'+esc(m.notes)+'</textarea></label>',f=>{
  const next=structuredClone(current)
  const {role,...record}=f
  const id=adding?next.members.length:i
