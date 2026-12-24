@@ -4003,8 +4003,8 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "",
-    "source": "Relato familiar",
+    "notes": "Ingeniero informático. Fundó con su mujer, Marga López, la empresa AEIOU Baby, de Talavera de la Reina (Toledo), en 2016. Venden juguetes y material inspirados en la pedagogía Montessori, y también tienen guarderías y bibliotecas en Talavera.",
+    "source": "Amazon, «España a un clic» · https://www.aboutamazon.es/noticias/apoyo-a-las-pymes/espana-a-un-clic-la-tienda-de-productos-de-pymes-espanolas-que-nos-mueve",
     "status": "family",
     "generation": 1,
     "branch": "m"
@@ -4015,8 +4015,8 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Probablemente Margarita.",
-    "source": "Relato familiar",
+    "notes": "Probablemente Margarita.\nFundó con Lucas la empresa AEIOU Baby, de Talavera de la Reina (Toledo), en 2016. Venden juguetes y material inspirados en la pedagogía Montessori.",
+    "source": "Amazon, «España a un clic» · https://www.aboutamazon.es/noticias/apoyo-a-las-pymes/espana-a-un-clic-la-tienda-de-productos-de-pymes-espanolas-que-nos-mueve",
     "status": "family",
     "generation": 1,
     "branch": "m"
@@ -12516,6 +12516,26 @@
    ],
    "images": [],
    "credit": "Real Academia Matritense de Heráldica y Genealogía"
+  },
+  {
+   "id": "aeiou-baby",
+   "kind": "web",
+   "year": 2023,
+   "people": [
+    333,
+    334
+   ],
+   "url": "https://www.aboutamazon.es/noticias/apoyo-a-las-pymes/espana-a-un-clic-la-tienda-de-productos-de-pymes-espanolas-que-nos-mueve",
+   "title": [
+    "Marga y Lucas, fundadores de AEIOU Baby",
+    "Marga and Lucas, founders of AEIOU Baby"
+   ],
+   "text": [
+    "Un reportaje de Amazon sobre pequeñas empresas españolas presenta a «Marga López y Lucas Díez» como fundadores de AEIOU Baby, de Talavera de la Reina (Toledo), nacida en 2016. «Todo lo que ofrecemos está inspirado en el proyecto pedagógico Montessori», explica Marga. «Nosotros tenemos guarderías y bibliotecas en Talavera y nuestros productos nacen de la experiencia con los más pequeños», cuenta Lucas, que es ingeniero informático.",
+    "An Amazon feature on small Spanish businesses introduces “Marga López y Lucas Díez” as the founders of AEIOU Baby, of Talavera de la Reina (Toledo), started in 2016. “Everything we offer is inspired by the Montessori approach,” Marga says. “We run nurseries and libraries in Talavera, and our products come out of that experience with the little ones,” says Lucas, a computer engineer."
+   ],
+   "images": [],
+   "credit": "Amazon"
   }
  ],
  "life": [
