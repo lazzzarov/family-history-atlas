@@ -55,7 +55,10 @@ This repository is public. Living relatives are included and worth searching for
 - Dolores Durán's father may be Dr Leocadio Durán Cantos, a Cáceres physician (1870–1933). Place, age and dates fit.
 - Joaquín de Mayoralgo y Ovando is not his brother Joaquín Bibiano, who died in 1878.
 - The line to Enrique II of Castile, and through him to earlier kings, rests on published genealogies. A separate claimed descent from Edward III of England is unproven and left out.
-- Not found: the parents of José Rosado Gómez, Antonio Torres de Castro and Felisa Hurtado Calaff.
+- José Rosado Gil’s parents are José María Rosado Gómez and Antonia Gil Arroyo (*Los Sánchez Arjona*, ch. XXIV, read in full). The same chapter names Joaquín Ramón de Mayoralgo and Luisa Torres-Cabrera as Dolores Mayoralgo’s parents, so that link is now verified.
+- *Movimiento nobiliario* (ramhg.es, one PDF per year, 1931–43) reprints press notices of births, weddings and deaths. It named the Torres de Castro and Rosado cousins.
+- Juliana as Dolores Durán’s mother is still only possible: Elvira’s 1939 notice also names a brother-in-law, Emilio Villar Arroyo, without saying whose husband he was.
+- Not found: the parents of José María Rosado Gómez, Antonio Torres de Castro and Felisa Hurtado Calaff.
 
 ## Lessons on method
 
@@ -121,3 +124,8 @@ This repository is public. Living relatives are included and worth searching for
 - Search Lazarov and Lazarovici separately. Sound-alike searches treat them as different names.
 - All the Bârlad pages of the 1912 directory were read on the scan: only two Lazarovici (Leon, Herșcu) and no Lazarov. It names owners, not shops.
 - Spain's and the United States' marriage registers cannot be searched by name online for recent weddings. Surnames of living in-laws have to come from the family.
+- **Part D exists in two versions** (24 December 2026), from two separate runs over the same registers. They agree on all six children of Leon and Rebecca. Only v1 has the Bicaz records, Estera’s death and Ghizela Bercu. Only v2 has Lora’s surname, Toba’s divorce, Solomon Brudiu’s grave and Mirella Pirkes’s children. Keep both.
+- Lora’s surname is **Laufer**. v1 read “Lanțet” on the margin note; v2 read “Laufer”, and Geni agrees.
+- v2 asks if the joiner on Principele Nicolae was another man, because Leon lived at Veisa 5. Estera’s 1918 death record (v1) puts Leon at Principele Nicolae 19, which supports one man.
+- Toba’s margin: v1 read a certificate of 1958, v2 a divorce from Samoil Cohn in 1955. Both may be there. Re-read image 172.
+- The Rehovot grave of Natalia Lesner is not Natali Lesner of Bicaz (1908): the burial register gives age 59 in 1980, so born about 1921.

@@ -104,7 +104,11 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Certificado literal de defunción de Demetrio Mestre, Madrid, 21 de febrero de 1971
 - [ ] Expediente de hijo predilecto de Medina del Campo, 1941
 
+- [ ] Anacleto Mestre García y Esteban Mestre Fernández, de Medina del Campo: ¿padre y hermano de Demetrio? Visto solo en un buscador, falta abrir el documento en docplayer.es
+
 ## 7. Rosado y Mayoralgo
+- [x] Padres de José Rosado Gil: José María Rosado Gómez y Antonia Gil Arroyo
+- [ ] Acta de boda de José Rosado Gil y Dolores Mayoralgo, Cáceres, 29 de noviembre de 1897: daría los abuelos
 - [ ] Boda Rosado–Durán, Cáceres, 1924
 - [ ] Nacimiento de José Rosado Gil, Zorita, hacia 1871–1872
 - [ ] Nacimiento de Dolores Mayoralgo, Cáceres, 2 de agosto de 1877
@@ -125,3 +129,13 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 
 ## Cómo guardar lo que aparezca
 Captura de pantalla completa, dirección de la página y fecha. Lo dudoso también sirve: se añade marcado como sin confirmar.
+
+## Pistas de la Parte D, versión 2
+- [ ] Geni: escribir a Felitsya Avni por el hijo o hija de Zelig y Lora Laufer (apellido Zavate o Zabat)
+- [ ] Geni: escribir a Vladimir Weintraub por el tercer hijo o hija de Avram y Clara Lessner
+- [ ] Geni: escribir a Mirella Pirkes por Clara Cohen, Toni y Sheina
+- [ ] FamilySearch: «Rachael BG» añadió el árbol de la familia el 10 de junio de 2024
+- [ ] Bârlad: índices de defunciones de 1911 a 1918, sin mirar. Empezar en https://descopera.arhivelenationale.ro/cota/?cid=14457600
+- [ ] Bârlad, defunciones de 1904, imagen 301: ¿es Roza? https://descopera.arhivelenationale.ro/cota/?cid=14966425
+- [ ] ¿Quiénes son Frida Schraiter Oringer y Simona Nissan? Están etiquetadas con Sheina en una foto de Geni
+- [ ] Moisă Aron Lesner, de Piatra Neamț, casado en Huși en 1907: ¿pariente de Avram Lessner?
