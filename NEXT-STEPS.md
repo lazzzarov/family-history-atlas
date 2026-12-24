@@ -164,3 +164,11 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Padrón municipal 1890–1910, calle de Padilla 7 (casa de Anacleto Mestre)
 - [ ] Crónicas del 6 de junio de 1941 (Libertad, Diario Regional, El Norte de Castilla)
 - [ ] Índice de la Plaza Mayor (catálogo «La Plaza Mayor de Medina del Campo», 2011): fichas de Anacleto Mestre García y Esteban Mestre Fernández
+
+## Después de la parte E
+- [ ] Enviar la carta al ayuntamiento de Bicazu Ardelean (primariabicazuardelean@nt.e-adm.ro): acta 1 del 7 de enero de 1934. Decide si Ella es Elza
+- [ ] Enviar la carta a la Dirección de Vaslui (vaslui@arhivelenationale.ro): registro de la ferretería, boda de Leon y Rebecca, ciudadanía de Leon, muerte de Haim hacia 1925
+- [ ] Preguntar a la Dirección de Galați si la colección GL-F-00906 (Tutova, 1897–1902) incluye Bârlad
+- [ ] Sociedad funeraria de Rehovot (08-9451041): expediente de Avraham Lesner, 1972: ¿64 o 94 años? ¿nombre de su mujer?
+- [ ] Nacimiento de Clara en Tecuci, 1881, acta 145 (Dirección de Galați, GL-F-00280)
+- [ ] Capturas pendientes de la parte E (en el zip): boda de 1902, nacimiento de Avram en 1877, muerte de Rosa en 1904, fichas de Rehovot

@@ -136,3 +136,8 @@ This repository is public. Living relatives are included and worth searching for
 - The surname is also written **Deocio** in the Moral de la Reina parish indexes. Search both.
 - JG0135 on JewishGen is the Claims Conference list of Jews in Romania under forced labour. Avram Lazarof and Zeilig Lazaroff are on its list JM-13292 for Bârlad, marked “Zwangsumsiedlung” (forced resettlement).
 - The Rehovot burial register (kdr.org.il) sits behind a bot check. Its cards are on the site as text, from the family's screenshots.
+- Part E (browser research, 24 Dec 2026): Avram Lessner's 1902 marriage (Bicaz, act 11) names all four of Elza's grandparents. Haia and Clara Zilberman are one woman: entered as Haia, signed "Clara Silberman".
+- Hebrew ages on gravestones: 64 (ס״ד) and 94 (צ״ד) look alike. Avraham Lesner of Rehovot is 94 by BillionGraves and fits 1877, but his father is Shlomo, not Lupu.
+- "Marcu Bercovici, 1888" on Geni and Ițcu Marcu Bercu, tinsmith, born 1888, are taken as one man: Leon's shop partner Ițic Bercu.
+- The Medina del Campo archive's newspaper PDFs download directly (archivos.museoferias.net/uploads/...). Its catalogue search sits behind an access check.
+- A sibling-only link (Esteban Mestre to Demetrio) is fine for the tree tests: only a person with a parent toggle and no link fails.
