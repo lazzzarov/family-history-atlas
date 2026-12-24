@@ -45,6 +45,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
 - [ ] Leer la edad en la lápida de Avraham Lesner (64, 94 o 98): https://billiongraves.com/grave/אברהם-לסנר/20460010
 - [ ] Tumba de Ghizela Weintraub, muerta hacia marzo de 1983, en Holon: nombre del padre (¿Haim?)
+- [ ] Primos de Valerio: preguntar en Geni a los responsables de los perfiles por los hijos de Zelig, Clara Cohen, Toni, Samuel y Sheina, y por el tercer hijo o hija de Avram y Clara Lessner
 - [ ] Tumba de Wilhelm Braunstein, muerto el 26 de marzo de 2008, en Yarkon: nombre del padre
 - [ ] Preguntar en Geni a quien subió las fotos: reverso del retrato de boda de Avram y Elza y de la foto de grupo con Leon, y permiso para publicarlas
 - [ ] Elza en Israel: preguntar año, ciudad y si se volvió a casar. Buscar `אלזה לזרוב`, `אלזה לסנר`, `אלזה לזרוב לסנר` en IGRA (inmigración y cambios de nombre), BillionGraves y la sociedad funeraria de Rehovot
