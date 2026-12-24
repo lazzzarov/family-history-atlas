@@ -12708,7 +12708,13 @@
     "El 22 de agosto de 1939, tras la Guerra Civil, el Colegio de Abogados de Madrid suspendió a varios letrados «en sus derechos como colegiados». José Rosado Gil está en la lista, junto a Manuel Azaña, Niceto Alcalá-Zamora, Victoria Kent y Ángel Ossorio y Gallardo. Lo recoge «Movimiento nobiliario», una recopilación de noticias de la época.",
     "On 22 August 1939, after the Civil War, the Madrid Bar Association suspended the rights of several lawyers. José Rosado Gil is on the list, alongside Manuel Azaña, Niceto Alcalá-Zamora, Victoria Kent and Ángel Ossorio y Gallardo. Recorded in “Movimiento nobiliario”, a compilation of news from the period."
    ],
-   "images": [],
+   "images": [
+    [
+     "colegio-1939-1.webp",
+     1000,
+     328
+    ]
+   ],
    "credit": "Real Academia Matritense de Heráldica y Genealogía"
   },
   {
@@ -12730,6 +12736,129 @@
    ],
    "images": [],
    "credit": "Amazon"
+  },
+  {
+   "id": "g1940a",
+   "kind": "gazette",
+   "year": 1940,
+   "people": [
+    14
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1940/053/A01321-01324.pdf",
+   "title": [
+    "Virgilio, admitido en las tropas de Aviación",
+    "Virgilio, admitted to the air arm"
+   ],
+   "text": [
+    "Boletín oficial del 22 de febrero de 1940. Lista de oficiales del Ejército admitidos por concurso en el Arma de Tropas de Aviación. Virgilio figura entre los alféreces provisionales. Es dos meses anterior a su destino en Palma de Mallorca.",
+    "Official gazette of 22 February 1940. A list of army officers admitted by competition to the air arm. Virgilio is among the provisional second lieutenants, two months before his posting to Palma de Mallorca."
+   ],
+   "images": [
+    [
+     "g1940a-1.webp",
+     1000,
+     414
+    ]
+   ]
+  },
+  {
+   "id": "g1941a",
+   "kind": "gazette",
+   "year": 1941,
+   "people": [
+    14
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1941/152/A03947-03951.pdf",
+   "title": [
+    "Virgilio, nombrado oficial de prisiones",
+    "Virgilio, appointed a prison officer"
+   ],
+   "text": [
+    "Boletín oficial del 1 de junio de 1941. Virgilio es el número 54 de los oficiales del Ejército nombrados oficiales provisionales del Cuerpo de Prisiones. Tres semanas después le anularon el nombramiento.",
+    "Official gazette of 1 June 1941. Virgilio is number 54 of the army officers appointed provisional officers of the prison service. Three weeks later the appointment was cancelled."
+   ],
+   "images": [
+    [
+     "g1941a-1.webp",
+     1000,
+     484
+    ]
+   ]
+  },
+  {
+   "id": "g1941b",
+   "kind": "gazette",
+   "year": 1941,
+   "people": [
+    14
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1941/183/A04900-04900.pdf",
+   "title": [
+    "El nombramiento, anulado: no se presentó",
+    "The appointment cancelled: he never reported"
+   ],
+   "text": [
+    "Orden del 19 de junio de 1941. «Por no haber efectuado su presentación en ese Centro directivo en el plazo señalado», el ministerio deja sin efecto los nombramientos de la lista. Virgilio está en ella, con el número 54. Nunca llegó a servir en prisiones.",
+    "Order of 19 June 1941. “Because they did not report to the directorate within the time set”, the ministry cancels the appointments on the list. Virgilio is on it, as number 54. He never served in the prisons."
+   ],
+   "images": [
+    [
+     "g1941b-1.webp",
+     909,
+     519
+    ]
+   ]
+  },
+  {
+   "id": "g1942p",
+   "kind": "gazette",
+   "year": 1942,
+   "people": [
+    14
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1942/276/A07823-07851.pdf",
+   "title": [
+    "Virgilio, candidato a la policía",
+    "Virgilio, a police candidate"
+   ],
+   "text": [
+    "Boletín oficial del 3 de octubre de 1942. Candidato número 1.044 a agente de tercera clase del Cuerpo General de Policía. Le faltaban el certificado de penales, una declaración jurada, las fotografías y el pago del examen. No se ha encontrado el resultado.",
+    "Official gazette of 3 October 1942. Candidate no. 1,044 for third-class agent of the national police. He still owed a criminal-record certificate, a sworn statement, photographs and the exam fee. The result has not been found."
+   ],
+   "images": [
+    [
+     "g1942p-1.webp",
+     1000,
+     210
+    ]
+   ]
+  },
+  {
+   "id": "corazon-1939",
+   "kind": "book",
+   "year": 1939,
+   "people": [
+    26,
+    24,
+    25
+   ],
+   "url": "https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1939.pdf",
+   "title": [
+    "Nace Corazón de Jesús Rosado Durán, 1939",
+    "Birth of Corazón de Jesús Rosado Durán, 1939"
+   ],
+   "text": [
+    "Nota de prensa del 20 de junio de 1939, recogida en «Movimiento nobiliario»: «Ha nacido en Cáceres una niña, llamada Corazón de Jesús, hija de don José Rosado Mayoralgo y de doña Dolores Durán». Es la prueba de sus padres.",
+    "Press notice of 20 June 1939, reprinted in “Movimiento nobiliario”: a girl called Corazón de Jesús has been born in Cáceres, daughter of José Rosado Mayoralgo and Dolores Durán. It proves her parents."
+   ],
+   "images": [
+    [
+     "corazon-1939-1.webp",
+     1000,
+     286
+    ]
+   ],
+   "credit": "Real Academia Matritense de Heráldica y Genealogía"
   }
  ],
  "life": [
