@@ -42,7 +42,8 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 **Pistas nuevas, sin confirmar**
 - [ ] Rebecca: buscar `Bercu` y `Bercovici` en Bârlad; padres Haim y Estera
 - [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
-- [ ] Avram Lessner: ver el pueblo en la página 510 del anuario de 1924–25; buscar en Neamț, Bicaz y Piatra Neamț
+- [x] Avram Lessner: el pueblo del anuario de 1924–25 es **Bicaz** (Neamț)
+- [ ] Pedir a los archivos de Neamț los nacimientos de Elza (hacia 1910–1920) y Leon Lessner en Bicaz: nombrarían a sus padres
 - [ ] Leer la edad en la lápida de Avraham Lesner (64, 94 o 98): https://billiongraves.com/grave/אברהם-לסנר/20460010
 - [x] Tumba de Ghizela Weintraub, muerta hacia marzo de 1983, en Holon: nombre del padre (¿Haim?) → Chaim (Haim)
 - [ ] Primos de Valerio: preguntar en Geni a los responsables de los perfiles por los hijos de Zelig, Clara Cohen, Toni, Samuel y Sheina, y por el tercer hijo o hija de Avram y Clara Lessner
@@ -57,11 +58,12 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Nacimiento de Leon Lessner en Piatra Neamț, 1915: daría a los padres
 - [ ] Samuel Lazarov, ingeniero, nacido en 1901: acta de nacimiento y boda de 1935 con Angela Nacht en Bucarest
 - [ ] Comunidad judía de Bârlad, 1869–1899: microfilm en los Archivos Centrales de la Historia del Pueblo Judío, Jerusalén (referencia I.206)
-- [ ] Bârlad: buscar también el apellido **Lazarovici** en los registros de 1895 a 1920. ¿Era Leon carpintero en la calle Principele Nicolae?
+- [ ] Bârlad: buscar `Lazarov`, `Lazarof` y `Lazaroff` en los registros de 1895 a 1920
 - [x] Anuario de 1912, Bârlad: leer las páginas anteriores a la 309 del escaneo, por si aparece una ferretería → seis ferreterías, ninguna de Leon
-- [ ] Anuario de 1924–25: ver en qué oficio figuran los Lazarovici (imágenes 749 y 753; piden un captcha)
+- [x] Anuario de 1924–25, Bârlad → ferretería «Lazarof Leon & Iţic Bercu», calle Regele Carol I
 - [ ] MyHeritage: un árbol tiene la fecha de nacimiento de Elza Lessner, oculta por ser de pago
-- [ ] Anuarios Socec de 1923, 1924–25 y 1925–26, Bârlad: leer «Fierărie» y «Tâmplari». Si Leon pasa de carpintero a ferretero, o figura con los dos apellidos, casi lo confirma: https://www.loc.gov/item/ca28001063/
+- [ ] Registro mercantil de Tutova (archivo de Vaslui): firma «Lazarof & Bercu», ferretería, calle Regele Carol I, Bârlad, hacia 1919–1940. Puede dar el lugar de nacimiento y la nacionalidad de Leon
+- [ ] Anuarios de 1923 y posteriores a 1925, Bârlad: ¿cuándo aparece y desaparece la ferretería?
 - [ ] Comparar la foto de la tienda con postales antiguas de la Strada Principală de Bârlad
 - [ ] genealogyindexer.org: buscar `Lazarovici Barlad`, `Lazarov Barlad` y `ciocane` (el buscador no funcionaba)
 - [ ] Apellidos que faltan: Gabriela (Sergio), Marga (Lucas) y nombre del marido de María Dolores, Tárrega
