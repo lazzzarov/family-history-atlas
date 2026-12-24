@@ -153,3 +153,7 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Certificado de defunción de Virgilio (2009) y después el de nacimiento: daría a sus abuelos
 - [ ] Expediente militar de Virgilio: archivo histórico del Ejército del Aire (Villaviciosa de Odón) y archivo militar de Ávila
 - [ ] Expedientes de prisiones (1941) y policía (1942): pueden incluir su partida de nacimiento
+
+## Imágenes pendientes
+- [ ] Library of Congress caída el 24 de diciembre: añadir las páginas de las guías de Bucarest de 1965 y 1970 y del anuario de 1924–25, p. 745
+- [ ] Lápida de Elza Zeiler, Rehovot, 2003 (cementerio viejo, sección יד, fila ח, plaza 16): ¿qué edad da?

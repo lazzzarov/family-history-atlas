@@ -115,7 +115,7 @@ This repository is public. Living relatives are included and worth searching for
 - Civil dates before 1919 are in the old calendar. The site keeps them as written.
 - Haim Bercu, house painter, is in the 1912 directory but not in 1924–25. Aron Bercu, tailor, is in both. Samuil and Şmil Lazarovici were grain merchants.
 - Grave indexes now back two Geni links: Ghizela Weintraub's father was Chaim (Holon, 1983), and Wilhelm Braunstein's parents were Natan and Sarah (Yarkon, 2008).
-- Rehovot register: Beca Kaiser was the daughter of David and Devora, as on Geni. Elza Zeiler (born about 1925) is not our Elza.
+- Rehovot register: Beca Kaiser was the daughter of David and Devora, as on Geni. Elza Zeiler, “daughter of Avraham”, died 2003 aged 78 by the register, so probably not our Elza. But the same register is about 30 years out on Avraham Lesner’s age, so check her stone before ruling her out.
 - IGRA: 161 results for לסנר and 108 for לזרוב were read, and none is the family. A Lazarov with a father Shmuel arrived in 1951; the mother's name does not match Angela, so it is only a weak lead for Samuel's children.
 - Avram Lessner is listed in **Bicaz**, Neamț (1924–25 directory, printed p. 502, read on the scan): building timber and forestry. Probably Elza’s father. A Lesner family of Bicaz and Piatra Neamț (Herman and Janca) may be relatives. Not proven.
 - Two FamilySearch and MyHeritage trees repeat the Geni family without sources. They add no independent proof.
@@ -134,3 +134,5 @@ This repository is public. Living relatives are included and worth searching for
 - Una persona antigua sin enlace con el resto del árbol no se puede añadir: su ficha queda suelta y no se abre. Si falta el eslabón, va en las notas.
 - Virgilio Docio was admitted to the prison service in June 1941 and struck off three weeks later for not reporting, so he was never a prison officer. Read on the scan (gazette, 2 July 1941, p. 4900). A lesson: an appointment notice is not proof that the post was taken.
 - The surname is also written **Deocio** in the Moral de la Reina parish indexes. Search both.
+- JG0135 on JewishGen is the Claims Conference list of Jews in Romania under forced labour. Avram Lazarof and Zeilig Lazaroff are on its list JM-13292 for Bârlad, marked “Zwangsumsiedlung” (forced resettlement).
+- The Rehovot burial register (kdr.org.il) sits behind a bot check. Its cards are on the site as text, from the family's screenshots.
