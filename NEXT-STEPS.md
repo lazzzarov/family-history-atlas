@@ -146,3 +146,9 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] ¿Tenía Elsa Pacheco hermanos llamados Gumersindo (Piro) y Rolando (Pancho)? Dos locutores de Radio Bayamo con esos nombres
 - [ ] Bautismo de Mercedes Droguett, Rancagua, hacia 1770: diría quién era su padre
 - [ ] Padres de Antonio de Espiñeira, de Galicia, y de Rosa de Cienfuegos y de Eusebio de Morales
+
+## Pistas de la rama Docio
+- [ ] FamilySearch, microfilmes 1385063 (bautismos de San Juan) y 1385064 (bodas de Santa María), Moral de la Reina: buscar Docio, Deocio, Cantero y Valdivieso entre 1840 y 1910
+- [ ] Certificado de defunción de Virgilio (2009) y después el de nacimiento: daría a sus abuelos
+- [ ] Expediente militar de Virgilio: archivo histórico del Ejército del Aire (Villaviciosa de Odón) y archivo militar de Ávila
+- [ ] Expedientes de prisiones (1941) y policía (1942): pueden incluir su partida de nacimiento

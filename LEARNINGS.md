@@ -132,3 +132,5 @@ This repository is public. Living relatives are included and worth searching for
 - genealog.cl (Genealogía de Chile, de M. Pilleux) recoge muchas líneas chilenas, pero avisa de «errores u omisiones» y a menudo cita árboles de Geni o FamilySearch. Vale como fuente secundaria, nunca como prueba.
 - Choca con Roa en tres puntos: el padre de Juan Antonio Droguett, los padres de María del Carmen Morales y el lugar de nacimiento de Manuel Riesco. Mantenemos a Roa.
 - Una persona antigua sin enlace con el resto del árbol no se puede añadir: su ficha queda suelta y no se abre. Si falta el eslabón, va en las notas.
+- Virgilio Docio was admitted to the prison service in June 1941 and struck off three weeks later for not reporting, so he was never a prison officer. Read on the scan (gazette, 2 July 1941, p. 4900). A lesson: an appointment notice is not proof that the post was taken.
+- The surname is also written **Deocio** in the Moral de la Reina parish indexes. Search both.
