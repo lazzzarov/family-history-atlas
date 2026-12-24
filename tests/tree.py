@@ -24,12 +24,12 @@ with sync_playwright() as p:
    page.evaluate('i=>pick(i)',i)
    assert page.inner_text('#sheet h2')==page.evaluate('i=>plain(i)',i)
    assert page.locator('.cell.hot').count()>1 or i==0
-  page.fill('#who','clara lessner')
+  page.fill('#who','clara zilberman')
   page.locator('#hits button').first.click()
-  assert 'Clara Lessner' in page.inner_text('#sheet')
+  assert 'Clara Zilberman (Lessner)' in page.inner_text('#sheet')
   # Path: goes through the chosen person, and switching branch changes the rest.
   page.click('[data-do=walk]')
-  assert page.locator('.step h3').last.inner_text()=='Clara Lessner'
+  assert page.locator('.step h3').all_inner_texts()[-2:]==['Clara Zilberman (Lessner)','Noe Zilberman']
   page.locator('.turn').first.click()
   assert page.locator('.step').count()>5
   page.click('[data-mode=tree]')

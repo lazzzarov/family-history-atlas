@@ -84,7 +84,10 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Acta de boda de Avram Lazarov y Elza Lessner: primero Bârlad, después Piatra Neamț y Târgu Ocna
 - [ ] Acta de nacimiento de Valerio Lazarov, 1935
 - [ ] CSIER de Bucarest: tabla de la comunidad de Bârlad de 1906 (fondo VI, expediente 498)
-- [ ] Registros civiles de Bârlad de 1901 a 1918, digitalizados: https://genealogica.ro/localitati/161801-barlad?activeTab=externe. Nacimientos con padre Lazarov, boda de Leon y Rebecca, muerte de Estera hacia 1918
+- [ ] **Elza:** abrir su posible boda en Bicazu Ardelean, enero de 1934, acta 1. Si el marido es Avram Lazarov, Ella Lesner (1904) es Elza
+- [ ] Bicaz: abrir las actas de Csibi Rozi (1903), Regina (1906) y Natali (1908) Lesner
+- [ ] Vaslui: catálogo del archivo, boda de Leon y Rebecca antes de 1901 y expediente de la ferretería
+- [x] Registros civiles de Bârlad de 1901 a 1918, digitalizados: https://genealogica.ro/localitati/161801-barlad?activeTab=externe. Nacimientos con padre Lazarov, boda de Leon y Rebecca, muerte de Estera hacia 1918
 - [ ] Farmacéutico Leon Lesner, Târgu Ocna: Decreto 134/1949 y sus actas; anexo VIII de la Ley 119/1948
 - [ ] Libro de Álvaro Santamarina, *Valerio Lazarov: una biografía con zoom* (2005, ISBN 978-84-96280-20-5)
 
