@@ -139,7 +139,7 @@
     "death": "",
     "birthplace": "",
     "deathplace": "",
-    "notes": "Tuvo una ferretería en Rumanía, «La Două Ciocane» («A los dos martillos»). Su nombre está en el rótulo, en una foto que conserva la familia.\nProbablemente estaba en la calle principal de Bârlad. El rótulo vecino termina en «…LENDID», y en esa calle estaba el Hotel Splendid, que se hundió en el terremoto de 1940. Si es ese hotel, la foto es anterior.\nhttps://www.ziarulobiectiv.ro/legendele-barladului-viata-de-altadata-pe-strada-strada-principala-povesti-cu-farmec-din-spatele-zidurilor-care-nu-mai-sunt-si-negustorii-de-faima-ai-urbei/\nPadre de Avram según una recopilación rumana. Geni da a Avram como hijo de Leon y Rebecca, con seis hermanos. MyHeritage confirma que ese Avram es el marido de Elza Lessner: también le da seis hermanos, entre ellos Sheina (Jeni) Brudiu y Clara Cohen. Son árboles que editan los usuarios; falta un documento.\nEn una entrevista, Valerio contó que su abuelo paterno era ruso, huyó tras la Revolución de 1917 y se casó en Rumanía, pero no dijo su nombre. Si el árbol de Geni es correcto, Leon ya tenía una hija nacida hacia 1907 o antes. La fecha de la huida o la de la boda podrían estar mal recordadas.\nhttps://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/\nPista: el archivo CSIER de Bucarest conserva una lista de 1906 de miembros de la comunidad judía de Bârlad (fondo VI, expediente 498). Si Leon aparece en ella, llegó antes de 1917.\nhttps://csier.ro/documente/arhiva/Fond6.pdf\nPista sin confirmar: el anuario comercial de 1912 cita en Bârlad a un «Lazarovici Leon», carpintero, en la calle Principele Nicolae. El de 1924–25 lo sitúa en la misma calle. En esa calle estaban también en 1912 un Haim Bercu, pintor de casas, y un Aron Bercu, sastre: los nombres del padre y de un hermano de Rebecca. El apellido no es exactamente Lazarov y el anuario no indica parentesco. Si es él, ya vivía en Bârlad antes de 1917.\nhttps://bibgtkneamt.ebibliophil.ro/d.php?l=bjn_anuarul-socec-partea-v-neamt-vlasca-1912-pdf-w52dj5y2#page=314",
+    "notes": "Tuvo una ferretería en Rumanía, «La Două Ciocane» («A los dos martillos»). Su nombre está en el rótulo, en una foto que conserva la familia.\nProbablemente estaba en la calle principal de Bârlad. El rótulo vecino termina en «…LENDID», y en esa calle estaba el Hotel Splendid, que se hundió en el terremoto de 1940. Si es ese hotel, la foto es anterior.\nhttps://www.ziarulobiectiv.ro/legendele-barladului-viata-de-altadata-pe-strada-strada-principala-povesti-cu-farmec-din-spatele-zidurilor-care-nu-mai-sunt-si-negustorii-de-faima-ai-urbei/\nPadre de Avram según una recopilación rumana. Geni da a Avram como hijo de Leon y Rebecca, con seis hermanos. MyHeritage confirma que ese Avram es el marido de Elza Lessner: también le da seis hermanos, entre ellos Sheina (Jeni) Brudiu y Clara Cohen. Son árboles que editan los usuarios; falta un documento.\nEn una entrevista, Valerio contó que su abuelo paterno era ruso, huyó tras la Revolución de 1917 y se casó en Rumanía, pero no dijo su nombre. Si el árbol de Geni es correcto, Leon ya tenía una hija nacida hacia 1907 o antes. La fecha de la huida o la de la boda podrían estar mal recordadas.\nhttps://evelinepauna.ro/2016/08/11/in-memoriam-valeriu-lazarov/\nPista: el archivo CSIER de Bucarest conserva una lista de 1906 de miembros de la comunidad judía de Bârlad (fondo VI, expediente 498). Si Leon aparece en ella, llegó antes de 1917.\nhttps://csier.ro/documente/arhiva/Fond6.pdf\nPista sin confirmar: el anuario comercial de 1912 cita en Bârlad a un «Lazarovici Leon», carpintero, en la calle Principele Nicolae. El de 1924–25 lo sitúa en la misma calle. En esa calle estaban también en 1912 un Haim Bercu, pintor de casas, y un Aron Bercu, sastre: los nombres del padre y de un hermano de Rebecca. El apellido no es exactamente Lazarov y el anuario no indica parentesco. Si es él, ya vivía en Bârlad antes de 1917.\nhttps://bibgtkneamt.ebibliophil.ro/d.php?l=bjn_anuarul-socec-partea-v-neamt-vlasca-1912-pdf-w52dj5y2#page=314\nEse anuario de 1912 cita las seis ferreterías de Bârlad, y ninguna es de Leon. Tampoco nombra el Hotel Splendid entre los hoteles. Si la tienda de la foto estaba en Bârlad, probablemente abrió después de 1912.\nhttps://bibgtkneamt.ebibliophil.ro/d.php?l=bjn_anuarul-socec-partea-v-neamt-vlasca-1912-pdf-w52dj5y2#page=310",
     "source": "R",
     "status": "probable",
     "generation": 4,
@@ -9846,6 +9846,31 @@
      "retrato-160.webp",
      236,
      307
+    ]
+   ]
+  },
+  {
+   "id": "anuario-1912",
+   "kind": "book",
+   "year": 1912,
+   "people": [
+    11,
+    274
+   ],
+   "url": "https://bibgtkneamt.ebibliophil.ro/d.php?l=bjn_anuarul-socec-partea-v-neamt-vlasca-1912-pdf-w52dj5y2#page=314",
+   "title": [
+    "¿Leon Lazarov y Haim Bercu en Bârlad? Anuario de 1912",
+    "Leon Lazarov and Haim Bercu in Bârlad? 1912 directory"
+   ],
+   "text": [
+    "Página 938 del anuario comercial Socec. Entre los carpinteros («Tâmplari») aparece «Lazarovici Leon»; entre los pintores de casas («Zugravi»), «Bercu Haim». Los dos, en la calle Principele Nicolae. Encajan con el Leon Lazarov y su suegro, pero no está confirmado: el apellido varía y no se indica parentesco.",
+    "Page 938 of the Socec trade directory. “Lazarovici Leon” is among the joiners (“Tâmplari”) and “Bercu Haim” among the house painters (“Zugravi”). Both are on Principele Nicolae street. They fit Leon Lazarov and his father-in-law, but this is unconfirmed: the surname differs and no relationship is stated."
+   ],
+   "images": [
+    [
+     "anuario-1912-1.webp",
+     685,
+     515
     ]
    ]
   }

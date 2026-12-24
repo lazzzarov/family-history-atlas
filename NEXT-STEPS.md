@@ -58,7 +58,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Samuel Lazarov, ingeniero, nacido en 1901: acta de nacimiento y boda de 1935 con Angela Nacht en Bucarest
 - [ ] Comunidad judía de Bârlad, 1869–1899: microfilm en los Archivos Centrales de la Historia del Pueblo Judío, Jerusalén (referencia I.206)
 - [ ] Bârlad: buscar también el apellido **Lazarovici** en los registros de 1895 a 1920. ¿Era Leon carpintero en la calle Principele Nicolae?
-- [ ] Anuario de 1912, Bârlad: leer las páginas anteriores a la 309 del escaneo, por si aparece una ferretería
+- [x] Anuario de 1912, Bârlad: leer las páginas anteriores a la 309 del escaneo, por si aparece una ferretería → seis ferreterías, ninguna de Leon
 - [ ] Anuario de 1924–25: ver en qué oficio figuran los Lazarovici (imágenes 749 y 753; piden un captcha)
 - [ ] MyHeritage: un árbol tiene la fecha de nacimiento de Elza Lessner, oculta por ser de pago
 - [ ] Libro de Corneliu Stoica, *Obștea evreilor din Târgu Ocna* (2019)

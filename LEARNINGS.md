@@ -111,3 +111,4 @@ This repository is public. For living relatives, record names and relationships 
 - IGRA: 161 results for לסנר and 108 for לזרוב were read, and none is the family. A Lazarov with a father Shmuel arrived in 1951; the mother's name does not match Angela, so it is only a weak lead for Samuel's children.
 - A Lesner family of Bicaz and Piatra Neamț (Herman and Janca) may be cousins of Avram Lessner. Not proven.
 - Two FamilySearch and MyHeritage trees repeat the Geni family without sources. They add no independent proof.
+- Read on the scan: the 1912 directory's list of Bârlad hardware shops (printed p. 934) has six names (Anastasiu, Broder, Mayer, Nuchăm, Petroff, Züssman), not Leon. The hotels do not include a Splendid. If the photo shows Bârlad, it was probably taken between 1912 and 1940. A text search of all the Bârlad pages found no other Lazarovici except Herșcu, a leather merchant.
