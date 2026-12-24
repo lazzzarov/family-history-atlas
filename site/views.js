@@ -229,7 +229,7 @@ const DOCS=(bundle?.docs||[]).map(d=>({...d})),docsOf=list(),MONTHS=lang=>[...Ar
  for(const a of docsOf)a.sort((x,y)=>/portrait|photo/.test(y.kind)-/portrait|photo/.test(x.kind)||y.images.length-x.images.length||x.year-y.year)}
 const FACE={};for(const d of DOCS)if(d.face)FACE[d.people[0]]='docs/'+d.face
 const titleOf=d=>d.key?src(d.key)[0]:d.title[lang==='es'?0:1],textOf=d=>d.key?src(d.key)[2]:d.text[lang==='es'?0:1],host=d=>d.url?new URL(d.url).host.replace('www.',''):''
-const KINDS={photo:()=>L('Fotos de la familia','Family photos'),letter:()=>L('Cartas y papeles','Letters and papers'),portrait:()=>L('Retratos','Portraits'),gazette:()=>L('Boletines oficiales','Official gazettes'),book:()=>L('Libros antiguos','Old books'),web:()=>L('Páginas y archivos','Websites and archives')}
+const KINDS={photo:()=>L('Fotos de la familia','Family photos'),letter:()=>L('Cartas y papeles','Letters and papers'),portrait:()=>L('Retratos','Portraits'),record:()=>L('Actas del registro civil','Civil records'),gazette:()=>L('Boletines oficiales','Official gazettes'),book:()=>L('Libros antiguos','Old books'),web:()=>L('Páginas y archivos','Websites and archives')}
 const thumb=d=>'docs/t/'+d.id+'.webp',badge=i=>FACE[i]?'<i class="face" style="background-image:url('+FACE[i]+')"></i>':'<i>'+letters(i)+'</i>'
 const card=(d,extra='')=>'<button class="doc '+d.kind+'" data-doc="'+d.id+'"'+extra+' aria-label="'+attr(titleOf(d))+'">'+(d.images.length?'<img loading="lazy" alt="" src="'+thumb(d)+'" width="'+d.images[0][1]+'" height="'+d.images[0][2]+'">':'<span><b>'+esc(titleOf(d))+'</b><small>'+host(d)+'</small></span>')+'</button>'
 const docModes=['bubbles','wall','index'],HASH={fan:'abanico',tree:'arbol',walk:'camino',bubbles:'documentos',wall:'galeria',index:'indice'},layer=()=>({fan:$('fan'),tree:world,bubbles:$('web'),wall:$('wall')})[mode]
@@ -297,7 +297,7 @@ function lifeOf(i){
 // Timeline told as stories: dated documents first, then every other dated event
 let telling=true
 function stories(){
- const out=DOCS.filter(d=>d.year&&(d.kind==='letter'||d.kind==='gazette')).map(d=>({date:''+d.year,text:titleOf(d),more:textOf(d),people:d.people,doc:d})),
+ const out=DOCS.filter(d=>d.year&&/letter|gazette|record/.test(d.kind)).map(d=>({date:''+d.year,text:titleOf(d),more:textOf(d),people:d.people,doc:d})),
   add=(date,text,place,ps)=>{const y=date.slice(0,4);if(!out.some(o=>o.date.slice(0,4)===y&&o.people.some(i=>ps.includes(i))&&(o.doc||o.text===text)))out.push({date,text,place,people:ps})}
  for(const e of bundle?.life||[])add(e.date,e.text,e.place,e.people)
  for(const [y,i,place,title] of events)if(i<N){const [text,...more]=tr(title).replace(/^\d{4}-\d\d-\d\d · /,'').split(' · ');if(!/^(Nace|Nacimiento|Birth|Born)/.test(text)){add(''+y,text,tr(place||''),[i]);const o=out[out.length-1];if(o.text===text&&more.length)o.more=more.join(' · ')}}

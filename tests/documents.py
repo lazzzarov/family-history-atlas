@@ -36,7 +36,7 @@ with sync_playwright() as p:
   page.click('nav button:nth-child(3)')
   years=[int(x) for x in page.locator('.stories .yr').all_inner_texts() if x]
   assert years==sorted(years) and len(years)>40,years[:5]
-  assert page.locator('.stories .doc').count()==page.evaluate("atlasDocs.all.filter(d=>d.year&&(d.kind==='letter'||d.kind==='gazette')).length")
+  assert page.locator('.stories .doc').count()==page.evaluate("atlasDocs.all.filter(d=>d.year&&/letter|gazette|record/.test(d.kind)).length")
   page.locator('.stories .doc').first.click();assert page.locator('#viewer').is_visible();page.keyboard.press('Escape')
   page.fill('#q','mistral');assert 0<page.locator('.stories li').count()<10
   page.fill('#q','');page.click('[data-tell=""]');assert page.locator('.life').count()>50
