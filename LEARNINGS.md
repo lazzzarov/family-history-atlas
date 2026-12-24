@@ -105,3 +105,9 @@ This repository is public. For living relatives, record names and relationships 
 - Demetrio Mestre: parents, wife's first name and grave not found. The free online birth certificate service excludes entries before 1950; write to the Medina del Campo registry.
 - Gumersindo Pacheco and Narcisa Reyes: no record found. Two Bayamo radio announcers surnamed Pacheco Reyes may be relatives (search summary only). Bayamo's church books before 1869 were lost in the fire; later ones may survive.
 - First cousins of Valerio Lazarov: two are named, Wilhelm Braunstein (son of Sara) and Silviu Lessner (son of Leon). Geni also hides one child of Zelig and one of Clara Cohen, and a third child of Avram and Clara Lessner. It lists no children for Toni, Samuel or Sheina. Web searches in Romanian, Hebrew and English named nobody else.
+- 1912 trade directory (Socec, part V, Bârlad): a joiner Leon Lazarovici, a house painter Haim Bercu (both printed p. 938) and a tailor Aron Bercu (p. 933) are all on Principele Nicolae street. Leon Lazarovici is still there in 1924–25. This fits Leon Lazarov, his father-in-law and a brother-in-law. The surname differs and no relationship is stated. If it is him, he was in Bârlad before 1917.
+- Grave indexes now back two Geni links: Ghizela Weintraub's father was Chaim (Holon, 1983), and Wilhelm Braunstein's parents were Natan and Sarah (Yarkon, 2008).
+- Rehovot register: Beca Kaiser was the daughter of David and Devora, as on Geni. Elza Zeiler (born about 1925) is not our Elza.
+- IGRA: 161 results for לסנר and 108 for לזרוב were read, and none is the family. A Lazarov with a father Shmuel arrived in 1951; the mother's name does not match Angela, so it is only a weak lead for Samuel's children.
+- A Lesner family of Bicaz and Piatra Neamț (Herman and Janca) may be cousins of Avram Lessner. Not proven.
+- Two FamilySearch and MyHeritage trees repeat the Geni family without sources. They add no independent proof.
