@@ -5304,6 +5304,66 @@
     "status": "probable",
     "generation": 9,
     "branch": "p"
+   },
+   {
+    "name": "Rolando (Pancho) Pacheco Reyes",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano de Elsa Pacheco, según la familia. Un locutor de Radio Bayamo llamado Rolando «Pancho» Pacheco Reyes aparece en el boletín del historiador de Bayamo de octubre de 2017: coinciden nombre, apodo, apellidos y ciudad. Visto solo en un buscador.\nhttp://hist.bayamo.ohc.cu/boletin/2017/octubre%202017/Boletin.html",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Rodolfo (Rudy) Pacheco Reyes",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano de Elsa Pacheco, según la familia.",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Guillermo (Piro) Pacheco Reyes",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano de Elsa Pacheco, según la familia. El mismo boletín de Bayamo cita a un locutor «Gumersindo \"Piro\" Pacheco Reyes». Es probablemente él: el apodo y los apellidos coinciden, y Gumersindo era el nombre de su padre. Quizá se llamaba Gumersindo Guillermo.\nhttp://hist.bayamo.ohc.cu/boletin/2017/octubre%202017/Boletin.html",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Raúl Pacheco Reyes",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermano de Elsa Pacheco, según la familia.",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 3,
+    "branch": "p"
+   },
+   {
+    "name": "Gladys Pacheco Reyes",
+    "birth": "",
+    "death": "",
+    "birthplace": "",
+    "deathplace": "",
+    "notes": "Hermana de Elsa Pacheco, según la familia.",
+    "source": "Relato familiar",
+    "status": "family",
+    "generation": 3,
+    "branch": "p"
    }
   ],
   "edges": [
@@ -10024,6 +10084,111 @@
     "type": "spouse",
     "status": "probable",
     "source": "Genealogía de Chile, familia Riesco · https://www.genealog.cl/Chile/R/Riesco/"
+   },
+   {
+    "a": 442,
+    "b": 277,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 442,
+    "b": 278,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 10,
+    "b": 442,
+    "type": "sibling",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 443,
+    "b": 277,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 443,
+    "b": 278,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 10,
+    "b": 443,
+    "type": "sibling",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 444,
+    "b": 277,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 444,
+    "b": 278,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 10,
+    "b": 444,
+    "type": "sibling",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 445,
+    "b": 277,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 445,
+    "b": 278,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 10,
+    "b": 445,
+    "type": "sibling",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 446,
+    "b": 277,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 446,
+    "b": 278,
+    "type": "parent",
+    "status": "family",
+    "source": "Relato familiar"
+   },
+   {
+    "a": 10,
+    "b": 446,
+    "type": "sibling",
+    "status": "family",
+    "source": "Relato familiar"
    }
   ]
  },
@@ -10681,7 +10846,12 @@
     438,
     439,
     440,
-    441
+    441,
+    442,
+    443,
+    444,
+    445,
+    446
    ]
   },
   {
@@ -12324,7 +12494,13 @@
     "Ella Lesner nació el 7 de noviembre de 1904 en Chisirig, Bicaz. Su padre, Avram Lesner, de 27 años, era empleado de comercio y firmó «Avram Lessner». Las notas al margen dicen que se casó en enero de 1934 en Bicazu Ardelean y que se fue a vivir a Israel. Podría ser Elza, la madre de Valerio, pero no está probado. Acta 105, imagen 59.",
     "Ella Lesner was born on 7 November 1904 in Chisirig, Bicaz. Her father, Avram Lesner, 27, was a commercial clerk and signed “Avram Lessner”. Margin notes say she married in January 1934 at Bicazu Ardelean and settled in Israel. She may be Elza, Valerio’s mother, but this is not proven. Act 105, image 59."
    ],
-   "images": [],
+   "images": [
+    [
+     "acta-ella-1.webp",
+     900,
+     614
+    ]
+   ],
    "credit": "Arhivele Naționale ale României"
   },
   {
@@ -12408,10 +12584,16 @@
     "Birth of Leon Lessner, Bicaz, 1915"
    ],
    "text": [
-    "Nació el 18 de octubre de 1915 en Ciungi, Bicaz. Su padre, Avram Lesner, de 38 años, era «exploatator de păduri» (contratista forestal) y firmó «A. Lessner». Su madre era Clara, «născută Noe Zilberman», de 34. Es la prueba del apellido de soltera de Clara y del oficio de Avram. Acta 76, imagen 78.",
-    "Born on 18 October 1915 in Ciungi, Bicaz. His father, Avram Lesner, 38, was an “exploatator de păduri” (forest contractor) and signed “A. Lessner”. His mother was Clara, “născută Noe Zilberman”, 34. It proves Clara’s maiden name and Avram’s trade. Act 76, image 78."
+    "Nació el 18 de octubre de 1915 en Ciungi, Bicaz. Su padre, Avram Lesner, de 38 años, era «exploatator de păduri» (contratista forestal) y firmó «A. Lessner». Su madre era Clara, «născută Noe Zilberman», de 34. Es la prueba del apellido de soltera de Clara y del oficio de Avram. Acta 76, imagen 78. En el margen, el sello rojo de 1962 por el que renunció a la ciudadanía rumana.",
+    "Born on 18 October 1915 in Ciungi, Bicaz. His father, Avram Lesner, 38, was an “exploatator de păduri” (forest contractor) and signed “A. Lessner”. His mother was Clara, “născută Noe Zilberman”, 34. It proves Clara’s maiden name and Avram’s trade. Act 76, image 78. In the margin, the red 1962 stamp recording that he gave up Romanian citizenship."
    ],
-   "images": [],
+   "images": [
+    [
+     "acta-leon-lessner-1.webp",
+     876,
+     1400
+    ]
+   ],
    "credit": "Arhivele Naționale ale României"
   },
   {
@@ -12451,7 +12633,13 @@
     "Murió el 21 de agosto de 1918 en Principele Nicolae 19, con 55 años. Había nacido en Iași y estaba casada con Haim Bercovici, jornalero. Sus padres eran «necunoscuți» (desconocidos). Comunicó la muerte Leon Lazarov, hojalatero, de 53 años, que vivía en la misma casa. Acta 997, imagen 202.",
     "She died on 21 August 1918 at 19 Principele Nicolae street, aged 55. Born in Iași, she was married to Haim Bercovici, a labourer. Her parents were “necunoscuți” (unknown). The death was reported by Leon Lazarov, a tinsmith aged 53, who lived in the same house. Act 997, image 202."
    ],
-   "images": [],
+   "images": [
+    [
+     "acta-estera-1.webp",
+     900,
+     614
+    ]
+   ],
    "credit": "Arhivele Naționale ale României"
   },
   {
@@ -12468,10 +12656,16 @@
     "Grave of Solomon Brudiu, Holon, 1966"
    ],
    "text": [
-    "Ficha de la tumba de סולומון ברודיו (Solomon Brudiu), muerto el 30 de agosto de 1966 y enterrado en Holon (Israel). Era hijo de Elisha y venía de Galați (Rumanía). Muy probablemente es el marido de Sheina Lazarov, hermana de Avram.",
-    "Grave record of סולומון ברודיו (Solomon Brudiu), who died on 30 August 1966 and is buried in Holon, Israel. He was the son of Elisha and came from Galați, Romania. Very probably the husband of Sheina Lazarov, Avram’s sister."
+    "Ficha de la tumba de סולומון ברודיו (Solomon Brudiu), muerto el 30 de agosto de 1966 y enterrado en Holon (Israel). Era hijo de Elisha y venía de Galați (Rumanía). Muy probablemente es el marido de Sheina Lazarov, hermana de Avram. La lápida dice «בן אלישע» (hijo de Elisha) sobre el apellido ברודיו.",
+    "Grave record of סולומון ברודיו (Solomon Brudiu), who died on 30 August 1966 and is buried in Holon, Israel. He was the son of Elisha and came from Galați, Romania. Very probably the husband of Sheina Lazarov, Avram’s sister. The stone reads “בן אלישע” (son of Elisha) above the surname ברודיו."
    ],
-   "images": [],
+   "images": [
+    [
+     "tumba-brudiu-1.webp",
+     320,
+     239
+    ]
+   ],
    "credit": "JewishGen"
   },
   {
