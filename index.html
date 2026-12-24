@@ -438,6 +438,14 @@ function untangle(rows,r){
   return out
  }
  const sum=w=>w.reduce((a,b)=>a+b,0),memo=rows.join('|')
+ // Families in a row (people joined by marriage or as siblings) keep their inner order and move as one, under their children.
+ const byKids=(v,below)=>{
+  const at=new Map(below.map((i,k)=>[i,k])),now=new Set(v),unit=new Map(),units=[]
+  for(const i of v)if(!unit.has(i)){const u=[...reach([i],j=>[...r.partners.get(j),...r.siblings.get(j)].filter(q=>now.has(q)))];const set=new Set(u);const t=v.filter(q=>set.has(q));units.push(t);for(const q of t)unit.set(q,t)}
+  let last=-Infinity
+  const keyed=units.map((t,k)=>{const cs=t.flatMap(i=>r.children.get(i)).filter(c=>at.has(c)).map(c=>at.get(c));if(cs.length)last=cs.reduce((a,b)=>a+b,0)/cs.length;return [last,k,t]})
+  return keyed.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).flatMap(x=>x[2])
+ }
  if(untangle.memo===memo)return untangle.rows
  let top=rows,score=tangle(rows,r)
  for(let turn=0,was=-1;turn<4&&was!==sum(score);turn++){
@@ -446,6 +454,14 @@ function untangle(rows,r){
    const v=[...top];v[s]=sort(v[s],v[s-1],v[s+1],flip);n=pairs
    for(let j=s+1;j<end;j++)v[j]=sort(v[j],v[j-1],v[j+1])
    const next=tangle(v,r,score,s,end);if(sum(next)<sum(score)){score=next;top=v}
+  }
+ }
+ // Then the other way: older rows follow their children below, from the youngest row upwards.
+ for(let turn=0,was=-1;turn<4&&was!==sum(score);turn++){
+  was=sum(score)
+  for(let s=rows.length-2;s>=0;s--)for(const end of [s,0]){
+   const v=[...top];for(let j=s;j>=end;j--)v[j]=byKids(v[j],v[j+1])
+   const next=tangle(v,r);if(sum(next)<sum(score)){score=next;top=v}
   }
  }
  untangle.memo=memo;untangle.rows=top

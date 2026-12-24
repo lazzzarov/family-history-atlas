@@ -157,3 +157,10 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 ## Imágenes pendientes
 - [ ] Library of Congress caída el 24 de diciembre: añadir las páginas de las guías de Bucarest de 1965 y 1970 y del anuario de 1924–25, p. 745
 - [ ] Lápida de Elza Zeiler, Rehovot, 2003 (cementerio viejo, sección יד, fila ח, plaza 16): ¿qué edad da?
+
+## Mestre
+- [ ] Partida de bautismo de Demetrio (Medina del Campo, hacia el 9–12 de abril de 1894): Archivo General Diocesano de Valladolid; o inscripción de nacimiento en el Registro Civil de Medina del Campo
+- [ ] Expediente de quintas de 1915 en el Archivo Municipal de Medina del Campo (suele nombrar a los padres)
+- [ ] Padrón municipal 1890–1910, calle de Padilla 7 (casa de Anacleto Mestre)
+- [ ] Crónicas del 6 de junio de 1941 (Libertad, Diario Regional, El Norte de Castilla)
+- [ ] Índice de la Plaza Mayor (catálogo «La Plaza Mayor de Medina del Campo», 2011): fichas de Anacleto Mestre García y Esteban Mestre Fernández

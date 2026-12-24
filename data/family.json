@@ -775,7 +775,7 @@
     "death": "1971-02-21",
     "birthplace": "Medina del Campo",
     "deathplace": "Madrid",
-    "notes": "Abuelo materno de Jesús María Díez Mestre. La familia confirma que la madre de Jesús María era hermana de Policarpo, Fermín y Juan, los hijos conocidos de Demetrio. Empleado de Telefónica desde al menos 1931, delegado en Canarias en 1933 y después director general. Procurador en Cortes entre 1943 y 1946. Medina del Campo lo declaró hijo predilecto en 1941.\nPista sin confirmar: un Anacleto Mestre, carpintero y ebanista, se anunciaba en un periódico de Medina del Campo en 1891, tres años antes de nacer Demetrio, y un Anacleto Mestre Fernández en una lista oficial de 1938. Podrían ser su padre y su hermano.\nUn Demetrio Mestre, probablemente él, colaboraba en el semanario Cultura Medinense, de Medina del Campo, hacia 1917.\nhttps://www.museoferias.net/cultura-medinense-semanario-catolico-independiente/\nEn 1966 recibió la Gran Cruz de Cisneros, según Historia de la Telefonía.\nEl anuncio de Anacleto Mestre salió el 4 de mayo de 1891 en «El Medinense». Tenía el taller en la calle de Padilla, 7, y también hacía ataúdes. Su parentesco con Demetrio no está probado.\nhttps://archivos.museoferias.net/uploads/r/archivo-municipal-de-medina-del-campo-2/a/5/d/a5dc3d4ea65480ea47315ca309700128aaab31e4ad43b30c7173dc95830194c3/EM_1891_05_04.pdf",
+    "notes": "Abuelo materno de Jesús María Díez Mestre. La familia confirma que la madre de Jesús María era hermana de Policarpo, Fermín y Juan, los hijos conocidos de Demetrio. Empleado de Telefónica desde al menos 1931, delegado en Canarias en 1933 y después director general. Procurador en Cortes entre 1943 y 1946. Medina del Campo lo declaró hijo predilecto en 1941.\nPista sin confirmar: un Anacleto Mestre, carpintero y ebanista, se anunciaba en un periódico de Medina del Campo en 1891, tres años antes de nacer Demetrio, y un Anacleto Mestre Fernández en una lista oficial de 1938. Podrían ser su padre y su hermano.\nUn Demetrio Mestre, probablemente él, colaboraba en el semanario Cultura Medinense, de Medina del Campo, hacia 1917.\nhttps://www.museoferias.net/cultura-medinense-semanario-catolico-independiente/\nEn 1966 recibió la Gran Cruz de Cisneros, según Historia de la Telefonía.\nEl anuncio de Anacleto Mestre salió el 4 de mayo de 1891 en «El Medinense». Tenía el taller en la calle de Padilla, 7, y también hacía ataúdes. Su parentesco con Demetrio no está probado.\nhttps://archivos.museoferias.net/uploads/r/archivo-municipal-de-medina-del-campo-2/a/5/d/a5dc3d4ea65480ea47315ca309700128aaab31e4ad43b30c7173dc95830194c3/EM_1891_05_04.pdf\nEn 1915 pagó 1.000 pesetas para reducir su servicio militar; la Gaceta de Madrid del 28 de abril de 1916 manda devolvérselas.\nMedina lo nombró hijo predilecto en junio de 1941. Lo contaron Libertad, Diario Regional y El Norte de Castilla el 6 de junio de 1941. Esas crónicas podrían nombrar a sus padres. En 1943 y 1944 presidió la Casa de Valladolid en Madrid.\nhttps://dialnet.unirioja.es/descarga/articulo/2361401.pdf\nPista sin confirmar: un índice del archivo municipal de Medina del Campo sobre la Plaza Mayor cita a un Anacleto Mestre García y a un Esteban Mestre Fernández, este con una licencia para abrir un cine, quizá hacia 1914–1916. Lo hemos visto solo en el resumen de un buscador, sin poder abrir el documento. Esteban lleva los mismos dos apellidos que Demetrio: podría ser su hermano.",
     "source": "Relato familiar · Historia de la Telefonía · https://historiatelefonia.com/protagonistas/personajes/",
     "status": "family",
     "generation": 4,
@@ -13123,6 +13123,31 @@
    ],
    "images": [],
    "credit": "Ziare.com"
+  },
+  {
+   "id": "g1916-mestre",
+   "kind": "gazette",
+   "year": 1916,
+   "people": [
+    64
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE/1916/119/A00169-00170.pdf",
+   "title": [
+    "Demetrio Mestre, quinto de 1915, en la Gaceta de Madrid",
+    "Demetrio Mestre, 1915 conscript, in the Gaceta de Madrid"
+   ],
+   "text": [
+    "Gaceta de Madrid del 28 de abril de 1916, página 169. Una real orden manda devolver el dinero que varios mozos habían pagado para servir menos tiempo en filas. Entre ellos: «Demetrio Mestre Fernández. 1915. Medina del Campo. Valladolid», con 1.000 pesetas ingresadas el 9 de febrero de 1915. Confirma que era de Medina del Campo y del reemplazo de 1915, el que le tocaba por haber nacido en 1894.",
+    "Gaceta de Madrid, 28 April 1916, page 169. A royal order refunds the money several young men had paid to serve less time in the ranks. Among them: “Demetrio Mestre Fernández. 1915. Medina del Campo. Valladolid”, with 1,000 pesetas paid on 9 February 1915. It confirms he was from Medina del Campo and in the 1915 call-up, the one for men born in 1894."
+   ],
+   "images": [
+    [
+     "g1916-mestre-1.webp",
+     1000,
+     144
+    ]
+   ],
+   "credit": "Boletín Oficial del Estado"
   }
  ],
  "life": [
