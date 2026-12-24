@@ -2,7 +2,7 @@
 
 Written 22 December 2026. The site has 274 people: 33 are backed by a source that states the fact, 49 come from the family, 171 are probable and 21 are only possible. Each profile on the site lists its own sources. This file keeps the picture as a whole, including the searches that failed.
 
-This repository is public. For living relatives, record names and relationships only.
+This repository is public. Living relatives are included and worth searching for: record their names and relationships, never addresses, contact details or exact birth dates.
 
 ## Where each branch stands
 
@@ -112,3 +112,8 @@ This repository is public. For living relatives, record names and relationships 
 - A Lesner family of Bicaz and Piatra Neamț (Herman and Janca) may be cousins of Avram Lessner. Not proven.
 - Two FamilySearch and MyHeritage trees repeat the Geni family without sources. They add no independent proof.
 - Read on the scan: the 1912 directory's list of Bârlad hardware shops (printed p. 934) has six names (Anastasiu, Broder, Mayer, Nuchăm, Petroff, Züssman), not Leon. The hotels do not include a Splendid. If the photo shows Bârlad, it was probably taken between 1912 and 1940. The only other Lazarovici seen in Bârlad is Herșcu, a leather merchant. The text layer is poor and missed him, so a text search alone proves nothing.
+- Why surnames vary: many Jewish families in Romania used the father's name, and fixed surnames came late and unevenly (the 1895 name law accepted the name someone was commonly known by). -ovici is the usual ending in Romania, -ov in Russia and Bulgaria. “Zis” means “known as”. Hebrew omits vowels and double letters, hence Lessner / Lesner. A Lazarov is not necessarily Russian: it is also a Bulgarian Jewish surname. No rule against -ov or -ovici was found.
+- Search Lazarov and Lazarovici separately. Sound-alike searches treat them as different names.
+- All the Bârlad pages of the 1912 directory were read on the scan: only two Lazarovici (Leon, Herșcu) and no Lazarov. It names owners, not shops.
+- The town of the shop photo is less certain than we thought: Bucharest also had a Hotel Splendid, and local memory places the Iacob brothers' hardware shop near Bârlad's.
+- Spain's and the United States' marriage registers cannot be searched by name online for recent weddings. Surnames of living in-laws have to come from the family.

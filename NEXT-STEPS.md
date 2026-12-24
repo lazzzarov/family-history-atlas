@@ -61,6 +61,10 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [x] Anuario de 1912, Bârlad: leer las páginas anteriores a la 309 del escaneo, por si aparece una ferretería → seis ferreterías, ninguna de Leon
 - [ ] Anuario de 1924–25: ver en qué oficio figuran los Lazarovici (imágenes 749 y 753; piden un captcha)
 - [ ] MyHeritage: un árbol tiene la fecha de nacimiento de Elza Lessner, oculta por ser de pago
+- [ ] Anuarios Socec de 1923, 1924–25 y 1925–26, Bârlad: leer «Fierărie» y «Tâmplari». Si Leon pasa de carpintero a ferretero, o figura con los dos apellidos, casi lo confirma: https://www.loc.gov/item/ca28001063/
+- [ ] Comparar la foto de la tienda con postales antiguas de la Strada Principală de Bârlad
+- [ ] genealogyindexer.org: buscar `Lazarovici Barlad`, `Lazarov Barlad` y `ciocane` (el buscador no funcionaba)
+- [ ] Apellidos que faltan: Gabriela (Sergio), Marga (Lucas) y nombre del marido de María Dolores, Tárrega
 - [ ] Libro de Corneliu Stoica, *Obștea evreilor din Târgu Ocna* (2019)
 
 **Geni** (cuenta)
