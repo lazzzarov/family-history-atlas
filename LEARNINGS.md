@@ -129,3 +129,6 @@ This repository is public. Living relatives are included and worth searching for
 - v2 asks if the joiner on Principele Nicolae was another man, because Leon lived at Veisa 5. Estera’s 1918 death record (v1) puts Leon at Principele Nicolae 19, which supports one man.
 - Toba’s margin: v1 read a certificate of 1958, v2 a divorce from Samoil Cohn in 1955. Both may be there. Re-read image 172.
 - The Rehovot grave of Natalia Lesner is not Natali Lesner of Bicaz (1908): the burial register gives age 59 in 1980, so born about 1921.
+- genealog.cl (Genealogía de Chile, de M. Pilleux) recoge muchas líneas chilenas, pero avisa de «errores u omisiones» y a menudo cita árboles de Geni o FamilySearch. Vale como fuente secundaria, nunca como prueba.
+- Choca con Roa en tres puntos: el padre de Juan Antonio Droguett, los padres de María del Carmen Morales y el lugar de nacimiento de Manuel Riesco. Mantenemos a Roa.
+- Una persona antigua sin enlace con el resto del árbol no se puede añadir: su ficha queda suelta y no se abre. Si falta el eslabón, va en las notas.

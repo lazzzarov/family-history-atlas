@@ -139,3 +139,10 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Bârlad, defunciones de 1904, imagen 301: ¿es Roza? https://descopera.arhivelenationale.ro/cota/?cid=14966425
 - [ ] ¿Quiénes son Frida Schraiter Oringer y Simona Nissan? Están etiquetadas con Sheina en una foto de Geni
 - [ ] Moisă Aron Lesner, de Piatra Neamț, casado en Huși en 1907: ¿pariente de Avram Lessner?
+
+## Pistas de Baeza y Pacheco
+- [ ] Acta de boda civil de Alberto Baeza Espiñeira y Julia Flores, Recoleta (Santiago), 5 de mayo de 1912, nº 151
+- [ ] Acta de nacimiento del poeta Alberto Baeza Flores, 11 de enero de 1914: probaría sus padres
+- [ ] ¿Tenía Elsa Pacheco hermanos llamados Gumersindo (Piro) y Rolando (Pancho)? Dos locutores de Radio Bayamo con esos nombres
+- [ ] Bautismo de Mercedes Droguett, Rancagua, hacia 1770: diría quién era su padre
+- [ ] Padres de Antonio de Espiñeira, de Galicia, y de Rosa de Cienfuegos y de Eusebio de Morales
