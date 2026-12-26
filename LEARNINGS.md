@@ -155,3 +155,5 @@ This repository is public. Living relatives are included and worth searching for
 - The gazettes spell Demetrio Mestre "Mestres" (1935, 1936, 1945). Search both.
 - Santiago de Larraín names his own parents in his 1736 entail deed: the best evidence for that stretch of the line, though we only have a printed copy.
 - Keep one readable crop per document. Do not add full pages plus enlargements of the same lines, menus, or long name lists.
+- The site is published encrypted (build-locked.mjs). Tests still run on dist/public, the unlocked local copy; tests/locked.py checks the locked one. A new way of showing a picture must go through `asset()` in site/views.js.
+- d3.min.js 7.9.0 and motion.min.js 12.23.12 in site/vendor were compared with the official npm packages on 26 Dec 2026: identical.

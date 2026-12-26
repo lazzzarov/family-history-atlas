@@ -21,6 +21,22 @@ The hosted atlas uses the owner-only Sites login. Keep that audience unchanged. 
 
 **Download backup** includes all editable records and relationships in plain JSON. Keep this file private. The offline overlay still covers the first 13 names and original seed event. The curated GEDCOM covers only the original verified relationships. Archival evidence and dates remain visible alongside user-entered events. Only known cities have map coordinates. The earlier offline guide describes the standalone file, which has no cloud saves.
 
+## Passwords
+
+The website is `dist/locked`: a sign-in page and one encrypted copy of the atlas per password, made by `node build-locked.mjs` after `node build-static.mjs`. Each copy holds only its own family lines, so a password cannot reveal another branch by looking inside the page. Pictures are encrypted one by one.
+
+| Password | Lines |
+|---|---|
+| master | all |
+| lazarov-lessner | Lazarov, Lessner |
+| docio-rosado | Docio, Rosado · Mayoralgo |
+| docio-rosado-mestre | the same plus Díez Mestre |
+| pacheco | Baeza · Pacheco |
+
+`data/access.json` holds a public key per role and its private key sealed with the password, so the automatic build needs no passwords. To change them, put one `role password` per line in a file outside the repository and run `node tools/set-passwords.mjs < file`. Never commit passwords. Capitals, spaces and accents do not matter when typing one.
+
+**The passwords protect the website, not this repository.** While the repository is public, anyone can read `data/family.json`, `site/docs` and their history on GitHub.
+
 ## Published interface
 
 `site/` holds what only the published page uses: `views.js` (Abanico, Árbol and Camino, the person panel and search) and `views.css`. `build-static.mjs` copies the folder and loads it after the script in `index.html`, whose data and tree layout it reuses. `site/vendor/` has D3, Motion and the Newsreader and Inter fonts with their licences; all are free to use. `#abanico`, `#arbol` and `#camino` link to each view. The first visit plays a short film of the tree from the oldest ancestor to today, then the fan opens first. Animations are off for visitors who ask for reduced motion.

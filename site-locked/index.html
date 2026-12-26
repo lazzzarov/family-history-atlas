@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Atlas familiar</title>
+<style>
+@font-face{font-family:Newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(vendor/newsreader-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(vendor/inter-latin-wght-normal.woff2) format('woff2')}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:grid;place-items:center;padding:24px;background:#f5f6f1;color:#20231d;font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+svg{position:fixed;left:50%;bottom:-150px;translate:-50% 0;width:max(1100px,120vw);z-index:-1}
+form{width:min(380px,100%);background:#fffffc;border-radius:26px;padding:30px 26px 26px;box-shadow:0 12px 50px #20231d1f;margin-bottom:16vh}
+h1{font:italic 400 38px/1.05 Newsreader,Georgia,serif;margin:0 0 6px}p{margin:0 0 22px;color:#62665b}
+label{display:block;font-weight:600;margin-bottom:6px}.box{position:relative}
+input[type=text],input[type=password]{width:100%;font:inherit;height:52px;border:1px solid #c5c8bc;border-radius:14px;padding:0 92px 0 16px;background:#fff;color:inherit}
+.box button{position:absolute;right:4px;top:4px;height:44px;padding:0 14px;border:0;background:none;color:#62665b;font:inherit;font-size:14px;cursor:pointer;border-radius:11px}
+.keep{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0;font-weight:400}.keep input{width:22px;height:22px;accent-color:#20231d}
+#go{width:100%;height:52px;border:0;border-radius:26px;background:#20231d;color:#fffffc;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}#go:disabled{opacity:.6}
+#say{min-height:24px;margin:12px 0 0;color:#a3301f}:focus-visible{outline:3px solid #7ba3cf;outline-offset:2px}
+</style></head><body>
+<svg viewBox="-600 -600 1200 600" aria-hidden="true"></svg>
+<form id="in" hidden><h1>Atlas familiar</h1><p>Un sitio privado para la familia.</p>
+<label for="word">Contraseña</label><div class="box"><input id="word" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="peek" aria-pressed="false">Mostrar</button></div>
+<label class="keep"><input id="keep" type="checkbox" checked>Recordar en este dispositivo</label>
+<button id="go">Entrar</button><p id="say" role="status"></p></form>
+<script>
+{
+const {salt,iterations,doors}="DOORS",$=i=>document.getElementById(i),bytes=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),RSA={name:'RSA-OAEP',hash:'SHA-256'}
+const tones=['#a9c4e2','#9fd3c6','#f0d08a','#c9bbe9','#b4d79f','#f0b8ae'],pt=(r,a)=>(r*Math.cos(a)).toFixed(1)+' '+(-r*Math.sin(a)).toFixed(1)
+let art='';for(let n=1;n<5;n++)for(let k=0;k<2**n;k++){const a=Math.PI*(1-k/2**n)-.006,b=Math.PI*(1-(k+1)/2**n)+.006,r=110*n+20,q=r+106;art+='<path fill="'+tones[Math.floor(k/2**n*6)]+'" opacity="'+(1-n*.17)+'" d="M'+pt(r,a)+'A'+r+' '+r+' 0 0 1 '+pt(r,b)+'L'+pt(q,b)+'A'+q+' '+q+' 0 0 0 '+pt(q,a)+'Z"/>'}
+document.querySelector('svg').innerHTML=art
+// A remembered device keeps the unlocked key, which the browser will not hand out, and never the password.
+const store=(mode,run)=>new Promise((ok,no)=>{const q=indexedDB.open('atlas',1);q.onupgradeneeded=()=>q.result.createObjectStore('keys');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('keys',mode),r=run(t.objectStore('keys'));t.oncomplete=()=>{q.result.close();ok(r.result)};t.onerror=()=>no(t.error)}})
+async function enter(n,key){
+ const own=await crypto.subtle.unwrapKey('raw',bytes(doors[n].key),key,RSA,'AES-GCM',false,['decrypt'])
+ const res=await fetch('a/'+n,{cache:'no-cache'});if(!res.ok)throw Error('net')
+ const data=new Uint8Array(await res.arrayBuffer())
+ const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},own,data.subarray(12))
+ const page=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ document.open();document.write(page);document.close()
+}
+const usable=self.crypto?.subtle&&self.DecompressionStream
+const ask=()=>{$('in').hidden=false;if(!usable){$('go').disabled=true;$('say').textContent='Este navegador es demasiado antiguo. Actualízalo para entrar.'}}
+$('peek').onclick=()=>{const on=$('word').type==='password';$('word').type=on?'text':'password';$('peek').textContent=on?'Ocultar':'Mostrar';$('peek').setAttribute('aria-pressed',on)}
+$('in').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('go').textContent='Abriendo…';$('say').textContent=''
+ try{
+  const word=$('word').value.normalize('NFD').toLowerCase().replace(/[\s\u0300-\u036f]/g,''),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(word),'PBKDF2',false,['deriveKey'])
+  const lock=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(salt),iterations},base,{name:'AES-GCM',length:256},false,['unwrapKey'])
+  for(const [n,d] of doors.entries()){
+   const key=await crypto.subtle.unwrapKey('pkcs8',bytes(d.privateKey),lock,{name:'AES-GCM',iv:bytes(d.iv)},RSA,false,['unwrapKey']).catch(()=>null)
+   if(!key)continue
+   if($('keep').checked)await store('readwrite',s=>s.put({n,key,door:d.privateKey},'me')).catch(()=>{})
+   return await enter(n,key)
+  }
+  $('say').textContent='Esa contraseña no es correcta. Revisa las palabras, los guiones y el signo final.'
+ }catch{$('say').textContent='No se ha podido abrir. Comprueba la conexión e inténtalo de nuevo.'}
+ $('go').disabled=false;$('go').textContent='Entrar'}
+;(async()=>{const me=usable&&await store('readonly',s=>s.get('me')).catch(()=>null)
+ // A changed password replaces the door, so an old remembered key stops working.
+ if(me&&doors[me.n]?.privateKey===me.door)try{return await enter(me.n,me.key)}catch{}
+ ask()})()
+}
+</script></body></html>

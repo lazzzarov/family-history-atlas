@@ -4,6 +4,12 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 
 ## Ahora mismo (26 de diciembre de 2026)
 
+**Web**
+- [x] Contraseñas: cinco, cada una con sus ramas. La web se publica cifrada
+- [ ] Decidir qué hacer con el repositorio: es público, así que los datos se leen en GitHub sin contraseña
+- [ ] Maqueta del móvil y maqueta del mapa: comentar y elegir antes de construir
+- [ ] El mapa no tiene pin para 45 lugares de nacimiento o muerte: faltan sus coordenadas
+
 **Respuestas de los archivos**
 - [ ] **Neamț** respondió: las actas de Piatra Neamț de 1894 a 1918 se descargan gratis en descopera.arhivelenationale.ro, y pide más datos. Contestar con la boda de Elza (Bicazu Ardelean, 7 de enero de 1934, acta 1), las muertes de Lupu y Haia Lesner, su boda y la empresa maderera de Avram
 - [ ] **Jerusalén** (Archivos Centrales de la Historia del Pueblo Judío): el primer correo no atiende consultas de genealogía. Volver a enviarla a ref.cahjp@nli.org.il

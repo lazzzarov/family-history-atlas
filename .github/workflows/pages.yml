@@ -20,9 +20,10 @@ jobs:
       - run: node test.mjs
       - run: node tests/static.mjs
       - run: node build-static.mjs
+      - run: node build-locked.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/public
+          path: dist/locked
   # A separate job: deploying straight after the upload sometimes ran before GitHub listed it.
   deploy:
     needs: build
