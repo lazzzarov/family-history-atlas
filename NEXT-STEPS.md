@@ -11,8 +11,18 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 
 **Parte G, tres búsquedas a la vez**
 - [ ] G1, Lessner y Zilberman: muertes de Lupu y Haia (Bicaz y Piatra Neamț, 1902–1918), hermanos de Avram, Tecuci y Rehovot
-- [ ] G2, Lazarov y Bercovici: el Leon Lazarovici de 1947, nacimientos de Golda y Ghizela en Iași, boda de Leon y Rebecca buscada por la novia, y la leyenda de Rusia y Bulgaria
+- [x] G2, Lazarov y Bercovici: hecho. No aparece la boda de Leon y Rebecca en Iași (1890–1901) ni en Bacău (1893–1901), ni el origen de Leon
 - [ ] G3, España, Cuba y Chile: necrológica de Esteban Mestre (1913), testamento de Larraín, Docio, Pacheco y Reyes, Baeza Flores y Díez Posadas
+
+**Lo que sale de G2, de más a menos útil**
+- [ ] Acta de defunción de Leon: pedirla al ayuntamiento de Bârlad (Starea Civilă), de 1936 a 1950, como Lazarov, Lazarovici o Lazarof. Suele nombrar a los padres
+- [ ] Iași: acta de defunción del Leon Lazarovici muerto el 5 de diciembre de 1947, para confirmarlo o descartarlo
+- [ ] Bucarest: expediente de la boda de Zelig Lazarov, 18 de marzo de 1950, acta 1034; puede dar el lugar de nacimiento de sus padres
+- [ ] Acta de defunción de Rebecca, desde 1949, en Bârlad o Bucarest: debería nombrar a su madre
+- [ ] Jerusalén, ref.cahjp@nli.org.il: comunidad judía de Bârlad, 1869–1899, signaturas HM2-8447, HM2-8448, HM2-8449 y HM2-8627
+- [ ] Buscar la boda en Vaslui, Huși, Tecuci, Galați y Roman, 1893–1901
+- [ ] Biblioteca del Congreso, anuario de 1925–26: pasar la comprobación y mirar «Fierării» y «Tâmplari» en Bârlad
+- [ ] Museo del Holocausto, Washington: expedientes de la policía de Bârlad, 1933–1947 (RG-25.030M, rollos 53–58), solo en persona
 
 ## 1. Preguntas a la familia
 - [ ] Fotos, cartas, pasaportes o libros de familia que haya en casa. Es lo que más puede avanzar.
