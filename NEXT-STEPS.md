@@ -24,6 +24,15 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Biblioteca del Congreso, anuario de 1925–26: pasar la comprobación y mirar «Fierării» y «Tâmplari» en Bârlad
 - [ ] Museo del Holocausto, Washington: expedientes de la policía de Bârlad, 1933–1947 (RG-25.030M, rollos 53–58), solo en persona
 
+**Leon: siguientes búsquedas (sin escribir correos)**
+- [ ] FamilySearch (cuenta), colección de Rumanía 1865–1903: nacimientos de 1864 a 1869 en Bolgrad, Cahul e Izmail. Buscar Lazar, Lazarov, Lazarev, Lazarovici, Lazarovich, Leizer, Leizerov y Leizerovici. Esa zona fue rumana entre 1856 y 1878 y tenía colonias búlgaras: podría explicar la leyenda de «Rusia, Bulgaria, Rumanía». Es solo una hipótesis
+- [ ] JewishGen, Besarabia: familia Lazar de Izmail (10 entradas) y Leizarovich de Criuleni (9), por si hay un Leon, Leib o Leiba nacido hacia 1865–1867
+- [ ] JewishGen, base del Holocausto: Lazarov y variantes, uno por uno, con Bârlad
+
+**Leon: para el próximo lote de correos**
+- [ ] Instituto Elie Wiesel, Bucarest (INSHR-EW): copia de los archivos de Vaslui, RO/INSHR-EW_ 2024-12-02/16. Rollo 7: comunidad judía de Bârlad, 1941–1948. Rollo 8: Oficina de Tutova de la Central de los Judíos, 1942–1943. También el expediente 32/36 de la gendarmería: judíos de Tutova, agosto de 1940, e «internables» de Bârlad
+- [ ] Proyecto de cementerios de JewishGen en Rumanía: preguntar si van a fotografiar Bârlad o si tienen los libros de entierros. Bârlad no está en su lista de cementerios indexados
+
 ## 1. Preguntas a la familia
 - [ ] Fotos, cartas, pasaportes o libros de familia que haya en casa. Es lo que más puede avanzar.
 - [ ] ¿Quién era el tío farmacéutico Leon, en Târgu Ocna?
