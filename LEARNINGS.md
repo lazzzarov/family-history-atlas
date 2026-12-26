@@ -149,3 +149,9 @@ This repository is public. Living relatives are included and worth searching for
 - Bârlad is not among the Romanian cemeteries indexed in JewishGen's burial registry. Searching it for Leon in Bârlad cannot work; Iași, Roman, Piatra Neamț, Buhuși and Focșani are in it.
 - Sonya Adolf Lazarova of Ruse (Centropa interview) is not a lead: Lazarova was her married name; she was born Nusan.
 - A woman's Lazarova or Lazareva is the same surname as Lazarov or Lazarev. Search each spelling separately.
+- Part G1 (26 Dec 2026): Haia Lesner (Sigler) died in Bicaz on 11 May 1903; the typed index has "Lemer" and 5 November. She is also called Roza, Roiza or Reiza, a deduction from matching signatures. Avram's siblings: Leiba and Leia (certain), Emanoil (probable: his 1881 birth date clashes with Leiba's). Moisă Aron "Moritz" Lesner is ruled out.
+- Typed indexes of the Romanian archive misspell names and swap day and month. Search Lemer, Lesuer, Lesmerii and Lehneru as well as Lesner.
+- Part G3 (26 Dec 2026): the printed page of Roa dates Martín de Larraín's contract 27 January 1543, twice; "1545" was a text-layer error. Read the page image, not the PDF text.
+- The gazettes spell Demetrio Mestre "Mestres" (1935, 1936, 1945). Search both.
+- Santiago de Larraín names his own parents in his 1736 entail deed: the best evidence for that stretch of the line, though we only have a printed copy.
+- Keep one readable crop per document. Do not add full pages plus enlargements of the same lines, menus, or long name lists.

@@ -7,12 +7,12 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 **Respuestas de los archivos**
 - [ ] **Neamț** respondió: las actas de Piatra Neamț de 1894 a 1918 se descargan gratis en descopera.arhivelenationale.ro, y pide más datos. Contestar con la boda de Elza (Bicazu Ardelean, 7 de enero de 1934, acta 1), las muertes de Lupu y Haia Lesner, su boda y la empresa maderera de Avram
 - [ ] **Jerusalén** (Archivos Centrales de la Historia del Pueblo Judío): el primer correo no atiende consultas de genealogía. Volver a enviarla a ref.cahjp@nli.org.il
-- [ ] **Navarra** respondió: el notario Tomás Zozaya ejerció entre 1580 y 1625, así que no pudo firmar un testamento en 1554. Contestar que el año de Roa parece equivocado y pedir que busquen desde 1580, y el contrato en 1545 y 1546
+- [ ] **Navarra** respondió: el notario Tomás Zozaya ejerció entre 1580 y 1625, así que no pudo firmar un testamento en 1554. Contestar que el año de Roa parece equivocado y pedir que busquen el 27 de junio de 1584, y el contrato (escribano Escaiz, legajo 5) en 1543, 1545 y 1546
 
 **Parte G, tres búsquedas a la vez**
-- [ ] G1, Lessner y Zilberman: muertes de Lupu y Haia (Bicaz y Piatra Neamț, 1902–1918), hermanos de Avram, Tecuci y Rehovot
+- [x] G1, Lessner y Zilberman: hecho. Muerte de Haia (1903), dos hermanos seguros de Avram y uno probable, y la boda de Lupu Zilberman
 - [x] G2, Lazarov y Bercovici: hecho. No aparece la boda de Leon y Rebecca en Iași (1890–1901) ni en Bacău (1893–1901), ni el origen de Leon
-- [ ] G3, España, Cuba y Chile: necrológica de Esteban Mestre (1913), testamento de Larraín, Docio, Pacheco y Reyes, Baeza Flores y Díez Posadas
+- [x] G3, España, Cuba y Chile: hecho. No aparecen los padres de Demetrio, Andrés, Priscila, Gumersindo ni Narcisa, pero sí las actas concretas que los nombrarían
 
 **Lo que sale de G2, de más a menos útil**
 - [ ] Acta de defunción de Leon: pedirla al ayuntamiento de Bârlad (Starea Civilă), de 1936 a 1950, como Lazarov, Lazarovici o Lazarof. Suele nombrar a los padres
@@ -32,6 +32,30 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 **Leon: para el próximo lote de correos**
 - [ ] Instituto Elie Wiesel, Bucarest (INSHR-EW): copia de los archivos de Vaslui, RO/INSHR-EW_ 2024-12-02/16. Rollo 7: comunidad judía de Bârlad, 1941–1948. Rollo 8: Oficina de Tutova de la Central de los Judíos, 1942–1943. También el expediente 32/36 de la gendarmería: judíos de Tutova, agosto de 1940, e «internables» de Bârlad
 - [ ] Proyecto de cementerios de JewishGen en Rumanía: preguntar si van a fotografiar Bârlad o si tienen los libros de entierros. Bârlad no está en su lista de cementerios indexados
+
+**Lo que sale de G1, de más a menos útil (para la parte H)**
+- [ ] Tecuci (archivo de Galați): preguntar si GL-F-00280 incluye la ciudad. Muertes de Noe (64 de 1888) y Tarla (261 de 1895), y nacimientos de Lupu (43 de 1879) y Clara (145 de 1881)
+- [ ] Rădăuți, registro judío, nº 21 de 1881: padres de Emanoil Lesner (archivo de Suceava)
+- [ ] Alguien que lea yidis: ¿las firmas dicen «Wolf Lesner» y «Royze»?
+- [ ] Muerte de Lupu Lesner, después de abril de 1909: Piatra Neamț 1915, 1917 y 1918; Bicaz desde 1916; Bodești-Precistei
+- [ ] Foto clara de la lápida de Avraham Lesner en Rehovot: cementerio viejo, parcela 9, fila 4, lugar 22
+- [ ] Muerte de Clara Lessner: Bicaz, Piatra Neamț y Gheorgheni
+- [ ] Sigler de Buhuși: ¿era Haia hija de Herșcu e Iantea?
+- [ ] Descendientes de Leia y Avram Ițic Davidovici
+- [ ] Bicaz 1911: leer el nacimiento de Roza, hija de Emanoil
+- [ ] Neamț: contrato de bienes de Avram y Clara, Tribunal, n.º 317 del 25 de abril de 1902
+
+**Lo que sale de G3, de más a menos útil (para la parte H)**
+- [ ] Medina del Campo, registro civil: nacimiento de Demetrio Mestre Fernández, 9 de abril de 1894. Nombra a padres y abuelos
+- [ ] Medina del Campo: nacimiento de la hija de Demetrio, finales de abril de 1917. Da el nombre de la abuela Carretero
+- [ ] Medina del Campo, Colegiata: expediente de boda de Esteban Mestre y Cirila Martínez, 6 de marzo de 1924
+- [ ] La Vanguardia, 23 de febrero de 1971, p. 10: entierro de Demetrio. El buscador lo encuentra, pero la página no se abrió
+- [ ] Moral de la Reina (como Moral de la Paz, 1869–1912): boda de Andrés Docio y Priscila Cantero, 1895–1910, y nacimiento de Evilasio, hacia 1902
+- [ ] Bayamo: boda de Alberto Baeza y Elsa Pacheco, marzo de 1942, y nacimiento de Elsa. Darían los segundos apellidos de Gumersindo y Narcisa
+- [ ] Recoleta (Santiago de Chile): boda n.º 151, 5 de mayo de 1912, y nacimiento de Alberto Baeza Flores, enero de 1914
+- [ ] Cáceres: padrones de 1910, 1915, 1920 y 1924, en línea. Buscar a Leocadio Durán Cantos y a Dolores
+- [ ] Dirección General de Sanidad: solicitud de José María Díez Posada para médico rural, mayo de 1940
+- [ ] Orden de Santiago: pruebas de Santiago de Larraín, hacia 1711; e información de nobleza en Aranaz, 20 de mayo de 1760
 
 ## 1. Preguntas a la familia
 - [ ] Fotos, cartas, pasaportes o libros de familia que haya en casa. Es lo que más puede avanzar.
@@ -169,7 +193,7 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Bârlad: índices de defunciones de 1911 a 1918, sin mirar. Empezar en https://descopera.arhivelenationale.ro/cota/?cid=14457600
 - [ ] Bârlad, defunciones de 1904, imagen 301: ¿es Roza? https://descopera.arhivelenationale.ro/cota/?cid=14966425
 - [ ] ¿Quiénes son Frida Schraiter Oringer y Simona Nissan? Están etiquetadas con Sheina en una foto de Geni
-- [ ] Moisă Aron Lesner, de Piatra Neamț, casado en Huși en 1907: ¿pariente de Avram Lessner?
+- [x] Moisă Aron Lesner, de Piatra Neamț, casado en Huși en 1907: no es hermano de Avram
 
 ## Pistas de Baeza y Pacheco
 - [ ] Acta de boda civil de Alberto Baeza Espiñeira y Julia Flores, Recoleta (Santiago), 5 de mayo de 1912, nº 151

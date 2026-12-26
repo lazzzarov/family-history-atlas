@@ -250,7 +250,10 @@ function drawBubbles(){
 function bloom(i){
  const n=nodes.find(n=>n.i===i);if(!n)return;bloomed=i;hotLine=-1;const ds=docsOf[i],W=176,H=116,seats=[],phone=small()
  if(phone)ds.forEach((_,k)=>{const row=Math.floor(k/2),left=ds.length-row*2;seats.push([left===1?0:(k%2?1:-1)*(W/2+10),n.r+126+row*(H+26)])})
- else for(let R=n.r+150,k=0;k<ds.length;R+=H+40){const room=Math.floor(2*Math.PI*R/(H+34)),m=Math.min(room,ds.length-k);for(let j=0;j<m;j++,k++){const a=-Math.PI/2+(j+.5*(m%2?0:1))*2*Math.PI/m;seats.push([R*Math.cos(a)*1.65,R*Math.sin(a)])}}
+ // Evenly spaced angles can make two wide cards touch on the diagonal, so the ring opens up until none do
+ else for(let gap=H+34,clash=true;clash;gap+=12){seats.length=0
+  for(let R=n.r+150,k=0;k<ds.length;R+=H+40){const room=Math.max(1,Math.floor(2*Math.PI*R/gap)),m=Math.min(room,ds.length-k);for(let j=0;j<m;j++,k++){const a=-Math.PI/2+(j+.5*(m%2?0:1))*2*Math.PI/m;seats.push([R*Math.cos(a)*1.65,R*Math.sin(a)])}}
+  clash=gap<600&&seats.some((s,k)=>seats.slice(k+1).some(c=>Math.abs(s[0]-c[0])<W+10&&Math.abs(s[1]-c[1])<H+10))}
  $('stage').classList.add('bloom');for(const b of $('web').querySelectorAll('.bub'))b.classList.toggle('hot',+b.dataset.i===i)
  $('petals').setAttribute('transform','translate('+n.x+' '+n.y+')')
  $('petals').innerHTML=seats.map(([x,y])=>'<path d="M'+x*n.r/Math.hypot(x,y)+' '+y*n.r/Math.hypot(x,y)+'L'+x+' '+y+'" style="stroke:'+col(i)+'"/>').join('')+ds.map((d,k)=>{const [x,y]=seats[k],im=d.images[0];let body
