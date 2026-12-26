@@ -42,7 +42,7 @@ const ask=()=>{$('in').hidden=false;if(!usable){$('go').disabled=true;$('say').t
 $('peek').onclick=()=>{const on=$('word').type==='password';$('word').type=on?'text':'password';$('peek').textContent=on?'Ocultar':'Mostrar';$('peek').setAttribute('aria-pressed',on)}
 $('in').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('go').textContent='Abriendo…';$('say').textContent=''
  try{
-  const word=$('word').value.normalize('NFD').toLowerCase().replace(/[\s\u0300-\u036f]/g,''),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(word),'PBKDF2',false,['deriveKey'])
+  const word=$('word').value.normalize('NFD').toLowerCase().replace(/[-\s\u0300-\u036f]/g,''),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(word),'PBKDF2',false,['deriveKey'])
   const lock=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(salt),iterations},base,{name:'AES-GCM',length:256},false,['unwrapKey'])
   for(const [n,d] of doors.entries()){
    const key=await crypto.subtle.unwrapKey('pkcs8',bytes(d.privateKey),lock,{name:'AES-GCM',iv:bytes(d.iv)},RSA,false,['unwrapKey']).catch(()=>null)
@@ -50,7 +50,7 @@ $('in').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('go').text
    if($('keep').checked)await store('readwrite',s=>s.put({n,key,door:d.privateKey},'me')).catch(()=>{})
    return await enter(n,key)
   }
-  $('say').textContent='Esa contraseña no es correcta. Revisa las palabras, los guiones y el signo final.'
+  $('say').textContent='Esa contraseña no es correcta. Revisa las palabras, el número y el signo final.'
  }catch{$('say').textContent='No se ha podido abrir. Comprueba la conexión e inténtalo de nuevo.'}
  $('go').disabled=false;$('go').textContent='Entrar'}
 ;(async()=>{const me=usable&&await store('readonly',s=>s.get('me')).catch(()=>null)

@@ -33,7 +33,7 @@ The website is `dist/locked`: a sign-in page and one encrypted copy of the atlas
 | docio-rosado-mestre | the same plus Díez Mestre |
 | pacheco | Baeza · Pacheco |
 
-`data/access.json` holds a public key per role and its private key sealed with the password, so the automatic build needs no passwords. To change them, put one `role password` per line in a file outside the repository and run `node tools/set-passwords.mjs < file`. Never commit passwords. Capitals, spaces and accents do not matter when typing one.
+`data/access.json` holds a public key per role and its private key sealed with the password, so the automatic build needs no passwords. To change them, put one `role password` per line in a file outside the repository and run `node tools/set-passwords.mjs < file`. Never commit passwords. Capitals, hyphens, spaces and accents do not matter when typing one.
 
 **The passwords protect the website, not this repository.** While the repository is public, anyone can read `data/family.json`, `site/docs` and their history on GitHub.
 

@@ -5,7 +5,7 @@
 import {writeFileSync,readFileSync} from 'node:fs'
 import {webcrypto as c} from 'node:crypto'
 export const ROLES={master:[0,1,2,3,4,5],'lazarov-lessner':[0,1],'docio-rosado':[3,5],'docio-rosado-mestre':[3,4,5],pacheco:[2]}
-export const plainWord=w=>w.normalize('NFD').toLowerCase().replace(/[\s\u0300-\u036f]/g,'')
+export const plainWord=w=>w.normalize('NFD').toLowerCase().replace(/[-\s\u0300-\u036f]/g,'')
 const b64=x=>Buffer.from(x).toString('base64'),ITERATIONS=600000
 export async function makeAccess(words,iterations=ITERATIONS){
  const salt=c.getRandomValues(new Uint8Array(16)),roles=[]
