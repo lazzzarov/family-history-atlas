@@ -1,6 +1,6 @@
 # What we have learned
 
-Written 22 December 2026. The site has 274 people: 33 are backed by a source that states the fact, 49 come from the family, 171 are probable and 21 are only possible. Each profile on the site lists its own sources. This file keeps the picture as a whole, including the searches that failed.
+Updated 26 December 2026. The site has 457 people: 93 are backed by a source that states the fact, 92 come from the family, 240 are probable and 32 are only possible. The long list at the end was written in order, so later entries correct earlier ones. Each profile on the site lists its own sources. This file keeps the picture as a whole, including the searches that failed.
 
 This repository is public. Living relatives are included and worth searching for: record their names and relationships, never addresses, contact details or exact birth dates.
 
@@ -8,8 +8,8 @@ This repository is public. Living relatives are included and worth searching for
 
 | Branch | Oldest person so far | How solid |
 |---|---|---|
-| Lazarov | Leon Lazarov and Rebecca | User-made trees and a Romanian compilation. No document. |
-| Lessner | Avram Lessner and Clara | One user-made tree. Valerio confirmed only that his mother's father had a small timber factory. |
+| Lazarov | Haim and Estera Bercovici, parents of Rebecca; Leon Lazarov, born about 1865–1867 | Bârlad civil records for Leon, Rebecca and six children (1901–1912). Leon's parents, birthplace, marriage and grave are unknown. |
+| Lessner | Lupu Lesner and Haia Sigler; Noe Zilberman and Tarla Lupu | Civil records of Buhuși and Bicaz, read on the page. Elza as Ella Lesner is probable: her 1934 marriage record would settle it. |
 | Baeza · Pacheco | Johanes de Larraín, about 1480 | Printed genealogies, so probable. The poet's own parents are not directly proven. |
 | Docio | Andrés Docio Docio and Priscila Cantero Valdivieso | Family memory. |
 | Díez Mestre | Demetrio Mestre Fernández, born 1894 | Family memory, with public records of his career. |
@@ -20,12 +20,12 @@ This repository is public. Living relatives are included and worth searching for
 - Valerio said his paternal grandfather was Russian, fled after the 1917 Revolution and married in Romania. Sara, given as a sister of his father Avram, had a child in 1924, so she was born about 1907 or earlier. The two do not fit easily. Both depend on weak evidence.
 - Avram died about mid-1942, worked out from Valerio's age in an interview.
 - Geni and MyHeritage agree on six siblings for Avram. They may have copied each other, so count them as one source.
-- Not found: Leon's town, parents or dates, and Rebecca's maiden name.
+- Not found: Leon's birthplace, parents, marriage and grave. Rebecca was née Bercovici.
 - Not our family: Valeriu Lazarov of Neamț county (his family came from Bulgaria) and Leon Nissimov Lazarov of Kyustendil (born 1918).
 
 ## Lessner
 
-- Clara's maiden name, birthplace, dates and parents are unknown.
+- Clara was née Zilberman, born in Tecuci in 1881, daughter of Noe Zilberman and Tarla Lupu. Her death is not found.
 - A pharmacist, Leon Lesner, lived in Târgu Ocna in the 1940s. The surname is rare there, so he may be a relative. Nothing links him yet.
 - Not our family: the Lessners of Tapolca, Hungary. The Clara Lessner (1884–1976) on Ancestry shows no Romanian link.
 
@@ -141,3 +141,5 @@ This repository is public. Living relatives are included and worth searching for
 - "Marcu Bercovici, 1888" on Geni and Ițcu Marcu Bercu, tinsmith, born 1888, are taken as one man: Leon's shop partner Ițic Bercu.
 - The Medina del Campo archive's newspaper PDFs download directly (archivos.museoferias.net/uploads/...). Its catalogue search sits behind an access check.
 - A sibling-only link (Esteban Mestre to Demetrio) is fine for the tree tests: only a person with a parent toggle and no link fails.
+- Part F (26 Dec 2026): newspaper excerpts follow Leon from 1913 to March 1936, when his home was burgled; that is the last sign of him alive. "Elsa Lessner – A. Lazarov" were engaged in August 1933, five months before Ella Lesner married. The 1947 Leon Lazarovici matches by name only.
+- The Navarre archive says the notary Tomás Zozaya worked from 1580 to 1625, so Roa's 1554 date for the will of Martín de Larraín is wrong, or the notary is. Roa also has the heir born in 1566. His "Wednesday 27 January 1545" was a Tuesday. Check printed dates against the notary, the children and the weekday.

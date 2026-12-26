@@ -2,6 +2,18 @@
 
 Lista de tareas para seguir investigando, de más a menos útil. Las marcadas con (cuenta) necesitan registrarse; es gratis salvo que se diga lo contrario.
 
+## Ahora mismo (26 de diciembre de 2026)
+
+**Respuestas de los archivos**
+- [ ] **Neamț** respondió: las actas de Piatra Neamț de 1894 a 1918 se descargan gratis en descopera.arhivelenationale.ro, y pide más datos. Contestar con la boda de Elza (Bicazu Ardelean, 7 de enero de 1934, acta 1), las muertes de Lupu y Haia Lesner, su boda y la empresa maderera de Avram
+- [ ] **Jerusalén** (Archivos Centrales de la Historia del Pueblo Judío): el primer correo no atiende consultas de genealogía. Volver a enviarla a ref.cahjp@nli.org.il
+- [ ] **Navarra** respondió: el notario Tomás Zozaya ejerció entre 1580 y 1625, así que no pudo firmar un testamento en 1554. Contestar que el año de Roa parece equivocado y pedir que busquen desde 1580, y el contrato en 1545 y 1546
+
+**Parte G, tres búsquedas a la vez**
+- [ ] G1, Lessner y Zilberman: muertes de Lupu y Haia (Bicaz y Piatra Neamț, 1902–1918), hermanos de Avram, Tecuci y Rehovot
+- [ ] G2, Lazarov y Bercovici: el Leon Lazarovici de 1947, nacimientos de Golda y Ghizela en Iași, boda de Leon y Rebecca buscada por la novia, y la leyenda de Rusia y Bulgaria
+- [ ] G3, España, Cuba y Chile: necrológica de Esteban Mestre (1913), testamento de Larraín, Docio, Pacheco y Reyes, Baeza Flores y Díez Posadas
+
 ## 1. Preguntas a la familia
 - [ ] Fotos, cartas, pasaportes o libros de familia que haya en casa. Es lo que más puede avanzar.
 - [ ] ¿Quién era el tío farmacéutico Leon, en Târgu Ocna?
@@ -43,7 +55,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Rebecca: buscar `Bercu` y `Bercovici` en Bârlad; padres Haim y Estera
 - [ ] Muertes de Haim (hacia 1925) y Estera (hacia 1918) en Bârlad
 - [x] Avram Lessner: el pueblo del anuario de 1924–25 es **Bicaz** (Neamț)
-- [ ] Pedir a los archivos de Neamț los nacimientos de Elza (hacia 1910–1920) y Leon Lessner en Bicaz: nombrarían a sus padres
+- [x] Nacimientos de Elza (1904) y Leon Lessner (1915) en Bicaz: encontrados en el portal del archivo
 - [ ] Leer la edad en la lápida de Avraham Lesner (64, 94 o 98): https://billiongraves.com/grave/אברהם-לסנר/20460010
 - [x] Tumba de Ghizela Weintraub, muerta hacia marzo de 1983, en Holon: nombre del padre (¿Haim?) → Chaim (Haim)
 - [ ] Primos de Valerio: preguntar en Geni a los responsables de los perfiles por los hijos de Zelig, Clara Cohen, Toni, Samuel y Sheina, y por el tercer hijo o hija de Avram y Clara Lessner
@@ -55,7 +67,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
   - Buscador de difuntos («חיפוש נפטרים») en https://kdr.org.il. Buscar `לסנר` y también `לסנער`. Oficina: Binyamin 28, Rehovot, teléfono +972 8 945 1041
   - Preguntar por los cuatro: `אברהם לסנר` (19-6-1972, parcela ט ד 22), `ליאון לסנר` (o `לאון`) (16-12-1986, כט ח 18), `ברטה לסנר` (16-4-1998, כה ג 36) y `נטליה לסנר` (9-12-1980, כו ח 10)
 - [x] IGRA, con sesión iniciada: Lessner / Lesner (1.137 resultados) y Lazarov (148) → leídos, ninguno es de la familia; falta buscar Bercu, Bercovici y Lessner en letras latinas
-- [ ] Nacimiento de Leon Lessner en Piatra Neamț, 1915: daría a los padres
+- [x] Nacimiento de Leon Lessner: Bicaz, 18 de octubre de 1915, acta 76
 - [ ] Samuel Lazarov, ingeniero, nacido en 1901: acta de nacimiento y boda de 1935 con Angela Nacht en Bucarest
 - [ ] Comunidad judía de Bârlad, 1869–1899: microfilm en los Archivos Centrales de la Historia del Pueblo Judío, Jerusalén (referencia I.206)
 - [ ] Bârlad: buscar `Lazarov`, `Lazarof` y `Lazaroff` en los registros de 1895 a 1920
@@ -85,7 +97,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Acta de nacimiento de Valerio Lazarov, 1935
 - [ ] CSIER de Bucarest: tabla de la comunidad de Bârlad de 1906 (fondo VI, expediente 498)
 - [ ] **Elza:** abrir su posible boda en Bicazu Ardelean, enero de 1934, acta 1. Si el marido es Avram Lazarov, Ella Lesner (1904) es Elza
-- [ ] Bicaz: abrir las actas de Csibi Rozi (1903), Regina (1906) y Natali (1908) Lesner
+- [x] Bicaz: actas de Csili Roza (1903), Regina (1906) y Natali (1908) Lesner, leídas
 - [ ] Vaslui: catálogo del archivo, boda de Leon y Rebecca antes de 1901 y expediente de la ferretería
 - [x] Registros civiles de Bârlad de 1901 a 1918, digitalizados: https://genealogica.ro/localitati/161801-barlad?activeTab=externe. Nacimientos con padre Lazarov, boda de Leon y Rebecca, muerte de Estera hacia 1918
 - [ ] Farmacéutico Leon Lesner, Târgu Ocna: Decreto 134/1949 y sus actas; anexo VIII de la Ley 119/1948
@@ -121,7 +133,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Registro Civil de Bayamo: nacimiento de Elsa Pacheco Reyes y su boda de marzo de 1942. El de nacimiento suele dar también los nombres de los abuelos.
 - [ ] Gumersindo Pacheco y Narcisa Reyes: años de nacimiento, boda y segundos apellidos; parroquia del Santísimo Salvador de Bayamo
 - [ ] Ceánuri: bautismo de Juan de Ortúzar, 1627, y boda de sus padres (archivo diocesano de Bizkaia)
-- [ ] Aranaz: contrato del 27 de enero de 1545 y testamento de 1554 (Archivo General de Navarra, notarías de Santesteban)
+- [ ] Aranaz: contrato de 1545 (¿o 1546?) y testamento de «1554», fecha dudosa (ver «Respuestas de los archivos»)
 - [ ] Lista del Ejército Libertador de Cuba, 1901: buscar «Pacheco, Gumersindo» en https://ufdc.ufl.edu/uf00085036/00001
 - [ ] FamilySearch (cuenta): parroquias de Rancagua y Santiago
 - [ ] Guillermo de la Cuadra Gormaz, *Familias chilenas*, tomo I (1982)
