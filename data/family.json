@@ -11570,7 +11570,8 @@
      1000,
      548
     ]
-   ]
+   ],
+   "set": "condes"
   },
   {
    "id": "g1901",
@@ -11596,7 +11597,8 @@
      1000,
      430
     ]
-   ]
+   ],
+   "set": "condes"
   },
   {
    "id": "g1912",
@@ -11620,7 +11622,8 @@
      801,
      422
     ]
-   ]
+   ],
+   "set": "docio"
   },
   {
    "id": "g1917",
@@ -11644,7 +11647,8 @@
      849,
      414
     ]
-   ]
+   ],
+   "set": "rosado"
   },
   {
    "id": "g1918",
@@ -11668,7 +11672,8 @@
      842,
      350
     ]
-   ]
+   ],
+   "set": "rosado"
   },
   {
    "id": "g1923",
@@ -11692,7 +11697,8 @@
      890,
      519
     ]
-   ]
+   ],
+   "set": "docio"
   },
   {
    "id": "g1925",
@@ -11717,7 +11723,8 @@
      713,
      398
     ]
-   ]
+   ],
+   "set": "condes"
   },
   {
    "id": "g1937",
@@ -11741,7 +11748,8 @@
      898,
      503
     ]
-   ]
+   ],
+   "set": "doctor"
   },
   {
    "id": "g1940",
@@ -11765,7 +11773,8 @@
      987,
      350
     ]
-   ]
+   ],
+   "set": "virgilio"
   },
   {
    "id": "g1942",
@@ -11789,7 +11798,8 @@
      705,
      342
     ]
-   ]
+   ],
+   "set": "rosado"
   },
   {
    "id": "g1942b",
@@ -11813,7 +11823,8 @@
      898,
      434
     ]
-   ]
+   ],
+   "set": "virgilio"
   },
   {
    "id": "g1942s",
@@ -11837,7 +11848,8 @@
      800,
      400
     ]
-   ]
+   ],
+   "set": "samuel"
   },
   {
    "id": "3463-75",
@@ -11867,7 +11879,8 @@
      451,
      697
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "3472-24",
@@ -11893,7 +11906,8 @@
      708,
      1075
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "3474-404",
@@ -11919,7 +11933,8 @@
      748,
      1073
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "3474-405",
@@ -11944,7 +11959,8 @@
      775,
      1065
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "3474-617",
@@ -11972,7 +11988,8 @@
      710,
      1042
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "2368-70",
@@ -12000,7 +12017,8 @@
      680,
      1049
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "2368-71",
@@ -12030,7 +12048,8 @@
      680,
      1049
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "2368-72",
@@ -12056,7 +12075,8 @@
      677,
      1047
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "2368-74",
@@ -12082,7 +12102,8 @@
      681,
      1050
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "2368-149",
@@ -12110,7 +12131,8 @@
      684,
      1052
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "2368-150",
@@ -12138,7 +12160,8 @@
      693,
      1056
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "2368-152",
@@ -12164,7 +12187,8 @@
      689,
      1055
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "2368-154",
@@ -12190,7 +12214,8 @@
      686,
      1052
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "8852-625",
@@ -12216,7 +12241,8 @@
      819,
      1094
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "8852-626",
@@ -12246,7 +12272,8 @@
      819,
      1094
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "8852-834",
@@ -12272,7 +12299,8 @@
      819,
      1094
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "8852-835",
@@ -12303,7 +12331,8 @@
      1000,
      536
     ]
-   ]
+   ],
+   "set": "larrain"
   },
   {
    "id": "8852-888",
@@ -12328,7 +12357,8 @@
      819,
      1094
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "8852-918",
@@ -12361,7 +12391,8 @@
      819,
      1094
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "8852-989",
@@ -12388,7 +12419,8 @@
      819,
      1094
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "8852-1037",
@@ -12414,7 +12446,8 @@
      819,
      1094
     ]
-   ]
+   ],
+   "set": "chile"
   },
   {
    "id": "carta-1947",
@@ -12448,7 +12481,8 @@
      997,
      1308
     ]
-   ]
+   ],
+   "set": "poeta"
   },
   {
    "id": "carta-1951",
@@ -12477,7 +12511,8 @@
      1000,
      1306
     ]
-   ]
+   ],
+   "set": "poeta"
   },
   {
    "id": "carta-1954",
@@ -12507,7 +12542,8 @@
      1000,
      1296
     ]
-   ]
+   ],
+   "set": "poeta"
   },
   {
    "id": "biografia",
@@ -12539,7 +12575,8 @@
      1000,
      1452
     ]
-   ]
+   ],
+   "set": "poeta"
   },
   {
    "id": "retrato-4",
@@ -12565,7 +12602,8 @@
      300,
      200
     ]
-   ]
+   ],
+   "set": "poeta"
   },
   {
    "id": "dos-martillos",
@@ -12590,7 +12628,8 @@
      1261,
      768
     ]
-   ]
+   ],
+   "set": "ferreteria"
   },
   {
    "id": "retrato-3",
@@ -12616,7 +12655,8 @@
      305,
      370
     ]
-   ]
+   ],
+   "set": "valerio"
   },
   {
    "id": "retrato-132",
@@ -12642,7 +12682,8 @@
      224,
      316
     ]
-   ]
+   ],
+   "set": "reyes"
   },
   {
    "id": "retrato-151",
@@ -12668,7 +12709,8 @@
      461,
      671
     ]
-   ]
+   ],
+   "set": "reyes"
   },
   {
    "id": "retrato-155",
@@ -12694,7 +12736,8 @@
      415,
      734
     ]
-   ]
+   ],
+   "set": "reyes"
   },
   {
    "id": "retrato-156",
@@ -12721,7 +12764,8 @@
      764,
      482
     ]
-   ]
+   ],
+   "set": "reyes"
   },
   {
    "id": "retrato-157",
@@ -12747,7 +12791,8 @@
      421,
      796
     ]
-   ]
+   ],
+   "set": "reyes"
   },
   {
    "id": "retrato-158",
@@ -12773,7 +12818,8 @@
      186,
      462
     ]
-   ]
+   ],
+   "set": "reyes"
   },
   {
    "id": "retrato-160",
@@ -12799,7 +12845,8 @@
      236,
      307
     ]
-   ]
+   ],
+   "set": "reyes"
   },
   {
    "id": "anuario-1912",
@@ -12824,7 +12871,8 @@
      685,
      515
     ]
-   ]
+   ],
+   "set": "ferreteria"
   },
   {
    "id": "anuario-1924",
@@ -12849,7 +12897,8 @@
      181
     ]
    ],
-   "credit": "Library of Congress"
+   "credit": "Library of Congress",
+   "set": "ferreteria"
   },
   {
    "id": "anuario-bicaz",
@@ -12874,7 +12923,8 @@
      319
     ]
    ],
-   "credit": "Library of Congress"
+   "credit": "Library of Congress",
+   "set": "lessner"
   },
   {
    "id": "acta-samuel",
@@ -12901,7 +12951,8 @@
      754
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "hijos"
   },
   {
    "id": "acta-avram",
@@ -12928,7 +12979,8 @@
      1400
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "hijos"
   },
   {
    "id": "acta-roza",
@@ -12955,7 +13007,8 @@
      1400
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "hijos"
   },
   {
    "id": "acta-ella",
@@ -12996,7 +13049,8 @@
      682
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-cheila",
@@ -13049,7 +13103,8 @@
      463
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "hijos"
   },
   {
    "id": "acta-toba",
@@ -13081,7 +13136,8 @@
      682
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "hijos"
   },
   {
    "id": "acta-zeilic",
@@ -13109,7 +13165,8 @@
      1400
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "hijos"
   },
   {
    "id": "acta-leon-lessner",
@@ -13137,7 +13194,8 @@
      1400
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-ghizela",
@@ -13162,7 +13220,8 @@
      1400
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "bercovici"
   },
   {
    "id": "acta-estera",
@@ -13189,7 +13248,8 @@
      614
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "bercovici"
   },
   {
    "id": "tumba-brudiu",
@@ -13215,7 +13275,8 @@
      239
     ]
    ],
-   "credit": "JewishGen"
+   "credit": "JewishGen",
+   "set": "hijos"
   },
   {
    "id": "sanchez-arjona",
@@ -13239,7 +13300,8 @@
     "Chapter XXIV of “Los Sánchez Arjona”, by Jaime de Salazar y Acha, records the wedding of José Rosado Gil and Dolores Mayoralgo in Cáceres on 29 November 1897. It names his parents as José María Rosado Gómez and Antonia Gil Arroyo. It also confirms that she was the daughter of Joaquín Ramón de Mayoralgo and Luisa de Torres Cabrera, and gives her siblings’ dates."
    ],
    "images": [],
-   "credit": "Jaime de Salazar y Acha"
+   "credit": "Jaime de Salazar y Acha",
+   "set": "rosado"
   },
   {
    "id": "colegio-1939",
@@ -13264,7 +13326,8 @@
      328
     ]
    ],
-   "credit": "Real Academia Matritense de Heráldica y Genealogía"
+   "credit": "Real Academia Matritense de Heráldica y Genealogía",
+   "set": "rosado"
   },
   {
    "id": "aeiou-baby",
@@ -13284,7 +13347,8 @@
     "An Amazon feature on small Spanish businesses introduces “Marga López y Lucas Díez” as the founders of AEIOU Baby, of Talavera de la Reina (Toledo), started in 2016. “Everything we offer is inspired by the Montessori approach,” Marga says. “We run nurseries and libraries in Talavera, and our products come out of that experience with the little ones,” says Lucas, a computer engineer."
    ],
    "images": [],
-   "credit": "Amazon"
+   "credit": "Amazon",
+   "set": "docio"
   },
   {
    "id": "g1940a",
@@ -13308,7 +13372,8 @@
      1000,
      414
     ]
-   ]
+   ],
+   "set": "virgilio"
   },
   {
    "id": "g1941a",
@@ -13332,7 +13397,8 @@
      1000,
      484
     ]
-   ]
+   ],
+   "set": "virgilio"
   },
   {
    "id": "g1941b",
@@ -13356,7 +13422,8 @@
      909,
      519
     ]
-   ]
+   ],
+   "set": "virgilio"
   },
   {
    "id": "g1942p",
@@ -13380,7 +13447,8 @@
      1000,
      210
     ]
-   ]
+   ],
+   "set": "virgilio"
   },
   {
    "id": "corazon-1939",
@@ -13407,7 +13475,8 @@
      286
     ]
    ],
-   "credit": "Real Academia Matritense de Heráldica y Genealogía"
+   "credit": "Real Academia Matritense de Heráldica y Genealogía",
+   "set": "rosado"
   },
   {
    "id": "tumba-avraham-lesner",
@@ -13443,7 +13512,8 @@
      433
     ]
    ],
-   "credit": "Chevra Kadisha Rehovot (kdr.org.il)"
+   "credit": "Chevra Kadisha Rehovot (kdr.org.il)",
+   "set": "rehovot"
   },
   {
    "id": "tumba-leon-lesner",
@@ -13470,7 +13540,8 @@
      350
     ]
    ],
-   "credit": "Chevra Kadisha Rehovot (kdr.org.il)"
+   "credit": "Chevra Kadisha Rehovot (kdr.org.il)",
+   "set": "rehovot"
   },
   {
    "id": "kdr-silviu",
@@ -13497,7 +13568,8 @@
      350
     ]
    ],
-   "credit": "Chevra Kadisha Rehovot (kdr.org.il)"
+   "credit": "Chevra Kadisha Rehovot (kdr.org.il)",
+   "set": "rehovot"
   },
   {
    "id": "kdr-beca",
@@ -13522,7 +13594,8 @@
      350
     ]
    ],
-   "credit": "Chevra Kadisha Rehovot (kdr.org.il)"
+   "credit": "Chevra Kadisha Rehovot (kdr.org.il)",
+   "set": "rehovot"
   },
   {
    "id": "tumba-bronstein",
@@ -13542,7 +13615,8 @@
     "Natan Nahman Bronstein (נתן נחמן ברונשטיין), son of Shlomo, died on 3 May 1979 and is buried in Holon, Israel. Both first names of Sara Lazarov’s husband match, and so does the town where she died. The record does not name his wife, so this stays possible, not proven."
    ],
    "images": [],
-   "credit": "JewishGen (JOWBR)"
+   "credit": "JewishGen (JOWBR)",
+   "set": "hijos"
   },
   {
    "id": "tumba-ghizela",
@@ -13561,7 +13635,8 @@
     "Gisela Weintraub (גיזלה וינטראוב), daughter of Chaim (Haim), died about 21 March 1983 (7 Nisan 5743) and is buried in Holon, Israel. Geni makes her a sister of Rebecca Bercovici, whose father was Haim. The date and place match Geni."
    ],
    "images": [],
-   "credit": "JewishGen (JOWBR)"
+   "credit": "JewishGen (JOWBR)",
+   "set": "bercovici"
   },
   {
    "id": "tumba-wilhelm",
@@ -13583,7 +13658,8 @@
     "Wilhelm Braunstein (וילהלם בראונשטיין), born 1924, died on 26 March 2008 (19 Adar II 5768) and is buried in Yarkon cemetery, Petah Tikva, Israel. The record names his parents, Natan and Sarah: the first gravestone to tie Nahman Natan Braunstein to Sara Lazarov. Beatriz Braunstein is buried with him."
    ],
    "images": [],
-   "credit": "JewishGen (JOWBR)"
+   "credit": "JewishGen (JOWBR)",
+   "set": "hijos"
   },
   {
    "id": "anuario-1924-tamplari",
@@ -13608,7 +13684,8 @@
      400
     ]
    ],
-   "credit": "Library of Congress"
+   "credit": "Library of Congress",
+   "set": "ferreteria"
   },
   {
    "id": "guia-1965",
@@ -13627,7 +13704,8 @@
     "Bucharest telephone directory, 1965, image 519: “LAZAROV VALERIU Aleea Circului de Stat Bl 2”. Valerio lived by the State Circus. The 1970 directory lists him on the same street again."
    ],
    "images": [],
-   "credit": "Library of Congress"
+   "credit": "Library of Congress",
+   "set": "valerio"
   },
   {
    "id": "guia-1970",
@@ -13647,7 +13725,8 @@
     "Bucharest telephone directory, 1970, image 628: “Lazarov Valeriu, Aleea Circului 3” and, on the same page, “Lazarov Zeilic, Şos. Mihai Bravu 42”. Very probably Zelig, his uncle: his birth record calls him Zeilic and says he died in Bucharest, sector 2, the district of Mihai Bravu road."
    ],
    "images": [],
-   "credit": "Library of Congress"
+   "credit": "Library of Congress",
+   "set": "valerio"
   },
   {
    "id": "yv-samoil",
@@ -13666,7 +13745,8 @@
     "Yad Vashem records Samoil Lazarov, born 1901, mechanical engineer, living at 1 bis Caragiale street, Bucharest, as a forced labourer in Tiraspol. Another entry, “Samuil Lazarov, inginer”, comes from a list of Jewish engineers and architects sent to forced labour on 25 September 1942. The year and trade fit Samuel, Avram’s brother, born in Bârlad in 1901."
    ],
    "images": [],
-   "credit": "Yad Vashem"
+   "credit": "Yad Vashem",
+   "set": "samuel"
   },
   {
    "id": "nacht-1909",
@@ -13697,7 +13777,8 @@
      62
     ]
    ],
-   "credit": "JewishGen"
+   "credit": "JewishGen",
+   "set": "samuel"
   },
   {
    "id": "ziare-2009",
@@ -13716,7 +13797,8 @@
     "The Romanian press report of Valerio’s death in August 2009. Mirella Pirkes, his second cousin, links it from his Geni profile and adds: “He also had a son Roberto; Elsa was his mother, not wife.”"
    ],
    "images": [],
-   "credit": "Ziare.com"
+   "credit": "Ziare.com",
+   "set": "valerio"
   },
   {
    "id": "g1916-mestre",
@@ -13741,7 +13823,8 @@
      144
     ]
    ],
-   "credit": "Boletín Oficial del Estado"
+   "credit": "Boletín Oficial del Estado",
+   "set": "mestre"
   },
   {
    "id": "acta-rozi",
@@ -13778,7 +13861,8 @@
      682
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-regina",
@@ -13810,7 +13894,8 @@
      682
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-natali",
@@ -13847,7 +13932,8 @@
      682
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "boda-lessner-1902",
@@ -13913,7 +13999,8 @@
      472
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "nacimiento-avram-lessner",
@@ -13950,7 +14037,8 @@
      500
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "muerte-rosa-1904",
@@ -13977,7 +14065,8 @@
      1400
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "hijos"
   },
   {
    "id": "medina-1924-pedida",
@@ -14004,7 +14093,8 @@
      403
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "medina-1924-boda",
@@ -14031,7 +14121,8 @@
      530
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "medina-1914-esteban",
@@ -14061,7 +14152,8 @@
      1047
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "tumba-elza-zeiler",
@@ -14091,7 +14183,8 @@
      415
     ]
    ],
-   "credit": "Chevra Kadisha Rehovot (kdr.org.il); BillionGraves"
+   "credit": "Chevra Kadisha Rehovot (kdr.org.il); BillionGraves",
+   "set": "dudas"
   },
   {
    "id": "compromiso-elsa-1933",
@@ -14117,7 +14210,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "valerio"
   },
   {
    "id": "tumba-ella-lazarov",
@@ -14142,7 +14236,8 @@
      430
     ]
    ],
-   "credit": "Chevra Kadisha Rehovot (kdr.org.il)"
+   "credit": "Chevra Kadisha Rehovot (kdr.org.il)",
+   "set": "valerio"
   },
   {
    "id": "leon-concordat-1930",
@@ -14172,7 +14267,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "leon-robo-1931",
@@ -14197,7 +14293,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "leon-robo-1936",
@@ -14222,7 +14319,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "geni-leon",
@@ -14262,7 +14360,8 @@
      121
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub, Mirella (Miky) Pirkes"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub, Mirella (Miky) Pirkes",
+   "set": "ferreteria"
   },
   {
    "id": "geni-rebecca",
@@ -14303,7 +14402,8 @@
      236
     ]
    ],
-   "credit": "Geni · fotos subidas por Frida Schraiter Oringer, Vladimir Weintraub, Mirella (Miky) Pirkes"
+   "credit": "Geni · fotos subidas por Frida Schraiter Oringer, Vladimir Weintraub, Mirella (Miky) Pirkes",
+   "set": "bercovici"
   },
   {
    "id": "geni-avram-elza",
@@ -14345,7 +14445,8 @@
      185
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub, Mirella (Miky) Pirkes"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub, Mirella (Miky) Pirkes",
+   "set": "valerio"
   },
   {
    "id": "geni-samuel",
@@ -14380,7 +14481,8 @@
      114
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub, Mirella (Miky) Pirkes"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub, Mirella (Miky) Pirkes",
+   "set": "samuel"
   },
   {
    "id": "geni-sara",
@@ -14428,7 +14530,8 @@
      480
     ]
    ],
-   "credit": "Geni · fotos subidas por Mirella (Miky) Pirkes, Gur Yaari"
+   "credit": "Geni · fotos subidas por Mirella (Miky) Pirkes, Gur Yaari",
+   "set": "hijos"
   },
   {
    "id": "geni-hijos-leon",
@@ -14510,7 +14613,8 @@
      106
     ]
    ],
-   "credit": "Geni · fotos subidas por Mirella (Miky) Pirkes, Vladimir Weintraub"
+   "credit": "Geni · fotos subidas por Mirella (Miky) Pirkes, Vladimir Weintraub",
+   "set": "hijos"
   },
   {
    "id": "geni-segal",
@@ -14556,7 +14660,8 @@
      227
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub, Frida Schraiter Oringer"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub, Frida Schraiter Oringer",
+   "set": "bercovici"
   },
   {
    "id": "geni-bercu-hermanos",
@@ -14646,7 +14751,8 @@
      736
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub, Frida Schraiter Oringer, Mirella (Miky) Pirkes"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub, Frida Schraiter Oringer, Mirella (Miky) Pirkes",
+   "set": "bercovici"
   },
   {
    "id": "geni-ghizela",
@@ -14698,7 +14804,8 @@
      304
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub, Frida Schraiter Oringer"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub, Frida Schraiter Oringer",
+   "set": "bercovici"
   },
   {
    "id": "geni-golda-moritz",
@@ -14750,7 +14857,8 @@
      472
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub",
+   "set": "bercovici"
   },
   {
    "id": "geni-bicu",
@@ -14817,7 +14925,8 @@
      358
     ]
    ],
-   "credit": "Geni · fotos subidas por Vladimir Weintraub"
+   "credit": "Geni · fotos subidas por Vladimir Weintraub",
+   "set": "bercovici"
   },
   {
    "id": "geni-fogel-mayer",
@@ -14877,7 +14986,8 @@
      844
     ]
    ],
-   "credit": "Geni · fotos subidas por Frida Schraiter Oringer, Mirella (Miky) Pirkes"
+   "credit": "Geni · fotos subidas por Frida Schraiter Oringer, Mirella (Miky) Pirkes",
+   "set": "bercovici"
   },
   {
    "id": "geni-primos-bercovici",
@@ -14938,7 +15048,8 @@
      482
     ]
    ],
-   "credit": "Geni · fotos subidas por Frida Schraiter Oringer, Vladimir Weintraub"
+   "credit": "Geni · fotos subidas por Frida Schraiter Oringer, Vladimir Weintraub",
+   "set": "bercovici"
   },
   {
    "id": "geni-valeriu",
@@ -14983,7 +15094,8 @@
      78
     ]
    ],
-   "credit": "Geni · fotos subidas por Sorella (Rely) Knitel, Vladimir Weintraub, Mirella (Miky) Pirkes"
+   "credit": "Geni · fotos subidas por Sorella (Rely) Knitel, Vladimir Weintraub, Mirella (Miky) Pirkes",
+   "set": "valerio"
   },
   {
    "id": "geni-perfiles",
@@ -15019,7 +15131,8 @@
      798
     ]
    ],
-   "credit": "Geni (captura de pantalla)"
+   "credit": "Geni (captura de pantalla)",
+   "set": "ferreteria"
   },
   {
    "id": "compromiso-avram-binim-1933",
@@ -15044,7 +15157,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "dudas"
   },
   {
    "id": "leon-donativo-1913",
@@ -15069,7 +15183,8 @@
      455
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "leon-acfe-1926",
@@ -15094,7 +15209,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "leon-buletin-1929",
@@ -15119,7 +15235,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "leon-mizrachi-1933",
@@ -15144,7 +15261,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "tienda-1937",
@@ -15169,7 +15287,8 @@
      210
     ]
    ],
-   "credit": "Arcanum"
+   "credit": "Arcanum",
+   "set": "ferreteria"
   },
   {
    "id": "leon-lazarovici-1947",
@@ -15209,7 +15328,8 @@
      102
     ]
    ],
-   "credit": "BillionGraves / JewishGen"
+   "credit": "BillionGraves / JewishGen",
+   "set": "dudas"
   },
   {
    "id": "policia-barlad-1939",
@@ -15239,7 +15359,8 @@
      330
     ]
    ],
-   "credit": "United States Holocaust Memorial Museum"
+   "credit": "United States Holocaust Memorial Museum",
+   "set": "ferreteria"
   },
   {
    "id": "samuel-ingeniero",
@@ -15264,7 +15385,8 @@
      700
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "samuel"
   },
   {
    "id": "registros-tutova-galati",
@@ -15295,7 +15417,8 @@
      470
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "ferreteria"
   },
   {
    "id": "lista-bercu-1942",
@@ -15322,7 +15445,8 @@
      308
     ]
    ],
-   "credit": "JewishGen"
+   "credit": "JewishGen",
+   "set": "bercovici"
   },
   {
    "id": "boda-paucar-1896",
@@ -15373,7 +15497,8 @@
      74
     ]
    ],
-   "credit": "Arhivele Naționale ale României / JewishGen"
+   "credit": "Arhivele Naționale ale României / JewishGen",
+   "set": "dudas"
   },
   {
    "id": "boda-rifca-1893",
@@ -15398,7 +15523,8 @@
      477
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "dudas"
   },
   {
    "id": "policia-barlad-ushmm",
@@ -15429,7 +15555,8 @@
      620
     ]
    ],
-   "credit": "United States Holocaust Memorial Museum"
+   "credit": "United States Holocaust Memorial Museum",
+   "set": "ferreteria"
   },
   {
    "id": "microficha-halevy",
@@ -15454,7 +15581,8 @@
      426
     ]
    ],
-   "credit": "FamilySearch"
+   "credit": "FamilySearch",
+   "set": "bercovici"
   },
   {
    "id": "boda-leia-1909",
@@ -15503,7 +15631,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "muerte-haia-1903",
@@ -15539,7 +15668,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-ella-emanoil-1913",
@@ -15576,7 +15706,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "boda-emanoil-1910",
@@ -15619,7 +15750,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-leia-1883",
@@ -15661,7 +15793,8 @@
      933
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "muerte-leiba-1883",
@@ -15693,7 +15826,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-leiba-1881",
@@ -15730,7 +15864,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "boda-zilberman-1908",
@@ -15778,7 +15913,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "boda-sigler-1869",
@@ -15813,7 +15949,8 @@
      881
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "acta-avram-sigler-1876",
@@ -15843,7 +15980,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "lessner"
   },
   {
    "id": "lesner-rehovot",
@@ -15884,7 +16022,8 @@
      567
     ]
    ],
-   "credit": "kdr.org.il / BillionGraves"
+   "credit": "kdr.org.il / BillionGraves",
+   "set": "rehovot"
   },
   {
    "id": "boda-moritz-lesner-1907",
@@ -15914,7 +16053,8 @@
      690
     ]
    ],
-   "credit": "Arhivele Naționale ale României"
+   "credit": "Arhivele Naționale ale României",
+   "set": "dudas"
   },
   {
    "id": "demetrio-hija-1917",
@@ -15940,7 +16080,8 @@
      333
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "viuda-mestre-muebles",
@@ -15971,7 +16112,8 @@
      210
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "anacleto-mestre-carpintero",
@@ -16001,7 +16143,8 @@
      711
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "anacleto-quintas-1923",
@@ -16027,7 +16170,8 @@
      360
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "esteban-hijo-1926",
@@ -16053,7 +16197,8 @@
      130
     ]
    ],
-   "credit": "Archivo Municipal de Medina del Campo"
+   "credit": "Archivo Municipal de Medina del Campo",
+   "set": "mestre"
   },
   {
    "id": "demetrio-cruz-1935",
@@ -16078,7 +16223,8 @@
      636
     ]
    ],
-   "credit": "Gaceta de Madrid"
+   "credit": "Gaceta de Madrid",
+   "set": "mestre"
   },
   {
    "id": "demetrio-inspector-1936",
@@ -16103,7 +16249,8 @@
      620
     ]
    ],
-   "credit": "Boletín Oficial del Estado"
+   "credit": "Boletín Oficial del Estado",
+   "set": "mestre"
   },
   {
    "id": "demetrio-director-1945",
@@ -16128,7 +16275,8 @@
      410
     ]
    ],
-   "credit": "Boletín Oficial del Estado"
+   "credit": "Boletín Oficial del Estado",
+   "set": "mestre"
   },
   {
    "id": "mayorazgo-larrain-1736",
@@ -16166,7 +16314,8 @@
      860
     ]
    ],
-   "credit": "Memoria Chilena, Biblioteca Nacional de Chile"
+   "credit": "Memoria Chilena, Biblioteca Nacional de Chile",
+   "set": "larrain"
   },
   {
    "id": "espejo-larrain-1917",
@@ -16201,7 +16350,8 @@
      936
     ]
    ],
-   "credit": "Memoria Chilena, Biblioteca Nacional de Chile"
+   "credit": "Memoria Chilena, Biblioteca Nacional de Chile",
+   "set": "larrain"
   },
   {
    "id": "larrain-dos-fechas",
@@ -16229,7 +16379,8 @@
      157
     ]
    ],
-   "credit": "Genealogía de Chile"
+   "credit": "Genealogía de Chile",
+   "set": "larrain"
   },
   {
    "id": "docio-1778",
@@ -16255,7 +16406,8 @@
      895
     ]
    ],
-   "credit": "Geneaordonez · FamilySearch"
+   "credit": "Geneaordonez · FamilySearch",
+   "set": "docio"
   },
   {
    "id": "andres-docio-1864",
@@ -16280,7 +16432,8 @@
      1143
     ]
    ],
-   "credit": "Gaceta de Madrid"
+   "credit": "Gaceta de Madrid",
+   "set": "docio"
   },
   {
    "id": "pablo-docio-1897",
@@ -16310,7 +16463,8 @@
      446
     ]
    ],
-   "credit": "Gaceta de Madrid"
+   "credit": "Gaceta de Madrid",
+   "set": "docio"
   },
   {
    "id": "cmkx-bayamo",
@@ -16342,7 +16496,8 @@
      136
     ]
    ],
-   "credit": "Boletín Acento, Oficina del Historiador de Bayamo · University of Florida"
+   "credit": "Boletín Acento, Oficina del Historiador de Bayamo · University of Florida",
+   "set": "bayamo"
   },
   {
    "id": "bartolome-pacheco-1895",
@@ -16372,7 +16527,8 @@
      140
     ]
    ],
-   "credit": "University of Florida Digital Collections"
+   "credit": "University of Florida Digital Collections",
+   "set": "bayamo"
   },
   {
    "id": "boda-baeza-flores-1912",
@@ -16400,7 +16556,8 @@
      100
     ]
    ],
-   "credit": "Genealogía de Chile"
+   "credit": "Genealogía de Chile",
+   "set": "poeta"
   },
   {
    "id": "diez-posada-1937-1950",
@@ -16450,7 +16607,8 @@
      180
     ]
    ],
-   "credit": "Boletín Oficial del Estado"
+   "credit": "Boletín Oficial del Estado",
+   "set": "doctor"
   },
   {
    "id": "medicos-caceres-1896",
@@ -16481,7 +16639,8 @@
      62
     ]
    ],
-   "credit": "Gaceta de Madrid"
+   "credit": "Gaceta de Madrid",
+   "set": "rosado"
   },
   {
    "id": "rosado-procurador-1952",
@@ -16506,7 +16665,8 @@
      435
     ]
    ],
-   "credit": "Boletín Oficial del Estado"
+   "credit": "Boletín Oficial del Estado",
+   "set": "rosado"
   }
  ],
  "life": [
@@ -17082,6 +17242,236 @@
    "date": "1940-02-22",
    "text": "Lo admiten por concurso en el Arma de Tropas de Aviación",
    "place": "Madrid"
+  }
+ ],
+ "sets": [
+  {
+   "id": "ferreteria",
+   "line": 0,
+   "title": [
+    "La ferretería de Leon",
+    "Leon’s hardware store"
+   ],
+   "text": [
+    "De carpintero a comerciante en Bârlad: anuarios, prensa, robos y donativos.",
+    "From carpenter to shopkeeper in Bârlad: directories, press, burglaries and donations."
+   ]
+  },
+  {
+   "id": "hijos",
+   "line": 0,
+   "title": [
+    "Los hijos de Leon y Rebecca",
+    "The children of Leon and Rebecca"
+   ],
+   "text": [
+    "Nacimientos en Bârlad, vidas en Rumanía e Israel.",
+    "Births in Bârlad, lives in Romania and Israel."
+   ]
+  },
+  {
+   "id": "samuel",
+   "line": 0,
+   "title": [
+    "Samuel, el ingeniero",
+    "Samuel, the engineer"
+   ],
+   "text": [
+    "Expulsado del Colegio y enviado a trabajos forzados en 1942.",
+    "Expelled from the engineers’ college and sent to forced labour in 1942."
+   ]
+  },
+  {
+   "id": "bercovici",
+   "line": 0,
+   "title": [
+    "Los Bercovici de Bârlad",
+    "The Bercovicis of Bârlad"
+   ],
+   "text": [
+    "La familia de Rebecca: Haim, Estera y sus hijos.",
+    "Rebecca’s family: Haim, Estera and their children."
+   ]
+  },
+  {
+   "id": "valerio",
+   "line": 0,
+   "title": [
+    "Avram, Elza y Valerio",
+    "Avram, Elza and Valerio"
+   ],
+   "text": [
+    "Del compromiso de 1933 a la televisión.",
+    "From the 1933 engagement to television."
+   ]
+  },
+  {
+   "id": "lessner",
+   "line": 1,
+   "title": [
+    "Los Lessner en las montañas",
+    "The Lessners in the mountains"
+   ],
+   "text": [
+    "Buhuși, Broșteni y Bicaz: un siglo de actas y un negocio de madera.",
+    "Buhuși, Broșteni and Bicaz: records and a timber business."
+   ]
+  },
+  {
+   "id": "rehovot",
+   "line": 1,
+   "title": [
+    "Los Lessner en Israel",
+    "The Lessners in Israel"
+   ],
+   "text": [
+    "Lápidas y registros funerarios de Rehovot.",
+    "Gravestones and burial records in Rehovot."
+   ]
+  },
+  {
+   "id": "poeta",
+   "line": 2,
+   "title": [
+    "Alberto Baeza Flores, el poeta",
+    "Alberto Baeza Flores, the poet"
+   ],
+   "text": [
+    "Cartas a Gabriela Mistral desde Cuba.",
+    "Letters to Gabriela Mistral from Cuba."
+   ]
+  },
+  {
+   "id": "bayamo",
+   "line": 2,
+   "title": [
+    "Los Pacheco de Bayamo",
+    "The Pachecos of Bayamo"
+   ],
+   "text": [
+    "Locutores de radio y un capitán en la guerra de Cuba.",
+    "Radio announcers and a captain in the Cuban war."
+   ]
+  },
+  {
+   "id": "chile",
+   "line": 2,
+   "title": [
+    "Las familias de Chile",
+    "The families of Chile"
+   ],
+   "text": [
+    "Flores, Ortúzar, Riesco, Astorga y Droguett.",
+    "Flores, Ortúzar, Riesco, Astorga and Droguett."
+   ]
+  },
+  {
+   "id": "larrain",
+   "line": 2,
+   "title": [
+    "Los Larraín, de Navarra a Santiago",
+    "The Larraíns, from Navarre to Santiago"
+   ],
+   "text": [
+    "Larraín, Echaurren y Rojas en los libros de linajes.",
+    "Larraín, Echaurren and Rojas in the lineage books."
+   ]
+  },
+  {
+   "id": "virgilio",
+   "line": 3,
+   "title": [
+    "Virgilio, aviador",
+    "Virgilio, airman"
+   ],
+   "text": [
+    "Nombramientos y anulaciones en el Boletín, 1940–1942.",
+    "Appointments and cancellations in the gazette, 1940–1942."
+   ]
+  },
+  {
+   "id": "docio",
+   "line": 3,
+   "title": [
+    "Los Docio de Tierra de Campos",
+    "The Docios of Tierra de Campos"
+   ],
+   "text": [
+    "Moral de la Reina, Cisneros y los Docio de hoy.",
+    "Moral de la Reina, Cisneros and today’s Docios."
+   ]
+  },
+  {
+   "id": "mestre",
+   "line": 4,
+   "title": [
+    "Los Mestre de Medina del Campo",
+    "The Mestres of Medina del Campo"
+   ],
+   "text": [
+    "De la carpintería a dirigir la Telefónica.",
+    "From carpentry to running the telephone company."
+   ]
+  },
+  {
+   "id": "doctor",
+   "line": 4,
+   "title": [
+    "El doctor Díez Posada",
+    "Doctor Díez Posada"
+   ],
+   "text": [
+    "Un médico militar en el boletín, 1937–1950.",
+    "An army doctor in the gazette, 1937–1950."
+   ]
+  },
+  {
+   "id": "rosado",
+   "line": 5,
+   "title": [
+    "Los Rosado, abogados de Cáceres",
+    "The Rosados, lawyers of Cáceres"
+   ],
+   "text": [
+    "Política, tribunales y una suspensión en 1939.",
+    "Politics, courts and a suspension in 1939."
+   ]
+  },
+  {
+   "id": "condes",
+   "line": 5,
+   "title": [
+    "Los condes de Mayoralgo",
+    "The counts of Mayoralgo"
+   ],
+   "text": [
+    "Dos condados que pasan de mano en mano.",
+    "Two counties passed from hand to hand."
+   ]
+  },
+  {
+   "id": "reyes",
+   "line": 5,
+   "title": [
+    "Los reyes",
+    "The kings and queens"
+   ],
+   "text": [
+    "De Leonor de Aquitania a Enrique II de Castilla.",
+    "From Eleanor of Aquitaine to Henry II of Castile."
+   ]
+  },
+  {
+   "id": "dudas",
+   "line": -1,
+   "title": [
+    "Pistas y dudas",
+    "Leads and doubts"
+   ],
+   "text": [
+    "Papeles sin probar o descartados, guardados para no repetir la búsqueda.",
+    "Unproven or discarded papers, kept so the search is not repeated."
+   ]
   }
  ]
 }
