@@ -26,9 +26,9 @@ const best=i=>{const p=[...up[i]].sort((a,b)=>depth(b)-depth(a))[0];return p==nu
 const through=i=>{const find=(a,t)=>{if(a===i)return t;for(const p of up[a]){const r=find(p,[...t,p]);if(r)return r}};return find(0,[0])}
 const attr=s=>esc(s).replaceAll('"','&quot;')
 
-document.body.insertAdjacentHTML('beforeend','<div id="stage"><div id="ages"></div><div id="names"></div><div id="canvas"><svg id="fan" role="group"><g></g></svg><div id="world"><svg></svg></div><svg id="web" role="group"></svg><div id="wall"></div></div><canvas id="mini" hidden></canvas><div class="pill" id="crumb" hidden></div><div id="shelf" hidden></div><div id="walk" hidden></div><div id="intro"></div><div class="pill" id="modes"></div><div class="pill" id="find"><input id="who" type="search" autocomplete="off"></div><div id="hits"></div><p id="hint"></p><div id="tip"></div><div id="film"><div></div><button id="skip"></button></div><div class="pill" id="legend"></div><div class="pill" id="zoomer"><button id="replay"></button><button id="unfold"></button><button id="z-out">−</button><button id="z-fit"></button><button id="z-in">+</button></div></div><aside id="sheet"></aside><div id="viewer" role="dialog" aria-modal="true" hidden></div>')
+document.body.insertAdjacentHTML('beforeend','<div id="stage"><div id="ages"></div><div id="names"></div><div id="canvas"><svg id="fan" role="group"><g></g></svg><div id="world"><svg></svg></div><svg id="web" role="group"></svg><div id="wall"></div></div><canvas id="mini" hidden></canvas><div class="pill" id="crumb" hidden></div><div class="pill" id="sort" hidden></div><div id="shelf" hidden></div><div id="walk" hidden></div><div id="intro"></div><div class="pill" id="modes"></div><div class="pill" id="find"><input id="who" type="search" autocomplete="off"></div><div id="hits"></div><p id="hint"></p><div id="tip"></div><div id="film"><div></div><button id="skip"></button></div><div class="pill" id="legend"></div><div class="pill" id="zoomer"><button id="replay"></button><button id="unfold"></button><button id="z-out">−</button><button id="z-fit"></button><button id="z-in">+</button></div></div><aside id="sheet"></aside><div id="viewer" role="dialog" aria-modal="true" hidden></div>')
 document.querySelector('header').after($('stage'))
-const START={'#abanico':'fan','#arbol':'tree','#camino':'walk','#documentos':'bubbles','#galeria':'wall','#indice':'index'}
+const START={'#abanico':'fan','#arbol':'tree','#cronologia':'years','#camino':'walk','#documentos':'bubbles','#galeria':'wall','#indice':'index'}
 let mode=START[location.hash]||'fan',root=0,chosen=-1,spots=new Map(),box,route=best(0),drawn='',rowsAt=[],ageTags=[],scale=1,painted=1,settle=0,hotLine=-1,film=null
 const ROWH=182
 treeState.line=-1;treeState.open=new Set(people.keys())
@@ -159,23 +159,34 @@ toggleParents=i=>{
  const probe=drawTree(),dx=probe.get(i)[0]-NODE_W/2-x,dy=probe.get(i)[1]-NODE_H/2-y
  stage.call(zoomer.transform,t.translate(-dx,-dy));light()}
 
-function drawWalk(jump){
- const end=route.at(-1),n=route.length-1,title=n?L('De ','From ')+plain(0).split(' ')[0]+L(' a ',' to ')+plain(end):plain(0),grad=route.map((i,k)=>col(i)+' '+(k/Math.max(1,n)*100).toFixed(1)+'%').join(',')
- $('walk').innerHTML='<div><h2 class="big">'+title.split(' ').map(w=>'<span>'+esc(w)+' </span>').join('')+'</h2><p class="lead">'+n+L(' generaciones y unos ',' generations and about ')+Math.round((2000-est[end])/10)*10+L(' años. En cada paso puedes cambiar de rama.',' years. You can change branch at every step.')+'</p><div class="steps"><div id="clock"><b></b><small></small></div><div id="rail" style="--grad:'+grad+'"><i></i><i></i></div>'+route.map((i,k)=>{
-  const m=who(i),before=route[k-1],other=before==null?null:up[before].find(x=>x!==i),s=before==null?'':say(proof[before+'-'+i])
-  return '<section class="step" data-k="'+k+'" style="--c:'+col(i)+'"><h3><button data-i="'+i+'">'+name(i)+'</button></h3><small>'+[rel(i),s&&L('enlace ','link: ')+s.toLowerCase(),esc(m.birthplace),dates(i)].filter(Boolean).join(' · ')+'</small>'+(story(i)?'<p>'+esc(story(i))+'</p>':'')+(other!=null?'<button class="turn" data-turn="'+other+'" data-k="'+k+'">'+L('Seguir por ','Follow ')+name(other)+' →</button>':'')+'</section>'}).join('')+'</div></div>'
- const steps=[...document.querySelectorAll('.step')],rail=$('rail').lastChild
+// The timeline and the path share one format: a year that counts, a coloured line and one step after another
+function march(title,lead,steps,jump){
+ const few=steps.filter((_,k)=>k%Math.ceil(steps.length/60)===0),grad=few.map((s,k)=>col(s.i)+' '+(k/Math.max(1,few.length-1)*100).toFixed(1)+'%').join(',')
+ $('walk').innerHTML='<div><h2 class="big">'+title.split(' ').map(w=>'<span>'+esc(w)+' </span>').join('')+'</h2><div class="lead">'+lead+'</div>'+(steps.length?'<div class="steps"><div id="clock"><b></b><small></small></div><div id="rail" style="--grad:'+(few.length>1?grad:grad+','+grad)+'"><i></i><i></i></div>'+steps.map((s,k)=>'<section class="step'+(s.kind||'')+'" data-k="'+k+'" style="--c:'+col(s.i)+'">'+s.html+'</section>').join('')+'</div>':'')+'</div>'
+ const els=[...document.querySelectorAll('.step')],rail=$('rail')?.lastChild
  let shown=-1,num=0
- const tick=()=>{const mid=innerHeight*.42,k=Math.max(0,steps.findLastIndex(s=>s.getBoundingClientRect().top<mid)),R=$('rail').getBoundingClientRect()
+ const tick=()=>{if(!els.length)return;const mid=innerHeight*.42,k=Math.max(0,els.findLastIndex(s=>s.getBoundingClientRect().top<mid)),R=$('rail').getBoundingClientRect()
   rail.style.transform='scaleY('+Math.max(0,Math.min(1,(mid-R.top)/R.height))+')'
-  if(k===shown)return;shown=k;steps.forEach((s,j)=>s.classList.toggle('now',j===k))
-  const i=route[k],y=year(i,'birth'),clock=$('clock'),to=y||est[i],b=clock.firstChild;clock.lastChild.textContent=k?k+L(k>1?' generaciones atrás':' generación atrás',k>1?' generations back':' generation back'):''
-  if(!k)b.textContent=L('Hoy','Today');else if(!y)b.textContent=century(to);else if(still||!num)b.textContent=y;else M.animate(num,to,{duration:.6,onUpdate:v=>{if(shown===k)b.textContent=Math.round(v)}})
+  if(k===shown)return;shown=k;els.forEach((s,j)=>s.classList.toggle('now',j===k))
+  const {i,year:to,big,small}=steps[k],clock=$('clock'),b=clock.firstChild;clock.lastChild.textContent=small
+  if(big)b.textContent=big;else if(still||!num)b.textContent=to;else if(to!==num)M.animate(num,to,{duration:.6,onUpdate:v=>{if(shown===k)b.textContent=Math.round(v)}})
   num=to;$('walk').style.background='color-mix(in srgb,'+col(i)+' 16%,transparent)'}
- $('walk').onscroll=tick;$('walk').scrollTop=0
+ $('walk').onscroll=tick;$('walk').scrollTop=0;if(!els.length)$('walk').style.background=''
  if(!still){move('#walk h2.big span',{opacity:[0,1],filter:['blur(12px)','blur(0px)'],y:[24,0]},{duration:.7,delay:M.stagger(.07)})
-  steps.forEach((s,k)=>{if(k!==jump)M.inView(s,()=>{M.animate(s,{opacity:[0,1],x:[46,0]},{duration:.65,ease:[.2,.8,.2,1]})},{root:$('walk'),margin:'0px 0px -8% 0px'})})}
- if(jump!=null)steps[jump]?.scrollIntoView({block:'center',behavior:'instant'});tick()}
+  els.forEach((s,k)=>{if(k!==jump)M.inView(s,()=>{M.animate(s,{opacity:[0,1],x:[46,0]},{duration:.65,ease:[.2,.8,.2,1]})},{root:$('walk'),margin:'0px 0px -8% 0px'})})}
+ if(jump!=null)els[jump]?.scrollIntoView({block:'center',behavior:'instant'});tick()}
+// The path: one person per generation, with their moments and papers
+function drawWalk(jump){
+ const end=route.at(-1),n=route.length-1
+ march(n?L('De ','From ')+plain(0).split(' ')[0]+L(' a ',' to ')+plain(end):plain(0),n+L(' generaciones y unos ',' generations and about ')+Math.round((2000-est[end])/10)*10+L(' años. En cada paso puedes cambiar de rama.',' years. You can change branch at every step.'),route.map((i,k)=>{
+  const m=who(i),before=route[k-1],other=before==null?null:up[before].find(x=>x!==i),s=before==null?'':say(proof[before+'-'+i]),y=year(i,'birth'),pics=docsOf[i].filter(d=>d.images.length&&d.kind!=='book'),facts=lifeOf(i).filter(e=>e.date!==m.birth&&e.date!==m.death).slice(0,3)
+  return {i,year:y||est[i],big:!k?L('Hoy','Today'):y?'':century(est[i]),small:k?k+L(k>1?' generaciones atrás':' generación atrás',k>1?' generations back':' generation back'):'',html:'<h3><button data-i="'+i+'">'+name(i)+'</button></h3><small>'+[rel(i),s&&L('enlace ','link: ')+s.toLowerCase(),esc(m.birthplace),dates(i)].filter(Boolean).join(' · ')+'</small>'+(story(i)?'<p>'+esc(story(i))+'</p>':'')+(facts.length?'<ul class="facts">'+facts.map(e=>'<li><b>'+esc(e.date.slice(0,4))+'</b>'+esc(e.text)+'</li>').join('')+'</ul>':'')+(pics.length?'<div class="shots">'+pics.slice(0,4).map(d=>card(d)).join('')+'</div>':'')+(other!=null?'<button class="turn" data-turn="'+other+'" data-k="'+k+'">'+L('Seguir por ','Follow ')+name(other)+' →</button>':'')}}),jump)}
+// Every dated moment of the family, or of one line
+let fam=-1,oldFirst=false
+const moments=()=>{const all=stories().filter(o=>fam<0||o.people.some(i=>lineOf(i)===fam));return oldFirst?all:all.reverse()}
+function drawYears(jump){
+ const all=moments(),ys=all.map(o=>+o.date.slice(0,4)),now=new Date().getFullYear()
+ march(fam<0?L('La familia, año a año','The family, year by year'):lines[fam].name+L(', año a año',', year by year'),all.length?all.length+L(' momentos entre ',' moments between ')+Math.min(...ys)+L(' y ',' and ')+Math.max(...ys)+'.<br><button class="turn" data-flip="1">'+(oldFirst?L('Empezar por lo más reciente','Start with the most recent'):L('Empezar por lo más antiguo','Start with the oldest'))+' ↓</button>':L('Esta familia todavía no tiene momentos con fecha.','This family has no dated moments yet.'),all.map((o,k)=>({kind:' ev',i:o.people.find(i=>fam<0||lineOf(i)===fam)??0,year:ys[k],small:L('hace ','')+(now-ys[k])+L(' años',' years ago'),html:'<div><h3>'+esc(o.text)+'</h3><small>'+[when(o.date),esc(o.place||'')].filter(Boolean).join(' · ')+'</small>'+(o.more?'<p>'+esc(o.more)+'</p>':'')+'<div class="cast">'+o.people.slice(0,4).map(i=>'<button data-i="'+i+'">'+badge(i)+name(i)+'</button>').join('')+'</div></div>'+(o.doc?'<div class="pic">'+card(o.doc)+'</div>':'')})),jump)}
 
 // Shows the whole tree when its cards stay readable, otherwise the part around the chosen person
 function frame(ms){if(treeState.line===-1)return show(box,ms,1.05)
@@ -211,7 +222,7 @@ function play(){
   if(n!==told){told=n;const y=year(i,'birth');cap.querySelector('div').innerHTML='<b>'+(n===line.length-1?L('Hoy','Today'):y||century(est[i]))+'</b><span>'+name(i)+'</span>'}
   if(p<1)frameId=requestAnimationFrame(tick);else frameId=setTimeout(()=>film&&end(),500)}
  frameId=requestAnimationFrame(tick)}
-function go(i,ms=900){const s=spots.get(i);if(!s||mode==='walk')return;const [x,y,r]=s,off=!small()&&chosen>=0?r*.5:0,low=small()&&chosen>=0?($('sheet').classList.contains('peek')?r*.22:r*.9):0;show([x-r+off,y-r*.7+low,x+r+off,y+r*.7+low],ms,mode==='tree'?1.15:5)}
+function go(i,ms=900){const s=spots.get(i);if(!s||timeModes.includes(mode))return;const [x,y,r]=s,off=!small()&&chosen>=0?r*.5:0,low=small()&&chosen>=0?($('sheet').classList.contains('peek')?r*.22:r*.9):0;show([x-r+off,y-r*.7+low,x+r+off,y+r*.7+low],ms,mode==='tree'?1.15:5)}
 
 // Person panel
 let part='story'
@@ -231,7 +242,7 @@ function panel(i,arrive){
   sources:()=>sourcesOf(i).map(([t,u])=>/^https?:/.test(u)?'<a class="src" target="_blank" rel="noopener noreferrer" href="'+attr(u)+'">'+esc(t)+' ↗</a>':'<p>'+esc(t)+'</p>').join('')||'<p>'+L('Relato familiar.','Family memory.')+'</p>'}[part]()
  box.style.setProperty('--c',col(i));box.setAttribute('aria-label',plain(i))
  box.innerHTML='<button id="shut" aria-label="'+L('Cerrar','Close')+'">×</button><div class="who-is">'+badge(i)+'<div><h2>'+name(i)+'</h2><small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></div></div>'+hops(i)+'<button id="tell">'+L('Leer su historia','Read their story')+'</button><div class="acts">'+(routes[i]&&i?'<button data-do="walk">'+L('Recorrer el camino','Walk the path')+'</button>':'')+(up[i].length?'<button data-do="fan">'+(i===root&&root?L('Volver al inicio','Back to the start'):L('Su abanico','Their fan'))+'</button>':'')+'<button data-do="tree">'+L('Ver en el árbol','Show in tree')+'</button></div><div class="tabs" role="tablist">'+[['story',L('Historia','Story')],['family',L('Familia','Family')],['sources',L('Fuentes','Sources')]].map(([k,t])=>'<button role="tab" data-part="'+k+'" aria-selected="'+(k===part)+'">'+t+'</button>').join('')+'</div><div id="facts">'+body+'</div>'
- if(arrive)box.classList.toggle('peek',small()&&tab==='Tree'&&mode!=='walk')
+ if(arrive)box.classList.toggle('peek',small()&&tab==='Tree')
  box.classList.add('open');if(arrive)box.scrollTop=0
  if(!opened)move(box,small()?{y:['105%','0%'],x:'0%'}:{x:['105%','0%'],y:'0%'},{type:'spring',stiffness:260,damping:30})
  if(arrive&&!still)move('#sheet .who-is,#sheet .acts,#sheet .tabs,#facts>*',{opacity:[0,1],y:[16,0]},{duration:.4,delay:M.stagger(.045,{startDelay:opened?0:.12})})}
@@ -260,8 +271,8 @@ const titleOf=d=>d.key?src(d.key)[0]:d.title[lang==='es'?0:1],textOf=d=>d.key?sr
 const KINDS={photo:()=>L('Fotos de la familia','Family photos'),letter:()=>L('Cartas y papeles','Letters and papers'),portrait:()=>L('Retratos','Portraits'),record:()=>L('Actas del registro civil','Civil records'),gazette:()=>L('Boletines oficiales','Official gazettes'),book:()=>L('Libros antiguos','Old books'),web:()=>L('Páginas y archivos','Websites and archives')}
 const thumb=d=>asset('docs/t/'+d.id+'.webp'),badge=i=>FACE[i]?'<i class="face" style="background-image:url('+FACE[i]+')"></i>':'<i>'+letters(i)+'</i>'
 const card=(d,extra='')=>'<button class="doc '+d.kind+'" data-doc="'+d.id+'"'+extra+' aria-label="'+attr(titleOf(d))+'">'+(d.images.length?'<img loading="lazy" alt="" src="'+thumb(d)+'" width="'+d.images[0][1]+'" height="'+d.images[0][2]+'">':'<span><b>'+esc(titleOf(d))+'</b><small>'+host(d)+'</small></span>')+'</button>'
-const docModes=['bubbles','wall','index'],HASH={fan:'abanico',tree:'arbol',walk:'camino',bubbles:'documentos',wall:'galeria',index:'indice'},layer=()=>({fan:$('fan'),tree:world,bubbles:$('web'),wall:$('wall')})[mode]
-let bloomed=-1,docMode='bubbles',treeMode=mode,nodes=null
+const docModes=['bubbles','wall','index'],timeModes=['years','walk'],tabOf=m=>docModes.includes(m)?'Documents':timeModes.includes(m)?'Timeline':'Tree',HASH={fan:'abanico',tree:'arbol',years:'cronologia',walk:'camino',bubbles:'documentos',wall:'galeria',index:'indice'},layer=()=>({fan:$('fan'),tree:world,bubbles:$('web'),wall:$('wall')})[mode]
+let bloomed=-1,nodes=null;const last={Tree:'fan',Timeline:'years',Documents:'bubbles'};last[tabOf(mode)]=mode
 // One bubble per person, laid out like the tree: older generations higher, bigger with more documents
 function drawBubbles(){
  if(!nodes){const ids=[...people.keys()],{x}=arrange(ids,relations(ids,links)),mid=x.get(0)
@@ -299,7 +310,7 @@ const SETS=(bundle?.sets||[]).map(s=>({...s,docs:[],more:[]})),say2=a=>a[lang===
  const nearest=i=>{const seen=new Set([i]);let ring=[i];while(ring.length){const all=ring.flatMap(j=>mine[j]).filter(s=>s!=='dudas');if(all.length)return d3.greatest(d3.rollup(all,v=>v.length,x=>x),x=>x[1])[0];ring=ring.flatMap(j=>[...up[j],...down[j],...mates[j],...sibs[j]]).filter(j=>!seen.has(j)&&seen.add(j))}}
  for(const d of DOCS){d.set=at.has(d.set)?d.set:d.people.length?nearest(d.people[0]):null;const s=at.get(d.set)||SETS.at(-1);if(s)(d.images.length?s.docs:s.more).push(d)}
  for(const s of SETS)s.docs.sort((a,b)=>(a.year||9999)-(b.year||9999))}
-const STORIES=SETS.filter(s=>s.docs.length||s.more.length),PILES=STORIES.filter(s=>s.docs.length)
+const STORIES=SETS.filter(s=>s.docs.length||s.more.length),piles=()=>chapters().filter(s=>s.docs.length)
 const span=all=>{const own=all.filter(d=>d.kind!=='web'),ds=own.length?own:all,y=ds.map(d=>d.year).filter(Boolean),a=Math.min(...y),b=Math.max(...y);return y.length?a===b?''+a:a+'–'+b:''},tint=s=>'var(--l'+(s.line<0?'x':s.line)+')',papers=n=>n+(n===1?L(' papel',' paper'):L(' papeles',' papers'))
 const covers=s=>{const pics=s.docs.filter(d=>/photo|portrait/.test(d.kind)),rest=s.docs.filter(d=>!/photo|portrait/.test(d.kind)),n=rest.length;return [...pics.slice(0,2),...[0,Math.floor(n/2),n-1].map(k=>rest[k])].filter((d,k,a)=>d&&a.indexOf(d)===k).slice(0,4)}
 let openStory=null,index='set'
@@ -307,13 +318,13 @@ function wallDocs(){return openStory?openStory.docs:[]}
 function hang(k,x,top){stage.call(zoomer.transform,d3.zoomIdentity.translate(x,top).scale(k))}
 // First the piles, one per story. Opening a pile lays its pages out by date.
 function drawWall(from){
- const [w,h]=area(),top=small()?74:84;crumbs();$('stage').classList.toggle('spread',!!openStory)
- if(!openStory){const W=small()?300:320,H=small()?345:350;let n=2;if(!small()){let best=0;for(let c=3;c<=9;c++){const k=Math.min((w-80)/(c*W),(h-top-40)/(Math.ceil(PILES.length/c)*H));if(k>best){best=k;n=c}}}
-  $('wall').innerHTML=PILES.map((s,k)=>'<button class="pile" data-story="'+s.id+'" style="--c:'+tint(s)+';left:'+k%n*W+'px;top:'+Math.floor(k/n)*H+'px;width:'+W+'px;height:'+H+'px"><span class="heap">'+covers(s).reverse().map((d,j,a)=>{const [,x,y]=d.images[0],q=Math.min(170/x,190/y),t=a.length-1-j;return '<img alt="" src="'+thumb(d)+'" style="width:'+x*q+'px;height:'+y*q+'px;--r:'+[-2,7,-9,12][t]+'deg;--x:'+[0,26,-30,12][t]+'px;--y:'+[0,-10,-4,-22][t]+'px">'}).join('')+'</span><b>'+esc(say2(s.title))+'</b><small>'+[papers(s.docs.length),span(s.docs)].filter(Boolean).join(' · ')+'</small></button>').join('')
-  box=[0,0,n*W,Math.ceil(PILES.length/n)*H];const k=small()?(w-16)/box[2]:Math.min(1.1,(w-80)/box[2],(h-top-40)/box[3]);hang(k,(w-k*box[2])/2,top)
+ const [w,h]=area(),top=small()?126:84;if(openStory)openStory=piles().find(s=>s.id===openStory.id)||null;const PILES=openStory?[]:piles();crumbs();$('stage').classList.toggle('spread',!!openStory)
+ if(!openStory){if(!PILES.length){$('wall').innerHTML='';box=[0,0,300,300];return}const W=small()?300:320,H=small()?345:350;let n=2;if(!small()){let best=0;for(let c=3;c<=9;c++){const k=Math.min((w-80)/(c*W),(h-top-100)/(Math.ceil(PILES.length/c)*H));if(k>best){best=k;n=c}}}
+  $('wall').innerHTML=PILES.map((s,k)=>'<button class="pile" data-story="'+s.id+'" style="--c:'+tint(s)+';left:'+k%n*W+'px;top:'+Math.floor(k/n)*H+'px;width:'+W+'px;height:'+H+'px"><span class="heap">'+covers(s).reverse().map((d,j,a)=>{const [,x,y]=d.images[0],q=Math.min(170/x,190/y),t=a.length-1-j;return '<img alt="" src="'+thumb(d)+'" style="width:'+x*q+'px;height:'+y*q+'px;--r:'+[-2,7,-9,12][t]+'deg;--x:'+[0,26,-30,12][t]+'px;--y:'+[0,-10,-4,-22][t]+'px">'}).join('')+'</span><b>'+esc(s.name)+'</b><small>'+[papers(s.docs.length),span(s.docs)].filter(Boolean).join(' · ')+'</small></button>').join('')
+  box=[0,0,n*W,Math.ceil(PILES.length/n)*H];const k=small()?(w-16)/box[2]:Math.min(1.1,(w-80)/box[2],(h-top-100)/box[3]);hang(k,(w-k*box[2])/2,top)
   if(!still)move('.pile',{opacity:[0,1],y:[40,0]},{duration:.55,delay:M.stagger(.03),ease:[.2,.8,.2,1]})}
  else{const s=openStory,W=250,G=small()?34:70,n=small()?2:Math.min(6,Math.max(3,s.docs.length)),wide=n*(W+G)-G
-  $('wall').innerHTML='<div class="head" style="--c:'+tint(s)+';width:'+(small()?wide:Math.min(wide,1100))+'px"><h2>'+esc(say2(s.title))+'</h2><p>'+esc(say2(s.text))+'</p></div>'
+  $('wall').innerHTML='<div class="head" style="--c:'+tint(s)+';width:'+(small()?wide:Math.min(wide,1100))+'px"><h2>'+esc(s.name)+'</h2><p>'+esc(s.about||L('Ordenados por fecha.','In order of date.'))+'</p></div>'
   const head=$('wall').firstChild.offsetHeight+44,ends=Array(n).fill(head)
   $('wall').insertAdjacentHTML('beforeend',s.docs.map((d,k)=>{const [,x,y]=d.images[0],c=ends.indexOf(Math.min(...ends)),l=c*(W+G),t=ends[c],H=Math.min(420,Math.round(W*y/x));ends[c]=t+H+G+50
    return '<div class="pin" style="left:'+l+'px;top:'+t+'px;width:'+W+'px">'+card(d,' style="height:'+H+'px;rotate:'+[-1.1,.7,-.4,1.2,0][k%5]+'deg"')+'<small>'+(d.year?'<b>'+d.year+'</b> ':'')+esc(titleOf(d))+'</small></div>'}).join(''))
@@ -323,21 +334,26 @@ function drawWall(from){
   if(!still){move('.head',{opacity:[0,1],y:[20,0]},{duration:.5});const r=$('canvas').getBoundingClientRect(),cx=from?(from.x+from.width/2-r.x-x)/k:wide/2,cy=from?(from.y+from.height*.4-r.y-y0)/k:300
    ;[...document.querySelectorAll('.pin')].forEach((p,j)=>move(p,{x:[cx-p.offsetLeft-W/2,0],y:[cy-p.offsetTop-p.offsetHeight/2,0],scale:[.55,1],opacity:[j<4?1:0,1]},{type:'spring',stiffness:170,damping:23,delay:Math.min(.4,j*.03)}))}}
  $('wall').style.width=box[2]+'px';$('wall').style.height=box[3]+'px';$('hint').textContent=small()?'':HINT.wall()
- const k=scale,m=(w/k-box[2])/2;zoomer.translateExtent([[Math.min(0,-m),-160/k],[box[2]+Math.max(0,m),Math.max(box[3]+130/k,h/k-160/k)]])}
-function crumbs(){const on=mode==='wall'&&openStory;$('crumb').hidden=!on;if(on)$('crumb').innerHTML='<button data-pile="all">← '+L('Todas las historias','All stories')+'</button><button data-pile="-1" aria-label="'+L('Historia anterior','Previous story')+'">‹</button><button data-pile="1" aria-label="'+L('Historia siguiente','Next story')+'">›</button>'}
-function spread(id,from){openStory=PILES.find(s=>s.id===id)||null;if(mode!=='wall'){change('wall');return}drawWall(from)}
-$('crumb').onclick=e=>{const p=e.target.closest('[data-pile]')?.dataset.pile;if(!p)return;if(p==='all')return spread();spread(PILES[(PILES.indexOf(openStory)+ +p+PILES.length)%PILES.length].id)}
-// The index: a short list of chapters that open in place, by story, by period or by type
+ const k=scale,m=(w/k-box[2])/2;zoomer.translateExtent([[Math.min(0,-m),-160/k],[box[2]+Math.max(0,m),Math.max(box[3]+150/k,h/k-160/k)]])}
+function crumbs(){const on=mode==='wall'&&openStory;$('crumb').hidden=!on;$('sort').hidden=on||mode!=='wall'&&mode!=='index';if(!$('sort').hidden)$('sort').innerHTML=[['set',L('Temas','Topics')],['age',L('Épocas','Periods')],['kind',L('Tipos','Types')]].map(([k,t])=>'<button data-by="'+k+'" aria-pressed="'+(k===index)+'">'+t+'</button>').join('')+'<span></span>'+[['wall',L('Ver en montones','Show as piles'),'<rect x="3" y="6" width="11" height="14" rx="1.5" transform="rotate(-8 8 13)"/><path d="m11 4 8 1.500-2 14"/>'],['index',L('Ver en lista','Show as a list'),'<path d="M4 6h3M4 12h3M4 18h3M11 6h9M11 12h9M11 18h9"/>']].map(([k,t,d])=>'<button class="ico" data-mode="'+k+'" aria-label="'+t+'" title="'+t+'" aria-pressed="'+(k===mode)+'"><svg viewBox="0 0 24 24">'+d+'</svg></button>').join('');if(on)$('crumb').innerHTML='<button data-pile="all">← '+L('Volver','Back')+'</button><button data-pile="-1" aria-label="'+L('Historia anterior','Previous story')+'">‹</button><button data-pile="1" aria-label="'+L('Historia siguiente','Next story')+'">›</button>'}
+function spread(id,from){openStory=piles().find(s=>s.id===id)||null;if(mode!=='wall'){change('wall');return}drawWall(from)}
+$('crumb').onclick=e=>{const p=e.target.closest('[data-pile]')?.dataset.pile;if(!p)return;if(p==='all')return spread();const all=piles(),at=all.findIndex(s=>s.id===openStory.id);spread(all[(at+ +p+all.length)%all.length].id)}
+$('sort').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode)return change(b.dataset.mode);index=b.dataset.by;render()}
+// Chapters: every document, by story, by period or by type, for the whole family or one line
 const lived=d=>/book|portrait|web/.test(d.kind)||!d.year?est[d.people[0]]?est[d.people[0]]+30:d.year:d.year
-function chapters(){
+const ours=d=>fam<0||d.people.some(i=>lineOf(i)===fam)
+function chapters(){return sorted().map(c=>fam<0||c.line===fam?c:c.line<0?{...c,docs:c.docs.filter(ours),more:c.more.filter(ours)}:{...c,docs:[],more:[]})}
+function sorted(){
  if(index==='kind')return Object.entries(KINDS).map(([k,t])=>{const ds=DOCS.filter(d=>d.kind===k).sort((a,b)=>a.year-b.year);return {id:k,line:-1,name:t(),docs:ds.filter(d=>d.images.length),more:ds.filter(d=>!d.images.length)}})
  if(index==='age')return [[0,1500,L('Edad Media','Middle Ages')],[1500,1700,L('Siglos XVI y XVII','16th and 17th centuries')],[1700,1800,L('Siglo XVIII','18th century')],[1800,1900,L('Siglo XIX','19th century')],[1900,1920,'1900–1919'],[1920,1940,'1920–1939'],[1940,1960,'1940–1959'],[1960,3000,L('De 1960 a hoy','1960 to today')]].map(([a,b,name])=>{const ds=DOCS.filter(d=>{const y=lived(d);return y>=a&&y<b}).sort((x,y)=>lived(x)-lived(y));return {id:'y'+a,line:-1,name,docs:ds.filter(d=>d.images.length),more:ds.filter(d=>!d.images.length)}})
  return STORIES.map(s=>({...s,name:say2(s.title),about:say2(s.text)}))}
 const row=d=>'<button class="line" data-doc="'+d.id+'">'+(d.images.length?'<img loading="lazy" alt="" src="'+thumb(d)+'">':'<i>'+host(d)[0].toUpperCase()+'</i>')+'<span>'+esc(titleOf(d))+'<small>'+[d.kind==='book'&&d.year?L('libro de ','book from ')+d.year:d.year||'',d.people.slice(0,3).map(name).join(', ')+(d.people.length>3?' +'+(d.people.length-3):'')].filter(Boolean).join(' · ')+'</small></span></button>'
+const shot=d=>'<div class="shot">'+card(d)+'<small>'+(d.year?'<b>'+d.year+'</b> ':'')+esc(titleOf(d))+'</small></div>'
 function drawIndex(show){
- const all=chapters().filter(c=>c.docs.length||c.more.length)
- $('shelf').innerHTML='<div><h2 class="big">'+L('Documentos','Documents')+'</h2><p class="lead">'+DOCS.length+L(' fuentes, ',' sources, ')+DOCS.filter(d=>d.images.length).length+L(' con imagen.',' with images.')+'</p><div class="tell">'+[['set',L('Historias','Stories')],['age',L('Épocas','Periods')],['kind',L('Tipos','Types')]].map(([k,t])=>'<button data-by="'+k+'" aria-pressed="'+(k===index)+'">'+t+'</button>').join('')+'</div>'+all.map(c=>'<details class="chap" name="chap" id="ch-'+c.id+'" style="--c:'+tint(c)+'"'+(c.id===show?' open':'')+'><summary><span class="mini">'+(c.docs.length?covers(c).slice(0,3).reverse().map(d=>'<img loading="lazy" alt="" src="'+thumb(d)+'">').join(''):'<i>www</i>')+'</span><span><b>'+esc(c.name)+'</b><small>'+[c.docs.length?papers(c.docs.length):'',index==='set'?span(c.docs):'',c.more.length?c.more.length+' web':''].filter(Boolean).join(' · ')+'</small></span></summary><div class="in">'+(c.about?'<p>'+esc(c.about)+(c.docs.length?' <button class="see" data-spread="'+c.id+'">'+L('Ver en la galería','See in the gallery')+'</button>':'')+'</p>':'')+c.docs.map(row).join('')+(c.more.length?c.docs.length?'<details class="webs"'+(c.id===show?' open':'')+'><summary>'+c.more.length+L(' páginas web',' web pages')+'</summary>'+c.more.map(row).join('')+'</details>':c.more.map(row).join(''):'')+'</div></details>').join('')+'</div>'
- $('shelf').scrollTop=0;if(show)$('ch-'+show)?.scrollIntoView({block:'start'});else if(!still)move('.chap',{opacity:[0,1],y:[18,0]},{duration:.45,delay:M.stagger(.02)})}
+ const all=chapters().filter(c=>c.docs.length||c.more.length),n=all.reduce((a,c)=>a+c.docs.length+c.more.length,0);let at=null
+ $('shelf').innerHTML='<div><h2 class="big">'+(fam<0?L('Historias de la familia','Family stories'):esc(lines[fam].name))+'</h2><p class="lead">'+n+L(' fuentes, ',' sources, ')+all.reduce((a,c)=>a+c.docs.length,0)+L(' con imagen.',' with images.')+'</p><div class="chaps">'+all.map(c=>{const head=index==='set'&&fam<0&&c.line!==at?'<h3 style="--c:'+tint(c)+'">'+esc(c.line<0?L('Por aclarar','Still unclear'):lines[c.line].name)+'</h3>':'';at=c.line
+  return head+'<details class="chap" id="ch-'+c.id+'" style="--c:'+tint(c)+'"'+(c.id===show?' open':'')+'><summary><span class="mini">'+(c.docs.length?covers(c).slice(0,3).reverse().map(d=>'<img loading="lazy" alt="" src="'+thumb(d)+'">').join(''):'<i>www</i>')+'</span><span class="tx"><b>'+esc(c.name)+'</b>'+(c.about?'<em>'+esc(c.about)+'</em>':'')+'<small>'+[c.docs.length?papers(c.docs.length):'',index==='set'?span(c.docs):'',c.more.length?c.more.length+'\u00a0web':''].filter(Boolean).join(' · ')+'</small></span></summary><div class="in">'+(c.docs.length?'<div class="shots big">'+c.docs.map(shot).join('')+'</div>':'')+(c.more.length?c.docs.length?'<details class="webs"'+(c.id===show?' open':'')+'><summary>'+c.more.length+L(' páginas web',' web pages')+'</summary>'+c.more.map(row).join('')+'</details>':c.more.map(row).join(''):'')+'</div></details>'}).join('')+'</div></div>'
+ $('shelf').scrollTop=0;if(show)$('ch-'+show)?.scrollIntoView({block:'start'});else if(!still)move('.chap',{opacity:[0,1],y:[22,0]},{duration:.5,delay:M.stagger(.03),ease:[.2,.8,.2,1]})}
 // Document viewer
 let looking=null,around=[],came=null
 function look(d,set,from){
@@ -348,7 +364,7 @@ function look(d,set,from){
 function unlook(){$('viewer').hidden=true;looking=null;came?.focus?.({preventScroll:true})}
 $('viewer').onclick=e=>{const b=e.target.closest('[data-v],[data-i]');if(!b){if(e.target===$('viewer'))unlook();return}
  if(b.dataset.i){unlook();return open(+b.dataset.i,true)}
- if(b.dataset.v==='set'){const id=looking.set;unlook();$('sheet').classList.remove('open');chosen=-1;tab='Documents';if(mode==='wall')return spread(id);openStory=PILES.find(s=>s.id===id);mode=docMode='wall';drawn='';history.replaceState(null,'','#galeria');return render()}
+ if(b.dataset.v==='set'){const id=looking.set;unlook();$('sheet').classList.remove('open');chosen=-1;tab='Documents';index='set';fam=-1;openStory=piles().find(s=>s.id===id);mode=last.Documents='wall';drawn='';history.replaceState(null,'','#galeria');return render()}
  if(b.dataset.v==='x')return unlook();look(around[(around.indexOf(looking)+ +b.dataset.v+around.length)%around.length])}
 // A sideways swipe turns to the next document
 {let x=0,y=0;$('viewer').addEventListener('touchstart',e=>{x=e.touches.length>1?NaN:e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});$('viewer').addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x,b=e.changedTouches[0].clientY-y;if(Math.abs(a)>70&&Math.abs(a)>2.5*Math.abs(b)&&around.length>1&&(window.visualViewport?.scale||1)<1.05)look(around[(around.indexOf(looking)+(a<0?1:-1)+around.length)%around.length])})}
@@ -362,45 +378,40 @@ function lifeOf(i){
  for(const [y,p,place,title] of events)if(p===i&&!/^(Birth|Death|Nace|Fallece|Muere)/.test(title)){const t=tr(title),own=t.match(/^\d{4}-\d\d-\d\d(?= · )/);put(own?own[0]:''+y,own?t.slice(13).split(' · ')[0]:t,place)}
  for(const c of down[i])if(who(c).birth)put(who(c).birth,L('Nace ','Birth of ')+plain(c),who(c).birthplace)
  return out.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>({...e,doc:docsOf[i].find(d=>d.images.length&&d.year===+e.date.slice(0,4)&&d.kind!=='book')}))}
-// Timeline told as stories: dated documents first, then every other dated event
+// Dated moments: dated documents first, then every other dated event
 let telling=true
 function stories(){
  const out=DOCS.filter(d=>d.year&&/letter|gazette|record/.test(d.kind)).map(d=>({date:''+d.year,text:titleOf(d),more:textOf(d),people:d.people,doc:d})),
   add=(date,text,place,ps)=>{const y=date.slice(0,4);if(!out.some(o=>o.date.slice(0,4)===y&&o.people.some(i=>ps.includes(i))&&(o.doc||o.text===text)))out.push({date,text,place,people:ps})}
  for(const e of bundle?.life||[])add(e.date,e.text,e.place,e.people)
- for(const [y,i,place,title] of events)if(i<N){const [text,...more]=tr(title).replace(/^\d{4}-\d\d-\d\d · /,'').split(' · ');if(!/^(Nace|Nacimiento|Birth|Born)/.test(text)){add(''+y,text,tr(place||''),[i]);const o=out[out.length-1];if(o.text===text&&more.length)o.more=more.join(' · ')}}
- const q=norm($('q').value.trim());return out.filter(o=>!q||norm(o.text+' '+(o.place||'')+' '+o.people.map(plain).join(' ')).includes(q)).sort((a,b)=>a.date.localeCompare(b.date))}
-function drawStories(){
- let last='';const all=stories()
- $('view').insertAdjacentHTML('afterbegin','<div class="tell"><button data-tell="1" aria-pressed="'+telling+'">'+L('Historias','Stories')+'</button><button data-tell="" aria-pressed="'+!telling+'">'+L('Todas las vidas','All lives')+'</button></div>')
- $('view').classList.toggle('told',telling);if(!telling)return
- const bar=$('view').firstChild;$('view').replaceChildren(bar);bar.insertAdjacentHTML('afterend','<ol class="stories">'+all.map(o=>{const y=o.date.slice(0,4),first=y!==last;last=y
-  return '<li><b class="yr">'+(first?y:'')+'</b><div class="pic">'+(o.doc?card(o.doc):'')+'</div><div class="what"><h3>'+esc(o.text)+'</h3><p>'+[o.date.length>4?when(o.date):'',esc(o.place||'')].filter(Boolean).join(' · ')+(o.more?(o.date.length>4||o.place?'<br>':'')+esc(o.more):'')+'</p><div class="cast">'+o.people.slice(0,4).map(i=>'<button data-i="'+i+'">'+badge(i)+name(i)+'</button>').join('')+'</div></div></li>'}).join('')+'</ol>'+(all.length?'':'<p>'+tr('No matching events.')+'</p>'))}
-$('view').addEventListener('click',e=>{if(tab!=='Timeline')return;const t=e.target.closest('[data-tell]'),d=e.target.closest('[data-doc]'),i=e.target.closest('.cast [data-i]')
- if(t){telling=!!t.dataset.tell;return render()}
- if(d)return look(DOCS.find(x=>x.id===d.dataset.doc),stories().filter(o=>o.doc).map(o=>o.doc),d.getBoundingClientRect())
- if(i)open(+i.dataset.i)})
-const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),wall:()=>openStory?'':L('Cada montón es una historia de la familia. Pulsa uno para extenderlo.','Each pile is one family story. Press one to spread it out.'),index:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Pulsa en cualquier punto para acercarte. Los puntos marcan enlaces sin confirmar.','Press anywhere to come closer. Dotted lines are unproven links.'),walk:()=>''}
+ for(const [y,i,place,title] of events)if(i<N){const parts=tr(title).replace(/^\d{4}-\d\d-\d\d · /,'').split(' · ');if(parts.length>1&&/^\d{1,2} (de )?\p{L}+$|^\p{L}+ \d{1,2}$/u.test(parts[0]))parts.push(parts.shift());const [text,...more]=parts;if(!/^(Nace|Nacimiento|Birth|Born)/.test(text)){add(''+y,text,tr(place||''),[i]);const o=out[out.length-1];if(o.text===text&&more.length)o.more=more.join(' · ')}}
+ return out.sort((a,b)=>a.date.localeCompare(b.date))}
+const TIMES=()=>[['years',L('Toda la familia','Whole family')],['walk',L('Camino','Path')],['lives',L('Vidas','Lives')]]
+document.querySelector('main').addEventListener('click',e=>{const t=e.target.closest('[data-tell]')?.dataset.tell;if(!t||t==='lives')return;telling=true;mode=last.Timeline=t;drawn='';render()})
+const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),wall:()=>openStory?'':L('Cada montón es una historia de la familia. Pulsa uno para extenderlo.','Each pile is one family story. Press one to spread it out.'),index:()=>'',years:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Pulsa en cualquier punto para acercarte. Los puntos marcan enlaces sin confirmar.','Press anywhere to come closer. Dotted lines are unproven links.'),walk:()=>''}
 function chrome(){
- $('modes').innerHTML=(docModes.includes(mode)?[['bubbles',L('Por persona','By person')],['wall',L('Galería','Gallery')],['index',L('Índice','Index')]]:[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')],['walk',L('Camino','Path')]]).map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
- const line=mode==='tree'||mode==='bubbles'?hotLine:-2
- $('legend').innerHTML=lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')+(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1)+'">'+L('Toda la familia','Whole family')+'</button>':'')
- $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
- $('hint').textContent=HINT[mode]();const w=mode==='walk'||mode==='index';$('walk').hidden=mode!=='walk';$('shelf').hidden=mode!=='index';$('legend').hidden=mode==='wall'||mode==='index';$('stage').classList.toggle('low',$('legend').hidden);$('web').style.display=mode==='bubbles'?'':'none';$('wall').hidden=mode!=='wall';$('canvas').hidden=$('zoomer').hidden=w
+ const story=mode==='wall'||mode==='index',pick=tab==='Timeline'?TIMES():docModes.includes(mode)?[['bubbles',L('Por persona','By person')],[story?mode:'wall',L('Historias','Stories')]]:[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')]]
+ $('modes').innerHTML=pick.map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
+ const filter=story||mode==='years',line=filter?fam:mode==='walk'?lineOf(route.at(-1)):mode==='tree'||mode==='bubbles'?hotLine:-2
+ $('legend').innerHTML=(filter?'<button data-line="-1" aria-pressed="'+(fam<0)+'">'+L('Todas','All')+'</button>':'')+lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')+(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1)+'">'+L('Toda la familia','Whole family')+'</button>':'')
+ {const g=$('legend'),b=g.querySelector('[aria-pressed=true]');if(b)g.scrollLeft=b.offsetLeft-(g.clientWidth-b.offsetWidth)/2}
+ $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):mode==='years'?L('Persona o momento','Person or moment'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
+ $('hint').textContent=HINT[mode]();const w=timeModes.includes(mode)||mode==='index';$('walk').hidden=!timeModes.includes(mode);$('shelf').hidden=mode!=='index';$('stage').classList.toggle('piled',mode==='wall');$('web').style.display=mode==='bubbles'?'':'none';$('wall').hidden=mode!=='wall';$('canvas').hidden=$('zoomer').hidden=w
  document.querySelector('#fan').style.display=mode==='fan'?'':'none';world.hidden=mode!=='tree';$('ages').hidden=mode!=='tree'
  $('intro').hidden=mode!=='fan'}
 const base=render
 render=function(){
- document.body.classList.add('framed');document.body.classList.toggle('explore',tab==='Tree'||tab==='Documents');base()
- $('view').classList.remove('told');if(tab==='Timeline')drawStories();document.body.classList.toggle('telling',tab==='Timeline'&&telling)
+ document.body.classList.add('framed');const staged=tab==='Tree'||tab==='Documents'||tab==='Timeline'&&telling;document.body.classList.toggle('explore',staged);base()
+ $('tell-bar')?.remove();if(tab==='Timeline'&&!telling)document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="tell" id="tell-bar">'+TIMES().map(([k,t])=>'<button data-tell="'+k+'" aria-pressed="'+(k==='lives')+'">'+t+'</button>').join('')+'</div>')
  if(window.AtlasMap){document.body.classList.toggle('mapping',tab==='Map');if(tab==='Map'&&!$('atlas')){$('stage').insertAdjacentHTML('afterend','<div id="atlas"><div></div></div>');AtlasMap($('atlas').firstChild,{person:i=>open(i)})}}
- if(tab!=='Tree'&&tab!=='Documents'){drawn='';return}
- if((tab==='Documents')!==docModes.includes(mode)){if(film)film();mode=tab==='Documents'?docMode:treeMode;chosen=-1;hotLine=-1;drawn='';$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[mode])}
+ if(!staged){drawn='';return}
+ if(tabOf(mode)!==tab){if(film)film();mode=last[tab];chosen=-1;hotLine=-1;drawn='';$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[mode])}
  if(focusId===3&&chosen<0)focusId=0
- chrome();const now=mode+lang+root+(mode==='tree'?[treeState.line,treeState.open.size]:mode==='walk'?route:'');if(now===drawn)return
+ chrome();const now=mode+lang+root+(mode==='tree'?[treeState.line,treeState.open.size]:mode==='walk'?route:mode==='years'?[fam,oldFirst]:mode==='wall'||mode==='index'?[fam,index]:'');if(now===drawn)return
  const same=drawn.startsWith(mode);drawn=now
  $('stage').classList.remove('bloom','own-line','spread');zoomer.translateExtent([[-Infinity,-Infinity],[Infinity,Infinity]]);crumbs();$('mini').hidden=true;$('names').innerHTML=''
  if(mode==='walk')drawWalk()
+ else if(mode==='years')drawYears()
  else if(mode==='bubbles')drawBubbles()
  else if(mode==='wall')drawWall()
  else if(mode==='index')drawIndex()
@@ -408,20 +419,21 @@ render=function(){
  else{if(!same||drawn.slice(4,6)!==lang){for(const m of [cards,caps,wires]){for(const el of m.values())el.remove();m.clear()}}
   drawTree();chrome();frame(same?700:0)}
  light();own()}
-function change(m){if(film)film();if(m===mode){if(m==='wall'&&openStory)spread();return}hotLine=-1;mode=m;if(docModes.includes(m))docMode=m;else treeMode=m;chosen=-1;shut();$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[m]);if(!still)M.animate($('canvas'),{opacity:[0,1]},{duration:.5});render()}
+function change(m){if(film)film();if(m==='lives'){telling=false;shut();$('sheet').classList.remove('open');return render()}if(m===mode){if(m==='wall'&&openStory)spread();return}hotLine=-1;mode=m;last[tabOf(m)]=m;chosen=-1;shut();$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[m]);if(!still)M.animate($('canvas'),{opacity:[0,1]},{duration:.5});render()}
 for(const id of ['q','year','layer','branch','depth'])$(id).oninput=()=>render()
 $('modes').onclick=e=>{const m=e.target.dataset.mode;if(m)change(m)}
 $('legend').onclick=e=>{const b=e.target.closest('[data-line]');if(!b)return;const n=+b.dataset.line
  const mine=people.map((_,i)=>i).filter(i=>lineOf(i)===n&&(routes[i]||mode==='bubbles')&&i)
+ if(mode==='years'||mode==='wall'||mode==='index'){fam=n===fam?-1:n;openStory=null;return render()}
  if(mode==='walk'){const end=mine.sort((a,b)=>far[b]-far[a])[0];route=through(end);return render()}
  const zoomIn=()=>{const pts=(n<0?[]:mine).map(i=>spots.get(i)).filter(Boolean);if(!pts.length)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);show([Math.min(...xs)-110,Math.min(...ys)-110,Math.max(...xs)+110,Math.max(...ys)+110],1300)}
  shut();wilt();if(mode==='tree'||mode==='bubbles'){hotLine=n===hotLine?-1:n;own();chrome();return hotLine<0?show(box,1100,1.05):zoomIn()}
  if(root){root=0;render();setTimeout(zoomIn,1700)}else zoomIn()}
-const touch=matchMedia('(pointer:coarse)').matches,press=e=>{const pile=e.target.closest('[data-story]'),part=e.target.closest('[data-chapter]'),by=e.target.closest('[data-by]'),lay=e.target.closest('[data-spread]')
- if(pile)return spread(pile.dataset.story,pile.getBoundingClientRect());if(by){index=by.dataset.by;return drawIndex()}if(lay)return spread(lay.dataset.spread)
- if(part){index='set';change('index');return drawIndex(part.dataset.chapter)}
+const touch=matchMedia('(pointer:coarse)').matches,press=e=>{const pile=e.target.closest('[data-story]'),part=e.target.closest('[data-chapter]')
+ if(pile)return spread(pile.dataset.story,pile.getBoundingClientRect());
+ if(part){change('index');return drawIndex(part.dataset.chapter)}
  const doc=e.target.closest('[data-doc]'),sign=e.target.closest('[data-open]');if(sign)return open(+sign.dataset.open)
- if(doc){const d=DOCS.find(d=>d.id===doc.dataset.doc);return look(d,mode==='bubbles'?docsOf[bloomed]:mode==='wall'?wallDocs():mode==='index'?[...e.target.closest('.chap').querySelectorAll('[data-doc]')].map(b=>DOCS.find(d=>d.id===b.dataset.doc)):[d],doc.getBoundingClientRect())}
+ if(doc){const d=DOCS.find(d=>d.id===doc.dataset.doc);return look(d,mode==='bubbles'?docsOf[bloomed]:mode==='wall'?wallDocs():mode==='years'?moments().filter(o=>o.doc).map(o=>o.doc):mode==='walk'?docsOf[route[+doc.closest('.step').dataset.k]].filter(d=>d.images.length&&d.kind!=='book'):mode==='index'?[...e.target.closest('.chap').querySelectorAll('[data-doc]')].map(b=>DOCS.find(d=>d.id===b.dataset.doc)):[d],doc.getBoundingClientRect())}
  if(mode==='bubbles'){const b=e.target.closest('.bub');shut();if(b&&+b.dataset.i!==bloomed)return bloom(+b.dataset.i);if(bloomed>=0){wilt();show(box,900,1.1)}return}
  const t=e.target.closest('[data-i]'),u=e.target.closest('[data-up]');
  // Far away, a finger covers many people: the first touch comes closer, the next one opens the card
@@ -431,25 +443,25 @@ const touch=matchMedia('(pointer:coarse)').matches,press=e=>{const pile=e.target
 $('canvas').addEventListener('click',press);$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:mode==='bubbles'?bloomed<0:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
  const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
 $('canvas').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));$('shelf').onclick=press;for(const id of ['fan','web'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
-$('walk').onclick=e=>{const t=e.target.closest('[data-turn]');if(!t)return press(e);const k=+t.dataset.k;route=[...route.slice(0,k),...best(+t.dataset.turn)];drawn=mode+lang+root+route;drawWalk(k)}
+$('walk').onclick=e=>{if(e.target.closest('[data-flip]')){oldFirst=!oldFirst;return render()}const t=e.target.closest('[data-turn]');if(!t)return press(e);const k=+t.dataset.k;route=[...route.slice(0,k),...best(+t.dataset.turn)];drawn=mode+lang+root+route;chrome();drawWalk(k)}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shut')return shut();if(b.id==='tell'){$('sheet').classList.remove('peek');return go(chosen)}if(b.dataset.doc)return look(DOCS.find(d=>d.id===b.dataset.doc),docsOf[chosen],b.getBoundingClientRect());if(b.dataset.part){part=b.dataset.part;return panel(chosen)}if(b.dataset.i)return open(+b.dataset.i,true)
- const i=chosen,to=m=>{tab='Tree';mode=treeMode=m;chosen=-1;$('sheet').classList.remove('open');drawn='';history.replaceState(null,'','#'+HASH[m])}
+ const i=chosen,to=m=>{tab=tabOf(m);telling=true;mode=last[tab]=m;chosen=-1;$('sheet').classList.remove('open');drawn='';history.replaceState(null,'','#'+HASH[m])}
  if(b.dataset.do==='walk'){const w=through(i);route=[...w.slice(0,-1),...best(i)];to('walk');render();drawWalk(w.length-1)}
- if(b.dataset.do==='docs'){shut();$('sheet').classList.remove('open');tab='Documents';docMode=mode='bubbles';drawn='';history.replaceState(null,'','#documentos');render();return bloom(i)}
+ if(b.dataset.do==='docs'){shut();$('sheet').classList.remove('open');tab='Documents';last.Documents=mode='bubbles';drawn='';history.replaceState(null,'','#documentos');render();return bloom(i)}
  if(b.dataset.do==='fan'){root=i===root?0:i;to('fan');render()}
  if(b.dataset.do==='tree'){to('tree');focusId=i;hotLine=-1;if(!cards.size||treeState.line!==-1){treeState.line=-1;treeState.open=new Set(people.keys())}render();setTimeout(()=>open(i,true),still?0:500)}}
-$('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.length<2?'':people.map((_,i)=>i).filter(i=>q.split(/\s+/).every(w=>norm(plain(i)).includes(w))).slice(0,14).map(i=>'<button data-i="'+i+'"><i class="dot" style="background:'+col(i)+'"></i><span>'+name(i)+'<small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></span></button>').join('')+(docModes.includes(mode)?DOCS.filter(d=>q.split(/\s+/).every(w=>norm(titleOf(d)).includes(w))).slice(0,10).map(d=>'<button data-doc="'+d.id+'"><i class="dot" style="background:var(--ink);border-radius:3px"></i><span>'+esc(titleOf(d))+'<small>'+KINDS[d.kind]()+'</small></span></button>').join(''):'')||'<small style="padding:12px">'+L('No hay nadie con ese nombre.','Nobody has that name.')+'</small>'}
-$('hits').onclick=e=>{const o=e.target.closest('[data-doc]');if(o){const d=DOCS.find(d=>d.id===o.dataset.doc);$('who').value='';$('hits').innerHTML='';return look(d,[d])}const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='bubbles'&&docsOf[i].length)return bloom(i);if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
+$('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.length<2?'':people.map((_,i)=>i).filter(i=>q.split(/\s+/).every(w=>norm(plain(i)).includes(w))).slice(0,14).map(i=>'<button data-i="'+i+'"><i class="dot" style="background:'+col(i)+'"></i><span>'+name(i)+'<small>'+[rel(i),dates(i)].filter(Boolean).join(' · ')+'</small></span></button>').join('')+(docModes.includes(mode)?DOCS.filter(d=>q.split(/\s+/).every(w=>norm(titleOf(d)).includes(w))).slice(0,10).map(d=>'<button data-doc="'+d.id+'"><i class="dot" style="background:var(--ink);border-radius:3px"></i><span>'+esc(titleOf(d))+'<small>'+KINDS[d.kind]()+'</small></span></button>').join(''):mode==='years'?moments().map((o,k)=>[o,k]).filter(([o])=>q.split(/\s+/).every(w=>norm(o.text+' '+(o.place||'')).includes(w))).slice(0,12).map(([o,k])=>'<button data-step="'+k+'"><i class="dot" style="background:var(--ink);border-radius:3px"></i><span>'+esc(o.text)+'<small>'+when(o.date)+'</small></span></button>').join(''):'')||'<small style="padding:12px">'+L('No hay nadie con ese nombre.','Nobody has that name.')+'</small>'}
+$('hits').onclick=e=>{const j=e.target.closest('[data-step]');if(j){$('who').value='';$('hits').innerHTML='';return document.querySelectorAll('.step')[+j.dataset.step].scrollIntoView({block:'center',behavior:'instant'})}const o=e.target.closest('[data-doc]');if(o){const d=DOCS.find(d=>d.id===o.dataset.doc);$('who').value='';$('hits').innerHTML='';return look(d,[d])}const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='bubbles'&&docsOf[i].length)return bloom(i);if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
 $('replay').onclick=play;$('skip').onclick=()=>film?.()
 for(const k of ['pointerdown','wheel'])$('canvas').addEventListener(k,()=>film?.(),{capture:true,passive:true})
 $('unfold').onclick=()=>{shut();hotLine=-1;setAllOpen(treeState.open.size<N)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();shut();hotLine=-1;own();chrome();if(mode==='wall'){openStory=null;return drawWall()}show(box,900,1.1)}
 addEventListener('keydown',e=>{if(looking){if(e.key==='Escape')return unlook();const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&around.length>1)look(around[(around.indexOf(looking)+k+around.length)%around.length]);return}
- if(e.key==='Escape'){film?.();if(bloomed>=0&&chosen<0){wilt();show(box,900,1.1)}shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if((tab==='Tree'&&mode!=='walk'||mode==='bubbles'&&bloomed<0)&&chosen<0&&!film)show(box,0,1.1)},200)})
-addEventListener('hashchange',()=>{const m=START[location.hash];if(m){tab=docModes.includes(m)?'Documents':'Tree';if(m===mode)render();else change(m)}})
+ if(e.key==='Escape'){film?.();if(bloomed>=0&&chosen<0){wilt();show(box,900,1.1)}shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if((tab==='Tree'||mode==='bubbles'&&bloomed<0)&&chosen<0&&!film)show(box,0,1.1)},200)})
+addEventListener('hashchange',()=>{const m=START[location.hash];if(m){tab=tabOf(m);telling=true;if(m===mode)render();else change(m)}})
 // First visit: the whole tree and its film. After that the fan opens first.
 let newcomer=false;try{newcomer=!still&&!location.hash&&!localStorage.getItem('atlas-seen');localStorage.setItem('atlas-seen','1')}catch{}
-if(newcomer)mode=treeMode='tree'
-if(docModes.includes(mode)){tab='Documents';docMode=mode;treeMode='fan'}
+if(newcomer)mode=last.Tree='tree'
+tab=tabOf(mode)
 render();if(newcomer)play()
 {const put=(a,b)=>$('intro').innerHTML='<p><strong>'+a+'</strong> '+L('personas','people')+' · <strong>'+b+'</strong> '+L('generaciones','generations')+'</p>';if(still||mode!=='fan')put(N,oldestGen);else M.animate(0,1,{duration:2,ease:[.2,.8,.2,1],onUpdate:k=>put(Math.round(N*k),Math.round(oldestGen*k))})}
 }
