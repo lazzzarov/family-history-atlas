@@ -39,11 +39,16 @@ with sync_playwright() as p:
    edge=[members[i] for i in who[role]['all'] if i not in who[role]['core']]
    assert all(not page.evaluate("n=>current.members.find(m=>m.name===n).notes",m['name']) for m in edge if m['name'] not in('Valerio Lazarov Lessner',)),role
   for tab in range(1,5):page.click(f'nav button:nth-child({tab})');page.wait_for_timeout(120)
-  for h in('bubbles','wall','index'):page.click(f'[data-mode={h}]');page.wait_for_timeout(80)
+  page.click('#modes [data-mode=bubbles]');page.click('#modes button:nth-child(2)');page.click('#sort [data-mode=wall]')
+  lines={'master':range(6),'lazarov-lessner':[0,1],'docio-rosado':[3,5],'docio-rosado-mestre':[3,4,5],'pacheco':[2]}[role]
+  assert page.evaluate('bundle.sets.map(s=>s.title[0])')==[s['title'][0] for s in data['sets'] if s['line']<0 or s['line'] in lines],role
+  text=page.content();assert role=='master' or not [s['title'][0] for s in data['sets'] if s['line']>=0 and s['line'] not in lines and s['title'][0] in text],role
+  # The map shows only this copy's people and places
+  page.click('nav button:nth-child(2)');page.wait_for_selector('#atlas .pin');assert page.locator('.am .top .chip').count()==len(lines)+1
   page.click('nav button:nth-child(1)')
-  for h in('tree','walk','fan'):page.click(f'[data-mode={h}]');page.wait_for_timeout(120)
+  for h in('tree','fan'):page.click(f'[data-mode={h}]');page.wait_for_timeout(120)
   # A document opens and its picture is decrypted
-  page.click('nav button:nth-child(4)');page.click('[data-mode=wall]');page.locator('#wall .doc').first.dispatch_event('click')
+  page.click('nav button:nth-child(4)');page.click('#sort [data-mode=index]');page.locator('.chap>summary').first.click();page.locator('.paper:has(img)').first.click()
   page.wait_for_function("(()=>{const i=document.querySelector('#viewer img');return i&&i.src.startsWith('blob:')&&i.naturalWidth>100})()")
   page.keyboard.press('Escape')
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),role

@@ -44,7 +44,7 @@ if(import.meta.main??process.argv[1]?.endsWith('build-static.mjs')){
  cpSync('site',out,{recursive:true})
  writeFileSync(out+'/index.html',page
   .replace('<title>','<meta name="robots" content="noindex,nofollow"><title>')
-  .replace('<script>',()=>'<link rel="stylesheet" href="views.css">\n<script type="application/json" id="family-data">'+json+'</script>\n<script>')
-  .replace(/<\/script><\/html>\s*$/,()=>'</script>\n'+['vendor/d3.min.js','vendor/motion.min.js','views.js'].map(x=>'<script src="'+x+'"></script>').join('\n')+'</html>\n'))
+  .replace('<script>',()=>'<link rel="stylesheet" href="views.css"><link rel="stylesheet" href="map.css">\n<script type="application/json" id="family-data">'+json+'</script>\n<script>')
+  .replace(/<\/script><\/html>\s*$/,()=>'</script>\n'+['vendor/d3.min.js','vendor/motion.min.js','land.js','map.js','views.js'].map(x=>'<script src="'+x+'"></script>').join('\n')+'</html>\n'))
  console.log('Built '+out+'/index.html')
 }

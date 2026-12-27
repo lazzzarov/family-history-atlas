@@ -28,11 +28,15 @@ with sync_playwright() as p:
   page.locator('#hits button').first.click()
   assert 'Clara Zilberman (Lessner)' in page.inner_text('#sheet')
   # Path: goes through the chosen person, and switching branch changes the rest.
+  # On a phone the person opens as a small card first; reading on shows everything.
+  if page.locator('#sheet.peek').count():page.click('#tell')
+  assert page.locator('#sheet.peek').count()==0
   page.click('[data-do=walk]')
   assert page.locator('.step h3').all_inner_texts()[-2:]==['Clara Zilberman (Lessner)','Noe Zilberman']
   page.locator('.turn').first.click()
   assert page.locator('.step').count()>5
-  page.click('[data-mode=tree]')
+  assert page.locator('nav button.active').inner_text()=='Cronología'
+  page.click('nav button:nth-child(1)');page.click('[data-mode=tree]')
   for line in page.evaluate('[-1,...lines.keys()]'):
    page.evaluate('n=>{setBranch(n);setAllOpen(false)}',line)
    closed,clash=page.evaluate(LAYOUT)
@@ -70,7 +74,7 @@ return out}''')
   # Year labels on the timeline must not run into each other.
   page.click('#shut')
   page.locator('#nav button').nth(2).click()
-  page.click('[data-tell=""]')
+  page.click('#modes [data-mode=lives]')
   spots=page.evaluate("[...document.querySelectorAll('.grid b')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]}).sort((a,b)=>a[0]-b[0])")
   assert spots and all(x[1]<=y[0] for x,y in zip(spots,spots[1:])),('years',width)
   assert not errors,errors

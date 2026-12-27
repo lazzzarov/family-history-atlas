@@ -402,11 +402,20 @@ function chrome(){
  $('hint').textContent=HINT[mode]();const w=timeModes.includes(mode)||mode==='index';$('walk').hidden=!timeModes.includes(mode);$('shelf').hidden=mode!=='index';$('stage').classList.toggle('piled',mode==='wall');$('web').style.display=mode==='bubbles'?'':'none';$('wall').hidden=mode!=='wall';$('canvas').hidden=$('zoomer').hidden=w
  document.querySelector('#fan').style.display=mode==='fan'?'':'none';world.hidden=mode!=='tree';$('ages').hidden=mode!=='tree'
  $('intro').hidden=mode!=='fan'}
+// What the map shows: births, deaths, dated moments and journeys, each at a known place
+function geography(){
+ const U=50,at=new Map(),spots=[],facts=[],seen=new Set(),far=new Set(COUNTRIES.map(c=>c[0]))
+ const spot=n=>{if(!places[n])return -1;if(!at.has(n)){const [x,y]=places[n];at.set(n,spots.length);spots.push([n,Math.round(x*U),Math.round(-Math.log(Math.tan(Math.PI/4+y*Math.PI/360))*180/Math.PI*U),far.has(n)])}return at.get(n)}
+ const add=(y,i,place,text)=>{const p=place?spot(place):-1,k=[y,i,p,text.slice(0,7)].join();if(p<0||seen.has(k))return;seen.add(k);facts.push([y,i,p,text])}
+ people.forEach((_,i)=>{const m=who(i);add(year(i,'birth'),i,m.birthplace,L('Nace','Born'));add(year(i,'death'),i,m.deathplace,L('Muere','Dies'))})
+ for(const e of bundle?.events||[])add(+e.year,e.person,e.place,tr(e.title));for(const e of bundle?.life||[])for(const i of e.people)add(+e.date.slice(0,4),i,e.place,e.text)
+ for(const j of journeys)for(const s of j.stops)add(s.year,j.person,s.place,s.text)
+ return {places:spots,facts:facts.sort((a,b)=>a[0]-b[0]),people:people.map((_,i)=>[plain(i),'','',lineOf(i)]),journeys:journeys.map(j=>[j.person,j.stops.filter(s=>places[s.place]).map(s=>[s.year,spot(s.place),s.text])]).filter(j=>j[1].length),lines:lines.map(l=>l.name)}}
 const base=render
 render=function(){
  document.body.classList.add('framed');const staged=tab==='Tree'||tab==='Documents'||tab==='Timeline'&&telling;document.body.classList.toggle('explore',staged);base()
  $('tell-bar')?.remove();if(tab==='Timeline'&&!telling)document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="tell" id="tell-bar">'+TIMES().map(([k,t])=>'<button data-tell="'+k+'" aria-pressed="'+(k==='lives')+'">'+t+'</button>').join('')+'</div>')
- if(window.AtlasMap){document.body.classList.toggle('mapping',tab==='Map');if(tab==='Map'&&!$('atlas')){$('stage').insertAdjacentHTML('afterend','<div id="atlas"><div></div></div>');AtlasMap($('atlas').firstChild,{person:i=>open(i)})}}
+ document.body.classList.toggle('mapping',tab==='Map');if(tab==='Map'&&$('atlas')?.lang!==lang){$('atlas')?.remove();$('stage').insertAdjacentHTML('afterend','<div id="atlas" lang="'+lang+'"><div></div></div>');AtlasMap($('atlas').firstChild,{person:i=>open(i),data:geography(),L})}
  if(!staged){drawn='';return}
  if(tabOf(mode)!==tab){if(film)film();mode=last[tab];chosen=-1;hotLine=-1;drawn='';$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[mode])}
  if(focusId===3&&chosen<0)focusId=0

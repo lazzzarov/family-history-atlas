@@ -20,11 +20,12 @@ export function visible(data,allowed){
 export function scope(data,allowed){
  const {all,core}=visible(data,allowed),keep=[...all].sort((a,b)=>a-b),at=new Map(keep.map((i,n)=>[i,n])),has=i=>all.has(i),to=i=>at.get(i)
  const {members,edges}=data.tree
+ const sets=(data.sets||[]).filter(s=>s.line<0||allowed.includes(s.line)).map(s=>({...s,line:allowed.indexOf(s.line)})),kept=new Set(sets.map(s=>s.id))
  const some=xs=>(xs||[]).filter(x=>x.people.some(i=>core.has(i))).map(x=>({...x,people:x.people.filter(has).map(to)}))
  const out={...data,tree:{...data.tree,members:keep.map(i=>members[i]),edges:edges.filter(e=>has(e.a)&&has(e.b)).map(e=>({...e,a:to(e.a),b:to(e.b)}))},
   events:data.events.filter(e=>core.has(e.person)).map(e=>({...e,person:to(e.person)})),
   journeys:data.journeys.filter(j=>core.has(j.person)).map(j=>({...j,person:to(j.person)})),
-  lines:allowed.map(n=>({...data.lines[n],people:data.lines[n].people.map(to)})),docs:some(data.docs),life:some(data.life),
+  lines:allowed.map(n=>({...data.lines[n],people:data.lines[n].people.map(to)})),sets,docs:some(data.docs).map(d=>kept.has(d.set)?d:{...d,set:undefined}),life:some(data.life),
   // People with a parent outside this copy, so the fan does not draw them as undiscovered
   partial:[...new Set(edges.filter(e=>e.type==='parent'&&has(e.a)&&!has(e.b)).map(e=>to(e.a)))]}
  const used=new Set([...out.tree.members.flatMap(m=>[m.birthplace,m.deathplace]),...out.events.map(e=>e.place),...out.life.map(e=>e.place),...out.journeys.flatMap(j=>j.stops.map(s=>s.place))])
@@ -60,7 +61,7 @@ export async function buildLocked({access=JSON.parse(readFileSync('data/access.j
  const source=JSON.parse(readFileSync('data/family.json','utf8')),full=prepare(source,false),html=readFileSync('index.html','utf8')
  rmSync(out,{recursive:true,force:true});mkdirSync(out+'/p',{recursive:true});mkdirSync(out+'/a')
  cpSync('site/vendor',out+'/vendor',{recursive:true})
- for(const f of ['views.js','views.css'])cpSync('site/'+f,out+'/'+f)
+ for(const f of ['views.js','views.css','map.js','map.css','land.js'])cpSync('site/'+f,out+'/'+f)
  // Pictures: each has its own key and a name that says nothing
  const pictures={}
  for(const f of new Set(full.docs.flatMap(d=>[...d.images.map(x=>'docs/'+x[0]),...(d.face?['docs/'+d.face]:[]),...(d.images.length?['docs/t/'+d.id+'.webp']:[])]))){
@@ -76,8 +77,8 @@ export async function buildLocked({access=JSON.parse(readFileSync('data/access.j
   // Each family keeps the colour it has in the complete atlas
   const own=html.match(/const LINE_COLORS=(\[.*?\])/)[1],marks=JSON.parse(own.replaceAll("'",'"')),css=readFileSync('site/views.css','utf8'),tint=(s,n)=>css.match(new RegExp('--'+s+n+':([^;]+)'))[1]
   const colours='<style>:root{'+role.lines.flatMap((l,k)=>['l','d'].map(s=>'--'+s+k+':'+tint(s,l))).join(';')+'}</style>'
-  const page=trimPage(html,keep,core,data).replace(own,()=>JSON.stringify(role.lines.map(l=>marks[l]))).replace('<script>',()=>'<link rel="stylesheet" href="views.css">'+colours+'\n<script type="application/json" id="family-data">'+safe(data)+'</script>\n<script type="application/json" id="pictures">'+safe(mine)+'</script>\n<script>'+reader+'</script>\n<script>')
-   .replace(/<\/script><\/html>\s*$/,()=>'</script>\n'+['vendor/d3.min.js','vendor/motion.min.js','views.js'].map(x=>'<script src="'+x+'"></script>').join('\n')+'</html>\n')
+  const page=trimPage(html,keep,core,data).replace(own,()=>JSON.stringify(role.lines.map(l=>marks[l]))).replace('<script>',()=>'<link rel="stylesheet" href="views.css"><link rel="stylesheet" href="map.css">'+colours+'\n<script type="application/json" id="family-data">'+safe(data)+'</script>\n<script type="application/json" id="pictures">'+safe(mine)+'</script>\n<script>'+reader+'</script>\n<script>')
+   .replace(/<\/script><\/html>\s*$/,()=>'</script>\n'+['vendor/d3.min.js','vendor/motion.min.js','land.js','map.js','views.js'].map(x=>'<script src="'+x+'"></script>').join('\n')+'</html>\n')
   const key=await newKey(),door=await c.subtle.importKey('spki',bytes(role.publicKey),{name:'RSA-OAEP',hash:'SHA-256'},false,['wrapKey'])
   writeFileSync(out+'/a/'+n,await seal(key,gzipSync(page)))
   doors.push({iv:role.iv,privateKey:role.privateKey,key:b64(await c.subtle.wrapKey('raw',key,door,{name:'RSA-OAEP'}))})

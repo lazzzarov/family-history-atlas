@@ -24,25 +24,50 @@ with sync_playwright() as p:
   assert page.locator('#viewer').is_hidden()
   page.locator('.sign').dispatch_event('click')
   assert page.locator('.lifeline li').count()>8 and page.locator('.strip .doc').count()>5
-  page.click('#shut');page.click('[data-mode=wall]')
-  assert page.locator('.pin').count()==page.evaluate('atlasDocs.all.filter(d=>d.images.length).length')
+  # Stories open as a list. Whatever the order, every document is there once.
+  page.click('#shut');page.click('#modes button:nth-child(2)');assert page.locator('#shelf').is_visible()
+  total=page.evaluate('atlasDocs.all.length')
+  for order in('age','kind','set'):
+   page.click(f'#sort [data-by={order}]');assert page.locator('.paper').count()==total,(order,width)
+  assert page.locator('.chap').count()==page.evaluate('bundle.sets.length')
+  page.locator('.chap>summary').first.click();page.locator('.paper').first.click()
+  assert page.locator('#viewer').is_visible() and '1 de' in page.inner_text('#viewer .nth')
+  page.click('#viewer [data-v=set]');assert page.locator('.chap[open]').count()==1
+  # The family menu keeps only that family's stories.
+  for n in page.evaluate('[...lines.keys()]'):
+   page.click(f'#legend [data-line="{n}"]')
+   assert page.locator('.chap').count()>=page.evaluate('n=>bundle.sets.filter(s=>s.line===n).length',n)>0
+   assert page.get_attribute(f'#legend [data-line="{n}"]','aria-pressed')=='true'
+  page.click('#legend [data-line="-1"]')
+  # The piles hold every document with a picture.
+  page.click('#sort [data-mode=wall]');pins=0
+  for k in range(page.locator('.pile').count()):
+   page.locator('.pile').nth(k).dispatch_event('click');pins+=page.locator('.pin:not(.rest)').count();page.click('#crumb [data-pile=all]')
+  assert pins==page.evaluate('atlasDocs.all.filter(d=>d.images.length).length')
   assert page.evaluate("Promise.all(atlasDocs.all.flatMap(d=>d.images.map(f=>{const i=new Image();i.src='docs/'+f[0];return i.decode()}))).then(()=>true)")
-  page.click('[data-mode=index]');assert page.locator('.line').count()==page.evaluate('atlasDocs.all.length')
+  page.click('#sort [data-mode=index]')
   page.click('nav button:nth-child(1)');assert page.locator('#fan').is_visible()
   page.click('nav button:nth-child(4)');assert page.locator('#shelf').is_visible()
-  page.click('[data-lang=en]') if page.locator('[data-lang=en]').count() else page.get_by_text('English').click()
+  page.get_by_text('English').click();page.click('#sort [data-by=kind]')
   assert 'Letters and papers' in page.inner_text('#shelf')
-  # The timeline tells every dated letter and gazette, oldest first, and still offers the life bars.
+  # The timeline tells every dated letter and gazette, newest or oldest first, by family, and still offers the life bars.
   page.click('nav button:nth-child(3)')
-  years=[int(x) for x in page.locator('.stories .yr').all_inner_texts() if x]
-  assert years==sorted(years) and len(years)>40,years[:5]
-  assert page.locator('.stories .doc').count()==page.evaluate("atlasDocs.all.filter(d=>d.year&&/letter|gazette|record/.test(d.kind)).length")
-  page.locator('.stories .doc').first.click();assert page.locator('#viewer').is_visible();page.keyboard.press('Escape')
-  page.fill('#q','mistral');assert 0<page.locator('.stories li').count()<10
-  page.fill('#q','');page.click('[data-tell=""]');assert page.locator('.life').count()>50
+  told=lambda:page.evaluate("[...document.querySelectorAll('.step.ev h3')].map(e=>e.textContent)")
+  first=told();page.click('[data-flip]');assert told()==first[::-1] and len(first)>100
+  assert page.locator('.step.ev .doc').count()==page.evaluate("atlasDocs.all.filter(d=>d.year&&/letter|gazette|record/.test(d.kind)).length")
+  page.locator('.step.ev .doc').first.click();assert page.locator('#viewer').is_visible();page.keyboard.press('Escape')
+  page.click('#legend [data-line="0"]');assert 0<len(told())<len(first);page.click('#legend [data-line="-1"]')
+  page.fill('#who','mistral');assert page.locator('#hits [data-step]').count()>0;page.locator('#hits [data-step]').first.click()
+  # The map counts the same people whatever the language, and a place leads to a person.
+  page.click('nav button:nth-child(2)');page.wait_for_selector('#atlas .pin')
+  count=page.inner_text('.am .head small');assert int(count.split()[0])>80,count
+  page.click('#lang');page.wait_for_selector('#atlas .pin');assert [w for w in page.inner_text('.am .head small').split() if w.isdigit()]==[w for w in count.split() if w.isdigit()]
+  page.locator('.am [data-place]').first.dispatch_event('click');page.locator('.am [data-who]').first.dispatch_event('click')
+  assert page.locator('#sheet.open').is_visible();page.click('#shut')
+  page.click('nav button:nth-child(3)');page.click('#modes [data-mode=lives]');assert page.locator('.life').count()>50
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
  # Living private people never get dated life events beyond what the public copy holds.
  assert page.evaluate("people.every((_,i)=>current.members[i].birth||current.members[i].death||!atlasDocs.life(i).some(e=>/^(Nacimiento|Birth)$/.test(e.text)))")
  browser.close()
-print('Documents: bubbles, opened documents, viewer, gallery, index and life events passed')
+print('Documents: bubbles, opened documents, viewer, stories, timeline, map and life events passed')
