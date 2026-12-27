@@ -127,7 +127,7 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Anuarios de 1923 y posteriores a 1925, Bârlad: ¿cuándo aparece y desaparece la ferretería?
 - [ ] Comparar la foto de la tienda con postales antiguas de la Strada Principală de Bârlad
 - [ ] genealogyindexer.org: buscar `Lazarovici Barlad`, `Lazarov Barlad` y `ciocane` (el buscador no funcionaba)
-- [ ] Apellidos que faltan: Gabriela (Sergio), Marga (Lucas) y nombre del marido de María Dolores, Tárrega
+- [ ] Apellidos que faltan: Marga (Lucas) y nombre del marido de María Dolores, Tárrega
 - [ ] Libro de Corneliu Stoica, *Obștea evreilor din Târgu Ocna* (2019)
 
 **Geni** (cuenta)
