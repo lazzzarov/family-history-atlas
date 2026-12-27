@@ -415,7 +415,7 @@ const base=render
 render=function(){
  document.body.classList.add('framed');const staged=tab==='Tree'||tab==='Documents'||tab==='Timeline'&&telling;document.body.classList.toggle('explore',staged);base()
  $('tell-bar')?.remove();if(tab==='Timeline'&&!telling)document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="tell" id="tell-bar">'+TIMES().map(([k,t])=>'<button data-tell="'+k+'" aria-pressed="'+(k==='lives')+'">'+t+'</button>').join('')+'</div>')
- document.body.classList.toggle('mapping',tab==='Map');if(tab==='Map'&&$('atlas')?.lang!==lang){$('atlas')?.remove();$('stage').insertAdjacentHTML('afterend','<div id="atlas" lang="'+lang+'"><div></div></div>');AtlasMap($('atlas').firstChild,{person:i=>open(i),data:geography(),L})}
+ $('tip').classList.remove('on');if(tab==='Map'&&!document.body.classList.contains('mapping')&&$('sheet').classList.contains('open'))shut();document.body.classList.toggle('mapping',tab==='Map');if(tab==='Map'&&$('atlas')?.lang!==lang){$('atlas')?.remove();$('stage').insertAdjacentHTML('afterend','<div id="atlas" lang="'+lang+'"><div></div></div>');AtlasMap($('atlas').firstChild,{person:i=>open(i),data:geography(),L})}
  if(!staged){drawn='';return}
  if(tabOf(mode)!==tab){if(film)film();mode=last[tab];chosen=-1;hotLine=-1;drawn='';$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[mode])}
  if(focusId===3&&chosen<0)focusId=0
@@ -452,7 +452,7 @@ const touch=matchMedia('(pointer:coarse)').matches,press=e=>{const pile=e.target
  if(touch&&(mode==='tree'&&scale<.27||mode==='fan'&&t&&t.dataset.t!==''+root&&(document.querySelector('#fan .lbl[data-t="'+t.dataset.t+'"]')?.dataset.f||20)*scale<6)){shut();const p=d3.pointer(e,$('canvas')),[x,y]=d3.zoomTransform($('canvas')).invert(p);let near=t?+t.dataset.i:-1
   if(mode==='tree')near=[...spots].sort((a,b)=>Math.hypot(a[1][0]-x,a[1][1]-y)-Math.hypot(b[1][0]-x,b[1][1]-y))[0][0];const s=spots.get(near),r=mode==='tree'?330:Math.min(270,s[2]*1.3);return show([s[0]-r,s[1]-r,s[0]+r,s[1]+r],900,mode==='tree'?.7:4)}
  if(u)return toggleParents(+u.dataset.up);if(t)open(+t.dataset.i,small());else shut()}
-$('canvas').addEventListener('click',press);$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:mode==='bubbles'?bloomed<0:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
+$('canvas').addEventListener('click',e=>{$('tip').classList.remove('on');press(e)});$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:mode==='bubbles'?bloomed<0:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
  const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
 $('canvas').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));$('shelf').onclick=press;for(const id of ['fan','web'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
 $('walk').onclick=e=>{if(e.target.closest('[data-flip]')){oldFirst=!oldFirst;return render()}const t=e.target.closest('[data-turn]');if(!t)return press(e);const k=+t.dataset.k;route=[...route.slice(0,k),...best(+t.dataset.turn)];drawn=mode+lang+root+route;chrome();drawWalk(k)}
