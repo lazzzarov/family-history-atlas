@@ -59,6 +59,17 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Moral de la Reina (como Moral de la Paz, 1869–1912): boda de Andrés Docio y Priscila Cantero, 1895–1910, y nacimiento de Evilasio, hacia 1902
 - [ ] Dirección General de Sanidad: solicitud de José María Díez Posada para médico rural, mayo de 1940
 
+**Lo que sale de I1–I4 (28 de diciembre de 2026), de más a menos útil**
+- [ ] Bârlad, ayuntamiento: en una sola petición, defunciones de Leon (marzo de 1936 a 1950) y de Avram (1941–1943), con todas las variantes: Lazarov, Lazarof, Lazaroff, Lazarovici; Leon, Leiba. Si Avram no sale, probar en Bucarest
+- [ ] Medina del Campo, registro civil: hija de Demetrio Mestre, finales de abril de 1917. Da el nombre completo de María Carretero y sus padres
+- [ ] Archivo Histórico del Ejército del Aire, Villaviciosa de Odón: expediente de José María Díez Posada
+- [ ] Ministerio de Justicia o Archivo General de la Administración: oposición de médicos forenses del 30 de julio de 1949
+- [ ] Museo del Holocausto, Washington: policía de Bârlad, RG-25.030M, rollos 55–56, expediente 24 (extranjeros, 1939–1940); listas 11203 y 8138 de Bârlad; página de «Lazarof, Avram» en JM/13292
+- [ ] Comunidad judía de Iași: libro de hombres 1939–1966, p. 178, edad y padre de Leon Lazarovici (5 de diciembre de 1947)
+- [ ] Preguntar en la familia qué libro es el de 1947
+- [ ] Sociedad funeraria de Tel Aviv: tumba de Sheina (Jeni) Brudiu, después de 1966
+- [ ] Kiev: no releer 1865–1869, ya están indexados y no sale. Volver solo si un acta rumana nombra Kiev
+
 **Después de la parte H1 (Lazarov y Lessner)**
 - [ ] Bârlad, ayuntamiento: defunciones posteriores a marzo de 1936, de Leon y Rebecca. Dirían quiénes eran sus padres
 - [ ] Iași: defunción de Leon Lazarovici, 5 de diciembre de 1947, para confirmarlo o descartarlo

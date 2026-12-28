@@ -161,3 +161,7 @@ This repository is public. Living relatives are included and worth searching for
 - `data/world.json` holds the historical dates. Each one belongs to a context with its family lines; build-locked.mjs drops what a password must not see. A sentence about one family only needs its own `lines`.
 - Dates checked on 28 Dec 2026: Chile abolished entailed estates in 1852 (1857 only confirmed it); the Spanish dead at Annual range from about 8,000 to 11,000. The Holocaust commission report could not be opened that day (error 502), so November 1940 (forests, mills) and the exact October 1942 day are not double-checked.
 - tests/documents.py and tests/locked.py fail if any document is missing from Topics or from Periods.
+- Part I1 (28 Dec 2026): JewishGen indexes the Kyiv city Jewish birth books of 1865-1869 (archive fond 1164, not 1154); no Leib, Lev or Leon Lazarov. The books of 1863-1864 do not seem indexed. Set aside: Leiba Lazarovici married in Fălticeni in 1895, and Leyba Lazarov married in Nizhyn in 1886.
+- Part I2: JM-13292 is a file of the Romanian 4th Army Corps; its catalogued papers run from 19 Dec 1942 to 12 May 1943 and are all from Iași. It is not a book of 1947.
+- Part I3: Toni's gravestone calls her father Aryeh. Search Leon also as Aryeh Lazarovici on Israeli graves of his children.
+- Part I4: the Valladolid diocesan index stops before the Mestre-Carretero wedding (about 1914-1917); no result there means nothing. The 1949 forensic competition required a birth certificate.
