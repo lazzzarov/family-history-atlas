@@ -57,11 +57,26 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] Medina del Campo, Colegiata: expediente de boda de Esteban Mestre y Cirila Martínez, 6 de marzo de 1924
 - [ ] La Vanguardia, 23 de febrero de 1971, p. 10: entierro de Demetrio. El buscador lo encuentra, pero la página no se abrió
 - [ ] Moral de la Reina (como Moral de la Paz, 1869–1912): boda de Andrés Docio y Priscila Cantero, 1895–1910, y nacimiento de Evilasio, hacia 1902
-- [ ] Bayamo: boda de Alberto Baeza y Elsa Pacheco, marzo de 1942, y nacimiento de Elsa. Darían los segundos apellidos de Gumersindo y Narcisa
-- [ ] Recoleta (Santiago de Chile): boda n.º 151, 5 de mayo de 1912, y nacimiento de Alberto Baeza Flores, enero de 1914
-- [ ] Cáceres: padrones de 1910, 1915, 1920 y 1924, en línea. Buscar a Leocadio Durán Cantos y a Dolores
 - [ ] Dirección General de Sanidad: solicitud de José María Díez Posada para médico rural, mayo de 1940
-- [ ] Orden de Santiago: pruebas de Santiago de Larraín, hacia 1711; e información de nobleza en Aranaz, 20 de mayo de 1760
+
+**Después de la parte H1 (Lazarov y Lessner)**
+- [ ] Bârlad, ayuntamiento: defunciones posteriores a marzo de 1936, de Leon y Rebecca. Dirían quiénes eran sus padres
+- [ ] Iași: defunción de Leon Lazarovici, 5 de diciembre de 1947, para confirmarlo o descartarlo
+- [ ] Archivo de Suceava: nacimientos judíos de Rădăuți, 1881, página 156, n.º 21a, con sus notas al margen (fondo 12, inventario 514, legajo 3/1877-1884)
+- [ ] Archivo de Galați o ayuntamiento de Tecuci: actas 43 de 1879, 145 de 1881, 64 de 1888 y 261 de 1895, de los Zilberman
+- [ ] Archivo de Neamț: ¿se conserva el contrato n.º 317 del 25 de abril de 1902?
+- [ ] Arolsen Archives: hay que aceptar su aviso de consentimiento para poder buscar Lazarov, Lazarev y Lessner
+- [ ] Biblioteca Nacional de Israel: expediente de emigración de Ludwig Carniol, nacido en Bârlad en 1894 (Viena, 17 de julio de 1938)
+
+**Después de la parte H2 (España, Cuba y Chile)**
+- [ ] Centro de FamilySearch o biblioteca afiliada: ver las páginas de la boda Mestre–Fernández (1892, microfilme 1383633), el bautismo de Demetrio (1383626) y los de Moral de la Reina (1385063 y 1385064)
+- [ ] Alcalá de Henares: bautismo de Esteban Francisco Mestre Muela, hacia 1869
+- [ ] Bayamo, registro civil: nacimientos de Elsa (7 de octubre de 1919) y de Rodolfo (4 de mayo de 1930). O el formulario SS-5 de Rodolfo, en Estados Unidos. Darían los segundos apellidos enteros
+- [ ] Archivo de Navarra: copia del pleito F146/119974, de 1587, y del testamento de Martín de Larraín, junio de 1584, notario Tomás de Zozaya
+- [ ] Orden de Santiago: expediente 4329, de 1712, digitalizado en PARES. Hay que abrirlo a mano
+- [ ] Cáceres: padrón de 1910, en línea. Buscar a Leocadio Durán Cantos en Arco de la Estrella, 1, para saber el nombre de su mujer. Los de 1915, 1920 y 1924 no están en línea
+- [ ] ABC, 27 de febrero de 1983, p. 92: leer la esquela completa de José María Díez Posada (de pago)
+- [ ] ¿María Carretero era también de Medina? ¿Quiénes eran sus padres?
 
 ## 1. Preguntas a la familia
 - [ ] Fotos, cartas, pasaportes o libros de familia que haya en casa. Es lo que más puede avanzar.
@@ -69,8 +84,6 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 - [ ] ¿Joaquín Kremel es nombre artístico, o cambió de apellido? ¿De dónde viene el Bosch de Natalia?
 - [ ] ¿De dónde era José María Díez Posadas?
 - [ ] ¿Cuándo y dónde murieron José María Díez Posadas y María Montserrat Mestre Carretero? Hace falta para pedir los certificados de defunción. No aparecen en las búsquedas; probar el archivo de ABC
-- [ ] Nombre de pila y pueblo de la abuela Carretero. ¿Suena «Anacleto» o una carpintería en Medina?
-- [ ] ¿El padre de Dolores Durán era médico en Cáceres?
 
 ## 2. Lazarov y Lessner, en hebreo
 **MyHeritage** (cuenta; ver algunos resultados es de pago)
@@ -170,7 +183,6 @@ Lista de tareas para seguir investigando, de más a menos útil. Las marcadas co
 ## 7. Rosado y Mayoralgo
 - [x] Padres de José Rosado Gil: José María Rosado Gómez y Antonia Gil Arroyo
 - [ ] Acta de boda de José Rosado Gil y Dolores Mayoralgo, Cáceres, 29 de noviembre de 1897: daría los abuelos
-- [ ] Boda Rosado–Durán, Cáceres, 1924
 - [ ] Nacimiento de José Rosado Gil, Zorita, hacia 1871–1872
 - [ ] Nacimiento de Dolores Mayoralgo, Cáceres, 2 de agosto de 1877
 - [ ] Bautismo de Joaquín de Mayoralgo, Cáceres, marzo de 1839
@@ -202,7 +214,6 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [x] Moisă Aron Lesner, de Piatra Neamț, casado en Huși en 1907: no es hermano de Avram
 
 ## Pistas de Baeza y Pacheco
-- [ ] Acta de boda civil de Alberto Baeza Espiñeira y Julia Flores, Recoleta (Santiago), 5 de mayo de 1912, nº 151
 - [ ] Acta de nacimiento del poeta Alberto Baeza Flores, 11 de enero de 1914: probaría sus padres
 - [x] Hermanos de Elsa Pacheco: Rolando (Pancho), Rodolfo (Rudy), Guillermo (Piro), Raúl y Gladys
 - [ ] Abrir el boletín de Bayamo de octubre de 2017: ¿Piro se llamaba Gumersindo o Guillermo?
