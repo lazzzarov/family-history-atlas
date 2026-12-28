@@ -257,7 +257,7 @@ const cite=s=>[...s].map(link).join(' · ')
 function doc(k){const [title,meta,summary]=src(k);return '<details><summary>'+title+'</summary><small>'+meta+'</small><p>'+summary+'</p>'+link(k)+'</details>'}
 const evidence=s=>'<small class="ev">'+({verified:'✓ ',family:'♥ ',probable:'◐ ',possible:'? '})[s]+tr(({verified:'Confirmed',family:'Family memory',probable:'Probable',possible:'Unproven lead'})[s])+'</small>'
 const address=/https?:\/\/(?:www\.)?([^\/\s"'<>]+)[^\s"'<>]*/g
-const linked=x=>esc(x).replace(address,(url,host)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+host+' ↗</a>')
+const linked=x=>esc(x).replace(address,(url,host)=>{const end=url.match(/[).,;]*$/)[0];return '<a target="_blank" rel="noopener noreferrer" href="'+url.slice(0,url.length-end.length)+'">'+host+' ↗</a>'+end})
 const kind=e=>e[4]||'parent'
 function dates(i){
  const m=current?.members[i]||{birth:({3:'1935',9:'1914'})[i],death:({3:'2009',9:'1998'})[i]}
@@ -351,7 +351,8 @@ function reach(start,next){
 // Chooses who is on screen: one family line, its path down to the youngest person, and opened ancestors.
 function branchView(ids,edges){
  const all=relations(ids,edges),gen=i=>people[i][1]
- if(focusId!==treeState.seen){
+ const moved=focusId!==treeState.seen
+ if(moved){
   treeState.seen=focusId
   if(treeState.line!==-1)treeState.line=null
   for(const i of reach([focusId,...all.siblings.get(focusId)||[]],i=>all.children.get(i)||[]))treeState.open.add(i)
@@ -365,15 +366,20 @@ function branchView(ids,edges){
   for(const i of own)for(const j of all.partners.get(i))if(lineOf(j)<0||all.children.get(j).some(c=>direct.has(c)&&all.parents.get(c).includes(i)))scope.add(j)
  }
  const inside=[...scope],start=Math.min(...inside.filter(i=>line<0||lineOf(i)===line).map(gen)),limit=start+(line<0?3:2)
- const above=i=>all.parents.get(i).filter(j=>scope.has(j)).flatMap(j=>[j,...all.siblings.get(j).filter(k=>scope.has(k))])
+ // Opening someone brings their parents, aunts and uncles, and the couples and cousins that come with them.
+ const above=i=>{const ps=all.parents.get(i).filter(j=>scope.has(j)),kin=ps.flatMap(j=>all.siblings.get(j))
+  return [...new Set([...ps,...kin,...[...ps,...kin].flatMap(j=>all.partners.get(j)),...kin.flatMap(j=>all.children.get(j))])].filter(j=>j!==i&&scope.has(j))}
  const base=inside.filter(i=>gen(i)<=limit),reachable=reach(base,above)
  // People without a known link would otherwise be impossible to open.
  base.push(...inside.filter(i=>!reachable.has(i)))
  const group=i=>[i,...all.siblings.get(i).filter(j=>all.parents.get(j).some(p=>all.parents.get(i).includes(p)))]
  treeState.groups=new Map(inside.map(i=>[i,group(i)]))
  const openAt=i=>treeState.groups.get(i).some(j=>treeState.open.has(j))
+ // In-laws and cousins hang from someone else's branch: open the shortest way to them.
+ if(moved&&scope.has(focusId)){const from=new Map(base.map(i=>[i,-1]));for(const [i] of from)for(const j of above(i))if(!from.has(j))from.set(j,i)
+  for(let i=from.get(focusId);i>=0;i=from.get(i))treeState.open.add(i)}
  const shown=reach(base,i=>openAt(i)?above(i):[])
- const toggles=new Map(inside.filter(i=>shown.has(i)&&gen(i)>=limit&&above(i).length).map(i=>[i,openAt(i)]))
+ const toggles=new Map(inside.filter(i=>shown.has(i)&&gen(i)>=limit&&(openAt(i)?above(i).length:above(i).some(j=>!shown.has(j)))).map(i=>[i,openAt(i)]))
  // Start on the chosen branch when the selected person belongs to another one.
  treeState.home=line<0||lineOf(focusId)===line?focusId:inside.filter(i=>lineOf(i)===line).reduce((x,i)=>gen(i)<gen(x)?i:x)
  return {line,shown:inside.filter(i=>shown.has(i)),toggles,more:reachable.size>base.length}
@@ -787,7 +793,7 @@ function validateTree(tree){
  const exact=(obj,keys)=>check(Object.keys(obj).sort().join(' ')===keys)
  exact(tree,'edges members')
  const {members,edges}=tree
- check(Array.isArray(members)&&members.length>=13&&members.length<=500&&Array.isArray(edges)&&edges.length<=1500)
+ check(Array.isArray(members)&&members.length>=13&&members.length<=1000&&Array.isArray(edges)&&edges.length<=1500)
  for(const m of members){
   exact(m,'birth birthplace branch death deathplace generation name notes source status')
   check(text(m.name,120)&&m.name.trim()&&text(m.notes,8000)&&text(m.birthplace,150)&&text(m.deathplace,150))

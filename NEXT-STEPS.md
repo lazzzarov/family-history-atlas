@@ -249,7 +249,7 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Índice de la Plaza Mayor (catálogo «La Plaza Mayor de Medina del Campo», 2011): fichas de Anacleto Mestre García y Esteban Mestre Fernández
 
 ## Después de la parte E
-- [ ] Enviar la carta al ayuntamiento de Bicazu Ardelean (primariabicazuardelean@nt.e-adm.ro): acta 1 del 7 de enero de 1934. Decide si Ella es Elza
+- [x] ¿Ella es Elza? Sí: el contrato de dote de enero de 1934 la une a Avram Lazarovici. La carta al ayuntamiento de Bicazu Ardelean ya no urge
 - [ ] Enviar la carta a la Dirección de Vaslui (vaslui@arhivelenationale.ro): registro de la ferretería, boda de Leon y Rebecca, ciudadanía de Leon, muerte de Haim hacia 1925
 - [ ] Preguntar a la Dirección de Galați si la colección GL-F-00906 (Tutova, 1897–1902) incluye Bârlad
 - [ ] Sociedad funeraria de Rehovot (08-9451041): expediente de Avraham Lesner, 1972: ¿64 o 94 años? ¿nombre de su mujer?
@@ -265,3 +265,21 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Iniciar sesión en JewishGen y FamilySearch; repetir la búsqueda del Leon Lazarovici muerto en 1947
 - [ ] Subir las 104 fotos de Geni (zip) cuando lleguen; las de personas vivas, solo cuando la web tenga contraseña
 - [ ] 14 fotos de Geni guardadas fuera de la web porque salen personas vivas o niños sin identificar (rebecca-02, ghizela-01/03, rebecca-bercovici-01, samuel-03, sheina-02, tony-bercovici-01, valeriu-03, wilhelm-01 a 05, zivia-01): subirlas cuando la web tenga contraseña
+
+## Después de los hallazgos de Alex (diciembre de 2026)
+- [ ] **Una sola carta a Vaslui** (vaslui@arhivelenationale.ro), fondo VS-F-00098, inventario 1046, libros de Bârlad:
+  - Boda de Leon Lazarov/Lazarovici y Rebecca Bercu/Bercovici, 1890–1900 (inventario, pp. 31–34). Es lo que más falta hace: diría dónde nació Leon y quiénes eran sus padres
+  - Boda de Haim Bercu y Estera Kaner, 1866–1879 (pp. 24–28)
+  - Nacimiento de Rebecca (Rifca), 1873–1875, libros N 1 a 4 de cada año (pp. 26–27)
+  - Nacimiento de Avram, 1879, acta 309, y de Golda, 1891, acta 713: dan la edad de Haim y Estera
+  - Nacimiento de Estera hacia 1863: registros de la sinagoga de 1857–1865 (p. 24)
+- [ ] Expediente de pensión 185/1929 de «Lazarovici Leon, Bârlad» (Casa Centrală a Asigurărilor Sociale)
+- [ ] Expedientes de ciudadanía 24/1938, 25/1938, 58/1940 y 70/1940 (Vaslui, fondos 6 y 86)
+- [ ] Tumba de Leon como Aryeh o Leib: libro de entierros de la comunidad judía de Bârlad, desde 1899
+- [ ] Repetir la búsqueda de Leon en Cahul e Izmail como Leib, Leiba o Aryeh: Cahul, nacimientos de 1865, 1867 y 1870 (Moldavia, fondo 1252, expedientes 44, 54 y 73); Izmail, fondo 600
+- [ ] Cuestionarios de Bârlad de 1945, con lugar de nacimiento: USHMM RG-25.051, expediente 5
+- [ ] Boda de Samuel y Angela: Bucarest, sector II, acta 1619 del 11 de octubre de 1935 (nombra a los padres)
+- [ ] Boda de Roza Lesner: Piatra Neamț, acta 145 del 10 de septiembre de 1935 (¿con Ermy Schwab?)
+- [ ] Páginas completas de la prensa vista solo en extracto (Arcanum, de pago): dote de Elza, 21 de enero de 1934; juicio de Samuel, 4 de abril de 1943; Pădurea Carpați, 1926–1948
+- [ ] Biografía de Valerio de Santamarina (2005, ISBN 9788496280205)
+- Sin parentesco probado, fuera del árbol: los Lesner de Fălticeni (Mendel y Pesia), Herman Lesner (Piatra Neamț, 1909), Froim Lesner Craft (Iași, 1914), Haia Perla Lazarovici (Berești, 1908) y Hana Lazarovici (muerta en Bârlad en 1902, a los 52 años: demasiado joven para ser la madre de Leon)

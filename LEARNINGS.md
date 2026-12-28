@@ -1,6 +1,6 @@
 # What we have learned
 
-Updated 26 December 2026. The site has 457 people: 93 are backed by a source that states the fact, 92 come from the family, 240 are probable and 32 are only possible. The long list at the end was written in order, so later entries correct earlier ones. Each profile on the site lists its own sources. This file keeps the picture as a whole, including the searches that failed.
+Updated 28 December 2026. The site has 510 people: 133 are backed by a source that states the fact, 91 come from the family, 260 are probable and 26 are only possible.
 
 This repository is public. Living relatives are included and worth searching for: record their names and relationships, never addresses, contact details or exact birth dates.
 
@@ -23,7 +23,15 @@ This repository is public. Living relatives are included and worth searching for
 - Not found: Leon's birthplace, parents, marriage and grave. Rebecca was née Bercovici.
 - Not our family: Valeriu Lazarov of Neamț county (his family came from Bulgaria) and Leon Nissimov Lazarov of Kyustendil (born 1918).
 
+- December 2026, Alex's records: Estera's maiden name was Kaner (Golda's marriage, 1914). Acts name Haim as father of Aron, Avram, Golda and Zivia. No act yet names Rebecca's parents, so that link stays probable.
+- Leon and Rebecca had a seventh recorded child, Freida Mindel (1916, lived eleven weeks).
+- Bârlad books from before 1901 survive in Vaslui, offline (inventory 1046). Leon's marriage should be there.
+- The 1892 Iași marriage of a Leon Lazarovici is another man, and he is probably the one buried in Iași in 1947.
+
 ## Lessner
+
+- Elza is Ella Lesner, born in Chisirig on 6 November 1904: her 1934 dowry contract names Avram Lazarovici (search extract only).
+- Avram Lessner's sawmill firm was "Pădurea Carpați", with Isac Făinaru and Matias Grünberg. Nationalised in 1948.
 
 - Clara was née Zilberman, born in Tecuci in 1881, daughter of Noe Zilberman and Tarla Lupu. Her death is not found.
 - A pharmacist, Leon Lesner, lived in Târgu Ocna in the 1940s. The surname is rare there, so he may be a relative. Nothing links him yet.
