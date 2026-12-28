@@ -3,7 +3,7 @@
 import {readFileSync,writeFileSync,mkdirSync,cpSync,rmSync} from 'node:fs'
 import {webcrypto as c} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
-import {prepare} from './build-static.mjs'
+import {prepare,load} from './build-static.mjs'
 const b64=x=>Buffer.from(x).toString('base64'),bytes=x=>Buffer.from(x,'base64')
 
 // Who a set of lines can see: the lines, partners found nowhere else, and every descendant down to the starting person.
@@ -30,6 +30,11 @@ export function scope(data,allowed){
   // People with a parent outside this copy, so the fan does not draw them as undiscovered
   partial:[...new Set(edges.filter(e=>e.type==='parent'&&has(e.a)&&!has(e.b)).map(e=>to(e.a)))]}
  const used=new Set([...out.tree.members.flatMap(m=>[m.birthplace,m.deathplace]),...out.events.map(e=>e.place),...out.life.map(e=>e.place),...out.journeys.flatMap(j=>j.stops.map(s=>s.place))])
+ // What was happening around these families only: dates, sentences, people and borders of the others stay out
+ if(data.world){const W=data.world,mine=ls=>!ls||ls.some(l=>allowed.includes(l)),own=ls=>ls.filter(l=>allowed.includes(l)).map(l=>allowed.indexOf(l)),papers=new Set(out.docs.map(d=>d.id))
+  const contexts=Object.fromEntries(Object.entries(W.contexts).filter(([,c])=>mine(c.lines)).map(([k,c])=>[k,{...c,lines:own(c.lines),family:c.family.filter(p=>mine(p.lines)).map(p=>({t:p.t})),docs:c.docs.filter(d=>papers.has(d)),people:c.people.filter(i=>core.has(i)).map(to)}]))
+  const facts=W.facts.filter(f=>contexts[f.c]).map(f=>({...f,e:f.e.filter(p=>mine(p.lines)).map(p=>({t:p.t}))})),shown=new Set(facts.flatMap(f=>[f.map,f.before]))
+  out.world={facts,contexts,sets:Object.fromEntries(Object.entries(W.sets).filter(([k])=>kept.has(k))),maps:Object.fromEntries(Object.entries(W.maps).filter(([k])=>shown.has(k))),shapes:facts.some(f=>f.map)?W.shapes:{}}}
  out.places=Object.fromEntries(Object.entries(data.places).filter(([k])=>used.has(k)))
  return {data:out,keep,core}
 }
@@ -59,7 +64,7 @@ async function seal(key,data){const iv=c.getRandomValues(new Uint8Array(12));ret
 const newKey=()=>c.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt'])
 
 export async function buildLocked({access=JSON.parse(readFileSync('data/access.json','utf8')),out='dist/locked'}={}){
- const source=JSON.parse(readFileSync('data/family.json','utf8')),full=prepare(source,false),html=readFileSync('index.html','utf8')
+ const source=load(),full=prepare(source,false),html=readFileSync('index.html','utf8')
  rmSync(out,{recursive:true,force:true});mkdirSync(out+'/p',{recursive:true});mkdirSync(out+'/a')
  cpSync('site/vendor',out+'/vendor',{recursive:true})
  for(const f of ['views.js','views.css','map.js','map.css','land.js'])cpSync('site/'+f,out+'/'+f)

@@ -27,8 +27,8 @@ with sync_playwright() as p:
   # Stories open as a list. Whatever the order, every document is there once.
   page.click('#shut');page.click('#modes button:nth-child(2)');assert page.locator('#shelf').is_visible()
   total=page.evaluate('atlasDocs.all.length')
-  for order in('age','kind','set'):
-   page.click(f'#sort [data-by={order}]');assert page.locator('.paper').count()==total,(order,width)
+  every=page.evaluate('atlasDocs.all.map(d=>d.id).sort()');held=lambda:page.evaluate("[...document.querySelectorAll('#shelf .paper')].map(e=>e.dataset.doc).sort()")
+  for order in('age','set'):page.click(f'#sort [data-by={order}]');assert held()==every and len(every)==total,(order,width)
   assert page.locator('.chap').count()==page.evaluate('bundle.sets.length')
   page.locator('.chap>summary').first.click();page.locator('.paper').first.click()
   assert page.locator('#viewer').is_visible() and '1 de' in page.inner_text('#viewer .nth')
@@ -39,17 +39,26 @@ with sync_playwright() as p:
    assert page.locator('.chap').count()>=page.evaluate('n=>bundle.sets.filter(s=>s.line===n).length',n)>0
    assert page.get_attribute(f'#legend [data-line="{n}"]','aria-pressed')=='true'
   page.click('#legend [data-line="-1"]')
-  # The piles hold every document with a picture.
-  page.click('#sort [data-mode=wall]');pins=0
-  for k in range(page.locator('.pile').count()):
-   page.locator('.pile').nth(k).dispatch_event('click');pins+=page.locator('.pin:not(.rest)').count();page.click('#crumb [data-pile=all]')
-  assert pins==page.evaluate('atlasDocs.all.filter(d=>d.images.length).length')
+  # Types filter either order, add up, and can be cleared.
+  for order in('age','set'):
+   page.click(f'#sort [data-by={order}]')
+   if order=='age':page.click('#sort [data-sift]')
+   page.click('.sieve [data-kind=letter]');a=page.locator('.paper').count();page.click('.sieve [data-kind=photo]');b=page.locator('.paper').count()
+   assert [a,b]==page.evaluate("[/letter/,/letter|photo/].map(k=>atlasDocs.all.filter(d=>k.test(d.kind)).length)"),(order,a,b)
+   page.click('.sieve .clear');assert page.locator('.paper').count()==total
+  page.click('#sort [data-sift]');assert page.locator('.sieve').count()==0
+  # Historical dates: all in the periods, some inside the stories, each with its sources, and tied to its documents.
+  page.click('#sort [data-by=age]');facts=page.evaluate('bundle.world.facts.length');assert page.locator('#shelf .fact').count()==facts>50
+  page.click('#sort [data-by=set]');assert page.locator('#shelf .papers>.fact').count()>20
+  page.locator('#shelf .fact').first.dispatch_event('click');assert page.locator('.tale .from li').count()>0 and page.locator('.tale .ours p').inner_text()
+  page.locator('.tale .paper').first.click();assert page.locator('#viewer .fact').count()>0
+  page.locator('#viewer .fact').first.click();page.click('.tale [data-v=map]');assert page.locator('.am .date.now').count()==1
+  page.click('nav button:nth-child(4)')
   assert page.evaluate("Promise.all(atlasDocs.all.flatMap(d=>d.images.map(f=>{const i=new Image();i.src='docs/'+f[0];return i.decode()}))).then(()=>true)")
-  page.click('#sort [data-mode=index]')
   page.click('nav button:nth-child(1)');assert page.locator('#fan').is_visible()
   page.click('nav button:nth-child(4)');assert page.locator('#shelf').is_visible()
-  page.get_by_text('English').click();page.click('#sort [data-by=kind]')
-  assert 'Letters and papers' in page.inner_text('#shelf')
+  page.get_by_text('English').click();page.click('#sort [data-sift]')
+  assert 'Letters and papers' in page.inner_text('.sieve');page.click('#sort [data-sift]')
   # The timeline tells every dated letter and gazette, newest or oldest first, by family, and still offers the life bars.
   page.click('nav button:nth-child(3)')
   told=lambda:page.evaluate("[...document.querySelectorAll('.step.ev h3')].map(e=>e.textContent)")
@@ -62,6 +71,14 @@ with sync_playwright() as p:
   page.click('nav button:nth-child(2)');page.wait_for_selector('#atlas .pin')
   count=page.inner_text('.am .head small');assert int(count.split()[0])>80,count
   page.click('#lang');page.wait_for_selector('#atlas .pin');assert [w for w in page.inner_text('.am .head small').split() if w.isdigit()]==[w for w in count.split() if w.isdigit()]
+  # Geopolitics: one line per date in either language, borders before and after, arrows with their legend.
+  page.click('.am [data-mode="1"]');assert page.locator('.dates .date').count()==facts
+  dated=page.evaluate("bundle.world.facts.map(f=>f.t[0])");assert all(x in page.evaluate("document.querySelector('.dates').textContent") for x in dated)
+  for title in('Rumanía deporta judíos a Transnistria','Rusia se queda con Besarabia'):
+   page.locator('.dates .date>button',has_text=title).dispatch_event('click');assert page.locator('.legend svg').count()==1,title
+   page.click('.am [data-ba="1"]');assert page.locator('.legend svg').count()==0;page.click('.am [data-ba="0"]')
+  page.click('.am .next [data-geo]:last-child');assert page.locator('.date.now').count()==1
+  page.click('.am [data-mode="0"]');page.wait_for_selector('.am [data-place]',state='attached')
   page.locator('.am [data-place]').first.dispatch_event('click');page.locator('.am [data-who]').first.dispatch_event('click')
   assert page.locator('#sheet.open').is_visible();page.click('#shut')
   page.click('nav button:nth-child(3)');page.click('#modes [data-mode=lives]');assert page.locator('.life').count()>50

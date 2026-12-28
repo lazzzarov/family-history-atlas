@@ -1,7 +1,6 @@
-import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {prepare,check} from '../build-static.mjs'
-const data=JSON.parse(readFileSync(new URL('../data/family.json',import.meta.url),'utf8'))
+import {prepare,check,load} from '../build-static.mjs'
+const data=load()
 check(data)
 // Synthetic people keep this test independent of the family.
 const person=(name,extra={})=>({name,birth:'',death:'',birthplace:'',deathplace:'',notes:'',source:'',status:'family',generation:0,branch:'',...extra})

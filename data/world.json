@@ -1,0 +1,4531 @@
+{
+ "facts": [
+  {
+   "c": "bucovina",
+   "y": 1775,
+   "o": 1775,
+   "t": [
+    "Austria se queda con Bucovina",
+    "Austria takes Bukovina"
+   ],
+   "e": [
+    {
+     "t": [
+      "Era parte de Moldavia, el principado donde está Bârlad. En Bucovina está Rădăuți, donde nacería Emanoil Lesner.",
+      "It was part of Moldavia, the principality where Bârlad lies. Rădăuți, where Emanoil Lesner would be born, is in Bukovina."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Rădăuți",
+     "Rădăuți"
+    ],
+    1296,
+    -2731
+   ],
+   "map": "1775-1775",
+   "before": "1774-1774",
+   "arrows": [
+    {
+     "k": "army",
+     "t": [
+      "Entra Austria",
+      "Austria moves in"
+     ],
+     "p": [
+      [
+       1170,
+       -2826
+      ],
+      [
+       1260,
+       -2769
+      ]
+     ]
+    }
+   ],
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "gran-rumania",
+   "y": 1812,
+   "o": 1812,
+   "t": [
+    "Rusia se queda con Besarabia",
+    "Russia takes Bessarabia"
+   ],
+   "e": [
+    {
+     "t": [
+      "Era la mitad oriental de Moldavia. Bârlad quedó cerca de la nueva frontera.",
+      "It was the eastern half of Moldavia. Bârlad was left close to the new border."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bârlad",
+     "Bârlad"
+    ],
+    1384,
+    -2613
+   ],
+   "map": "1812-1812",
+   "before": "1775-1775",
+   "arrows": [
+    {
+     "k": "army",
+     "t": [
+      "Entra Rusia",
+      "Russia moves in"
+     ],
+     "p": [
+      [
+       1570,
+       -2735
+      ],
+      [
+       1465,
+       -2680
+      ]
+     ]
+    }
+   ],
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "ciudadania",
+   "y": 1866,
+   "o": 1866,
+   "t": [
+    "Los judíos no pueden ser ciudadanos rumanos",
+    "Jews cannot become Romanian citizens"
+   ],
+   "e": [
+    {
+     "t": [
+      "La Constitución solo admitía a extranjeros cristianos. Rumanía era entonces un país pequeño: sin Transilvania, sin Bucovina y sin la mayor parte de Besarabia.",
+      "The Constitution only accepted Christian foreigners. Romania was still a small country, without Transylvania, Bukovina or most of Bessarabia."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1866-1866",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "ciudadania",
+   "y": 1879,
+   "o": 1879,
+   "t": [
+    "Un judío ya puede pedir la ciudadanía",
+    "A Jew may now ask for citizenship"
+   ],
+   "e": [
+    {
+     "t": [
+      "Pero el Parlamento votaba persona por persona, y casi nadie la consiguió. En 1901, un acta aún describe a Leon Lazarov como «sin ciudadanía».",
+      "But Parliament voted on each person, and hardly anyone got it. In 1901 a record still describes Leon Lazarov as “without citizenship”."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1881-1879",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "bucovina",
+   "y": 1881,
+   "o": 1881,
+   "t": [
+    "Rădăuți todavía es Austria, no Rumanía",
+    "Rădăuți is still Austria, not Romania"
+   ],
+   "e": [
+    {
+     "t": [
+      "Ese año nace allí Emanoil Lesner, probable hermano de Avram. Avram había nacido en Buhuși, al otro lado de la frontera.",
+      "Emanoil Lesner, probably Avram’s brother, is born there that year. Avram had been born in Buhuși, across the border."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Rădăuți",
+     "Rădăuți"
+    ],
+    1296,
+    -2731
+   ],
+   "map": "1881-1879",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "gran-rumania",
+   "y": 1918,
+   "o": 1918,
+   "t": [
+    "Rumanía dobla su tamaño",
+    "Romania doubles in size"
+   ],
+   "e": [
+    {
+     "t": [
+      "Antes tenía unos 137.000 km². Besarabia era rusa, y Bucovina y Transilvania, de Austria-Hungría. Al acabar la guerra se unen las tres y pasa a unos 295.000 km².",
+      "It had about 137,000 km². Bessarabia was Russian, and Bukovina and Transylvania belonged to Austria-Hungary. When the war ends all three join and it reaches about 295,000 km²."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1918-1918",
+   "before": "1881-1917",
+   "arrows": [
+    {
+     "k": "join",
+     "t": [
+      "Se unen a Rumanía",
+      "Join Romania"
+     ],
+     "p": [
+      [
+       1430,
+       -2618
+      ],
+      [
+       1345,
+       -2525
+      ]
+     ]
+    },
+    {
+     "k": "join",
+     "t": [
+      "Se unen a Rumanía",
+      "Join Romania"
+     ],
+     "p": [
+      [
+       1265,
+       -2724
+      ],
+      [
+       1295,
+       -2611
+      ]
+     ]
+    },
+    {
+     "k": "join",
+     "t": [
+      "Se unen a Rumanía",
+      "Join Romania"
+     ],
+     "p": [
+      [
+       1160,
+       -2603
+      ],
+      [
+       1215,
+       -2528
+      ]
+     ]
+    }
+   ],
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "ciudadania",
+   "y": 1923,
+   "o": 1923,
+   "t": [
+    "Los judíos ya son ciudadanos rumanos",
+    "Jews are now Romanian citizens"
+   ],
+   "e": [
+    {
+     "t": [
+      "La nueva Constitución lo confirma, 57 años después de la que se lo prohibía.",
+      "The new Constitution confirms it, 57 years after the one that forbade it."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1918-1923",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "extrema-derecha",
+   "y": 1937,
+   "o": 1937,
+   "t": [
+    "Un diario señala las tiendas judías de Bârlad",
+    "A newspaper lists the Jewish shops of Bârlad"
+   ],
+   "e": [
+    {
+     "t": [
+      "Buna Vestire, de extrema derecha, publica una lista para atacarlas. La ferretería de Leon está en ella.",
+      "The far-right Buna Vestire prints a list to attack them. Leon’s hardware shop is on it."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bârlad",
+     "Bârlad"
+    ],
+    1384,
+    -2613
+   ],
+   "map": "1918-1923",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "gran-rumania",
+   "y": 1938,
+   "o": 1938,
+   "t": [
+    "225.222 judíos pierden la ciudadanía rumana",
+    "225,222 Jews lose their Romanian citizenship"
+   ],
+   "e": [
+    {
+     "t": [
+      "Una ley los obligó a demostrarla otra vez. No sabemos si los Lazarov o los Lessner estaban entre ellos.",
+      "A law made them prove it again. We do not know whether the Lazarovs or the Lessners were among them."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1918-1923",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "gran-rumania",
+   "y": 1940,
+   "o": 1940.5,
+   "t": [
+    "Rumanía pierde Besarabia y media Transilvania",
+    "Romania loses Bessarabia and half of Transylvania"
+   ],
+   "e": [
+    {
+     "t": [
+      "En junio, la Unión Soviética se queda con Besarabia y el norte de Bucovina. En agosto, el norte de Transilvania pasa a Hungría.",
+      "In June the Soviet Union takes Bessarabia and northern Bukovina. In August northern Transylvania goes to Hungary."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1940-1940",
+   "before": "1918-1923",
+   "arrows": [
+    {
+     "k": "army",
+     "t": [
+      "Avance soviético",
+      "Soviet advance"
+     ],
+     "p": [
+      [
+       1565,
+       -2743
+      ],
+      [
+       1465,
+       -2687
+      ]
+     ]
+    },
+    {
+     "k": "army",
+     "t": [
+      "Avance soviético",
+      "Soviet advance"
+     ],
+     "p": [
+      [
+       1380,
+       -2826
+      ],
+      [
+       1310,
+       -2777
+      ]
+     ]
+    },
+    {
+     "k": "other",
+     "t": [
+      "Entra Hungría",
+      "Hungary moves in"
+     ],
+     "p": [
+      [
+       1050,
+       -2721
+      ],
+      [
+       1150,
+       -2702
+      ]
+     ]
+    }
+   ],
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1940,
+   "o": 1940.8,
+   "t": [
+    "El Estado quita tierras y bosques a los judíos",
+    "The state takes land and forests from Jews"
+   ],
+   "e": [
+    {
+     "t": [
+      "También los molinos y, en marzo de 1941, las casas de las ciudades. Avram Lessner vivía de la madera en Bicaz.",
+      "Mills too and, in March 1941, houses in the cities. Avram Lessner lived off timber in Bicaz."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1940-1940",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1940,
+   "o": 1940.9,
+   "t": [
+    "Hombres judíos de Bârlad, a trabajos forzados",
+    "Jewish men of Bârlad sent to forced labour"
+   ],
+   "e": [
+    {
+     "t": [
+      "Se los empiezan a llevar en noviembre.",
+      "They start taking them in November."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bârlad",
+     "Bârlad"
+    ],
+    1384,
+    -2613
+   ],
+   "map": "1940-1940",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1941,
+   "o": 1941.5,
+   "t": [
+    "Asesinan a más de 13.000 judíos en Iași",
+    "More than 13,000 Jews are murdered in Iași"
+   ],
+   "e": [
+    {
+     "t": [
+      "Ocurre desde el 28 de junio, a unos 100 kilómetros de Bârlad. Miles mueren en trenes cerrados, sin aire ni agua. Rumanía acababa de entrar en la guerra junto a Alemania.",
+      "It starts on 28 June, about 100 kilometres from Bârlad. Thousands die in sealed trains without air or water. Romania had just entered the war beside Germany."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Iași",
+     "Iași"
+    ],
+    1380,
+    -2681
+   ],
+   "map": "1940-1940",
+   "arrows": [
+    {
+     "k": "forced",
+     "t": [
+      "Trenes de la muerte",
+      "Death trains"
+     ],
+     "p": [
+      [
+       1380,
+       -2681
+      ],
+      [
+       1360,
+       -2575
+      ],
+      [
+       1366,
+       -2472
+      ]
+     ]
+    },
+    {
+     "k": "forced",
+     "t": [
+      "Trenes de la muerte",
+      "Death trains"
+     ],
+     "p": [
+      [
+       1380,
+       -2681
+      ],
+      [
+       1350,
+       -2685
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Călărași",
+      "Călărași"
+     ],
+     1366,
+     -2469
+    ]
+   ],
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1941,
+   "o": 1941.6,
+   "t": [
+    "Rumanía deporta judíos a Transnistria",
+    "Romania deports Jews to Transnistria"
+   ],
+   "e": [
+    {
+     "t": [
+      "Recupera Besarabia y ocupa Transnistria, una zona de Ucrania. El ejército asesina a decenas de miles de judíos de Besarabia y Bucovina y deporta a los demás al otro lado del río Dniéster.",
+      "It takes back Bessarabia and occupies Transnistria, a part of Ukraine. The army murders tens of thousands of Jews from Bessarabia and Bukovina and deports the rest across the river Dniester."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Tiráspol",
+     "Tiraspol"
+    ],
+    1480,
+    -2657
+   ],
+   "map": "1941-1941",
+   "before": "1940-1940",
+   "arrows": [
+    {
+     "k": "forced",
+     "t": [
+      "Judíos deportados",
+      "Jews deported"
+     ],
+     "p": [
+      [
+       1297,
+       -2765
+      ],
+      [
+       1388,
+       -2780
+      ],
+      [
+       1438,
+       -2784
+      ]
+     ]
+    },
+    {
+     "k": "forced",
+     "t": [
+      "Judíos deportados",
+      "Jews deported"
+     ],
+     "p": [
+      [
+       1396,
+       -2725
+      ],
+      [
+       1418,
+       -2758
+      ],
+      [
+       1475,
+       -2762
+      ]
+     ]
+    },
+    {
+     "k": "forced",
+     "t": [
+      "Judíos deportados",
+      "Jews deported"
+     ],
+     "p": [
+      [
+       1443,
+       -2670
+      ],
+      [
+       1452,
+       -2717
+      ],
+      [
+       1505,
+       -2702
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Moguilev",
+      "Moguilev"
+     ],
+     1390,
+     -2777
+    ]
+   ],
+   "view": [
+    1250,
+    -2834,
+    1600,
+    -2568
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1941,
+   "o": 1941.7,
+   "t": [
+    "Echan a los judíos de los pueblos de Moldavia",
+    "Jews are driven out of Moldavia’s villages"
+   ],
+   "e": [
+    {
+     "t": [
+      "Los concentran en ciudades como Bârlad.",
+      "They are gathered in towns such as Bârlad."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bârlad",
+     "Bârlad"
+    ],
+    1384,
+    -2613
+   ],
+   "map": "1941-1941",
+   "arrows": [
+    {
+     "k": "forced",
+     "t": [
+      "Expulsados de sus pueblos",
+      "Expelled from their villages"
+     ],
+     "p": [
+      [
+       1361,
+       -2646
+      ],
+      [
+       1380,
+       -2618
+      ]
+     ]
+    },
+    {
+     "k": "forced",
+     "t": [
+      "Expulsados de sus pueblos",
+      "Expelled from their villages"
+     ],
+     "p": [
+      [
+       1401,
+       -2596
+      ],
+      [
+       1386,
+       -2609
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Plopana",
+      "Plopana"
+     ],
+     1361,
+     -2646
+    ]
+   ],
+   "view": [
+    1250,
+    -2773,
+    1550,
+    -2497
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1942,
+   "o": 1942.1,
+   "t": [
+    "El Colegio de Ingenieros expulsa a los judíos",
+    "The College of Engineers expels Jews"
+   ],
+   "e": [
+    {
+     "t": [
+      "Samuel Lazarov está en la lista del 2 de febrero. Muy probablemente lo enviaron después a trabajar a Tiráspol, en Transnistria.",
+      "Samuel Lazarov is on the list of 2 February. He was very probably sent to work in Tiraspol, in Transnistria, later on."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1941-1941",
+   "arrows": [
+    {
+     "k": "forced",
+     "t": [
+      "Samuel, muy probable",
+      "Samuel, very likely"
+     ],
+     "p": [
+      [
+       1305,
+       -2485
+      ],
+      [
+       1475,
+       -2651
+      ]
+     ]
+    }
+   ],
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1942,
+   "o": 1942.8,
+   "t": [
+    "Rumanía frena el envío de judíos a Belzec",
+    "Romania halts the transport of Jews to Belzec"
+   ],
+   "e": [
+    {
+     "t": [
+      "En verano, el Gobierno había aceptado mandar a ese campo de exterminio a los judíos que quedaban. En octubre lo paró y el plan nunca se cumplió.",
+      "In the summer the government had agreed to send the remaining Jews to that death camp. In October it stopped, and the plan was never carried out."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bucarest",
+     "Bucharest"
+    ],
+    1305,
+    -2485
+   ],
+   "map": "1941-1941",
+   "arrows": [
+    {
+     "k": "plan",
+     "t": [
+      "Deportación que no llegó a hacerse",
+      "Deportation that never happened"
+     ],
+     "p": [
+      [
+       1305,
+       -2490
+      ],
+      [
+       1215,
+       -2691
+      ],
+      [
+       1175,
+       -2911
+      ]
+     ]
+    },
+    {
+     "k": "plan",
+     "t": [
+      "Deportación que no llegó a hacerse",
+      "Deportation that never happened"
+     ],
+     "p": [
+      [
+       1130,
+       -2582
+      ],
+      [
+       1120,
+       -2743
+      ],
+      [
+       1168,
+       -2911
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Belzec",
+      "Belzec"
+     ],
+     1173,
+     -2924
+    ]
+   ],
+   "view": [
+    1030,
+    -2974,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "mil942",
+   "y": 1944,
+   "o": 1944,
+   "t": [
+    "Las tropas soviéticas toman Bârlad",
+    "Soviet troops take Bârlad"
+   ],
+   "e": [
+    {
+     "t": [
+      "Es el 24 de agosto. Besarabia y el norte de Bucovina vuelven a la Unión Soviética.",
+      "It is 24 August. Bessarabia and northern Bukovina go back to the Soviet Union."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bârlad",
+     "Bârlad"
+    ],
+    1384,
+    -2613
+   ],
+   "map": "1945-1944",
+   "before": "1941-1941",
+   "arrows": [
+    {
+     "k": "army",
+     "t": [
+      "Avance soviético",
+      "Soviet advance"
+     ],
+     "p": [
+      [
+       1365,
+       -2721
+      ],
+      [
+       1380,
+       -2625
+      ]
+     ]
+    },
+    {
+     "k": "army",
+     "t": [
+      "Avance soviético",
+      "Soviet advance"
+     ],
+     "p": [
+      [
+       1520,
+       -2684
+      ],
+      [
+       1415,
+       -2622
+      ]
+     ]
+    }
+   ],
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "israel",
+   "y": 1948,
+   "o": 1948,
+   "t": [
+    "Se funda Israel",
+    "Israel is founded"
+   ],
+   "e": [
+    {
+     "t": [
+      "Los judíos que dejaban Rumanía para vivir allí renunciaban a la ciudadanía rumana.",
+      "Jews who left Romania to live there gave up their Romanian citizenship."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Israel",
+     "Israel"
+    ],
+    1742,
+    -1690
+   ],
+   "arrows": [
+    {
+     "k": "leave",
+     "t": [
+      "Viaje a Israel",
+      "The way to Israel"
+     ],
+     "p": [
+      [
+       1432,
+       -2467
+      ],
+      [
+       1452,
+       -2251
+      ],
+      [
+       1300,
+       -2153
+      ],
+      [
+       1400,
+       -1907
+      ],
+      [
+       1740,
+       -1732
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Constanza",
+      "Constanța"
+     ],
+     1432,
+     -2467
+    ]
+   ],
+   "view": [
+    1000,
+    -2780,
+    1900,
+    -1603
+   ]
+  },
+  {
+   "c": "israel",
+   "y": 1962,
+   "o": 1962,
+   "t": [
+    "Avram Lessner y sus hijos se van a Israel",
+    "Avram Lessner and his children leave for Israel"
+   ],
+   "e": [
+    {
+     "t": [
+      "En marzo, Avram, Leon y Natali renuncian a la ciudadanía rumana. Está anotado en sus actas de nacimiento.",
+      "In March, Avram, Leon and Natali give up their Romanian citizenship. It is noted on their birth records."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Israel",
+     "Israel"
+    ],
+    1742,
+    -1690
+   ],
+   "arrows": [
+    {
+     "k": "leave",
+     "t": [
+      "La familia se va",
+      "The family leaves"
+     ],
+     "p": [
+      [
+       1305,
+       -2485
+      ],
+      [
+       1738,
+       -1702
+      ]
+     ]
+    }
+   ],
+   "view": [
+    1000,
+    -2780,
+    1900,
+    -1603
+   ]
+  },
+  {
+   "c": "gran-rumania",
+   "y": 1991,
+   "o": 1991,
+   "t": [
+    "Besarabia se reparte entre Moldavia y Ucrania",
+    "Bessarabia is split between Moldova and Ukraine"
+   ],
+   "e": [
+    {
+     "t": [
+      "Al deshacerse la Unión Soviética. La Transnistria de las noticias es solo la franja junto al río Dniéster, no el territorio de 1942.",
+      "As the Soviet Union breaks up. The Transnistria in the news is only the strip beside the river Dniester, not the territory of 1942."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Tiráspol",
+     "Tiraspol"
+    ],
+    1480,
+    -2657
+   ],
+   "map": "now-1991",
+   "before": "1945-1944",
+   "view": [
+    1030,
+    -2841,
+    1620,
+    -2427
+   ]
+  },
+  {
+   "c": "navarra",
+   "y": 1512,
+   "o": 1512,
+   "t": [
+    "Castilla conquista el reino de Navarra",
+    "Castile conquers the kingdom of Navarre"
+   ],
+   "e": [
+    {
+     "t": [
+      "Allí vivían los Larraín. En 1515 quedó unido a Castilla, pero conservó sus leyes.",
+      "The Larraíns lived there. In 1515 it was joined to Castile, but kept its laws."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Navarra",
+     "Navarre"
+    ],
+    -82,
+    -2372
+   ],
+   "arrows": [
+    {
+     "k": "army",
+     "t": [
+      "Entra el ejército de Castilla",
+      "Castile’s army moves in"
+     ],
+     "p": [
+      [
+       -134,
+       -2376
+      ],
+      [
+       -88,
+       -2374
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Vitoria",
+      "Vitoria"
+     ],
+     -134,
+     -2376
+    ]
+   ],
+   "view": [
+    -325,
+    -2455,
+    75,
+    -2238
+   ]
+  },
+  {
+   "c": "quito",
+   "y": 1717,
+   "o": 1717,
+   "t": [
+    "El rey cierra la Audiencia de Quito",
+    "The king closes the Audiencia of Quito"
+   ],
+   "e": [
+    {
+     "t": [
+      "Era el tribunal que gobernaba el territorio, y lo presidía Santiago de Larraín.",
+      "It was the court that governed the territory, and Santiago de Larraín presided over it."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Quito",
+     "Quito"
+    ],
+    -3925,
+    10
+   ],
+   "view": [
+    -4300,
+    -351,
+    -3500,
+    401
+   ]
+  },
+  {
+   "c": "quito",
+   "y": 1722,
+   "o": 1722,
+   "t": [
+    "La Audiencia de Quito vuelve a abrir",
+    "The Audiencia of Quito reopens"
+   ],
+   "e": [
+    {
+     "t": [
+      "Santiago de Larraín recupera la presidencia hasta 1728.",
+      "Santiago de Larraín is president again until 1728."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Quito",
+     "Quito"
+    ],
+    -3925,
+    10
+   ],
+   "view": [
+    -4300,
+    -351,
+    -3500,
+    401
+   ]
+  },
+  {
+   "c": "chile-indep",
+   "y": 1814,
+   "o": 1814,
+   "t": [
+    "España recupera Chile por unos años",
+    "Spain recovers Chile for a few years"
+   ],
+   "e": [
+    {
+     "t": [
+      "Los partidarios del rey vencen a los independentistas en Rancagua, en octubre.",
+      "The king’s supporters beat the independence army at Rancagua in October."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Rancagua",
+     "Rancagua"
+    ],
+    -3537,
+    1820
+   ],
+   "arrows": [
+    {
+     "k": "army",
+     "t": [
+      "Avance de los realistas",
+      "Royalist advance"
+     ],
+     "p": [
+      [
+       -3652,
+       1976
+      ],
+      [
+       -3542,
+       1831
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Talcahuano",
+      "Talcahuano"
+     ],
+     -3656,
+     1976
+    ]
+   ],
+   "view": [
+    -3800,
+    1459,
+    -3300,
+    2121
+   ]
+  },
+  {
+   "c": "chile-indep",
+   "y": 1818,
+   "o": 1818,
+   "t": [
+    "Chile se independiza de España",
+    "Chile becomes independent from Spain"
+   ],
+   "e": [
+    {
+     "t": [
+      "José Manuel de Ortúzar era alcalde de Rancagua ese año y el siguiente.",
+      "José Manuel de Ortúzar was mayor of Rancagua that year and the next."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Santiago",
+     "Santiago"
+    ],
+    -3533,
+    1777
+   ],
+   "view": [
+    -3800,
+    1459,
+    -3300,
+    2121
+   ]
+  },
+  {
+   "c": "chile-indep",
+   "y": 1852,
+   "o": 1852,
+   "t": [
+    "Chile elimina los mayorazgos",
+    "Chile abolishes entailed estates"
+   ],
+   "e": [
+    {
+     "t": [
+      "Eran herencias que pasaban enteras a un solo hijo. Los Larraín tenían uno desde 1736.",
+      "These estates passed whole to a single child. The Larraíns had held one since 1736."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Santiago",
+     "Santiago"
+    ],
+    -3533,
+    1777
+   ],
+   "view": [
+    -3800,
+    1459,
+    -3300,
+    2121
+   ]
+  },
+  {
+   "c": "cuba",
+   "y": 1868,
+   "o": 1868,
+   "t": [
+    "Empieza en Cuba la guerra contra España",
+    "War against Spain begins in Cuba"
+   ],
+   "e": [
+    {
+     "t": [
+      "Estalla en el oriente de la isla, la zona de Bayamo.",
+      "It breaks out in the east of the island, the Bayamo area."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bayamo",
+     "Bayamo"
+    ],
+    -3832,
+    -1041
+   ],
+   "view": [
+    -4250,
+    -1292,
+    -3500,
+    -863
+   ]
+  },
+  {
+   "c": "cuba",
+   "y": 1869,
+   "o": 1869,
+   "t": [
+    "Los rebeldes cubanos queman Bayamo",
+    "Cuban rebels burn Bayamo"
+   ],
+   "e": [
+    {
+     "t": [
+      "Prefirieron quemarla antes que entregarla a los españoles. Por eso es difícil encontrar partidas antiguas.",
+      "They chose to burn it rather than hand it to the Spanish. That is why old records are hard to find."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bayamo",
+     "Bayamo"
+    ],
+    -3832,
+    -1041
+   ],
+   "view": [
+    -4250,
+    -1292,
+    -3500,
+    -863
+   ]
+  },
+  {
+   "c": "cuba",
+   "y": 1895,
+   "o": 1895,
+   "t": [
+    "Empieza la última guerra de Cuba",
+    "Cuba’s last war of independence begins"
+   ],
+   "e": [
+    {
+     "t": [
+      "Un capitán Bartolomé Pacheco luchó en ella. No está probado que sea de la familia.",
+      "A Captain Bartolomé Pacheco fought in it. It is not proven that he belongs to the family."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Bayamo",
+     "Bayamo"
+    ],
+    -3832,
+    -1041
+   ],
+   "view": [
+    -4250,
+    -1292,
+    -3500,
+    -863
+   ]
+  },
+  {
+   "c": "cuba",
+   "y": 1898,
+   "o": 1898,
+   "t": [
+    "Cuba deja de ser española",
+    "Cuba is no longer Spanish"
+   ],
+   "e": [
+    {
+     "t": [
+      "España pierde la guerra. Había encerrado a los campesinos en las ciudades, donde murieron muchos miles.",
+      "Spain loses the war. It had shut country people up in the towns, where many thousands died."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "La Habana",
+     "Havana"
+    ],
+    -4119,
+    -1189
+   ],
+   "view": [
+    -4250,
+    -1292,
+    -3500,
+    -863
+   ]
+  },
+  {
+   "c": "cuba",
+   "y": 1902,
+   "o": 1902,
+   "t": [
+    "Nace la República de Cuba",
+    "The Republic of Cuba is born"
+   ],
+   "e": [
+    {
+     "t": [
+      "Es el 20 de mayo. Los padres de Elsa Pacheco eran de Bayamo.",
+      "It is 20 May. Elsa Pacheco’s parents were from Bayamo."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "La Habana",
+     "Havana"
+    ],
+    -4119,
+    -1189
+   ],
+   "view": [
+    -4250,
+    -1292,
+    -3500,
+    -863
+   ]
+  },
+  {
+   "c": "winnipeg",
+   "y": 1939,
+   "o": 1939.6,
+   "t": [
+    "El barco Winnipeg lleva refugiados a Chile",
+    "The Winnipeg carries refugees to Chile"
+   ],
+   "e": [
+    {
+     "t": [
+      "Pablo Neruda embarcó en Francia a más de 2.000 republicanos españoles. Alberto Baeza Flores fue su secretario hasta ese año.",
+      "Pablo Neruda put more than 2,000 Spanish Republicans on board in France. Alberto Baeza Flores was his secretary until that year."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Valparaíso",
+     "Valparaíso"
+    ],
+    -3581,
+    1752
+   ],
+   "arrows": [
+    {
+     "k": "leave",
+     "t": [
+      "Viaje del Winnipeg",
+      "Voyage of the Winnipeg"
+     ],
+     "p": [
+      [
+       -38,
+       -2539
+      ],
+      [
+       -3000,
+       -863
+      ],
+      [
+       -3980,
+       -457
+      ],
+      [
+       -3516,
+       940
+      ],
+      [
+       -3585,
+       1744
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Pauillac",
+      "Pauillac"
+     ],
+     -38,
+     -2539
+    ],
+    [
+     [
+      "Arica",
+      "Arica"
+     ],
+     -3516,
+     940
+    ]
+   ],
+   "view": [
+    -5000,
+    -2895,
+    600,
+    1932
+   ]
+  },
+  {
+   "c": "caribe",
+   "y": 1943,
+   "o": 1943,
+   "t": [
+    "Alberto funda una revista bajo la dictadura de Trujillo",
+    "Alberto founds a magazine under Trujillo’s dictatorship"
+   ],
+   "e": [
+    {
+     "t": [
+      "Fue en Santo Domingo, con censura.",
+      "It was in Santo Domingo, under censorship."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Santo Domingo",
+     "Santo Domingo"
+    ],
+    -3497,
+    -940
+   ],
+   "view": [
+    -4250,
+    -1292,
+    -3500,
+    -863
+   ]
+  },
+  {
+   "c": "caribe",
+   "y": 1952,
+   "o": 1952,
+   "t": [
+    "Batista da un golpe de Estado en Cuba",
+    "Batista seizes power in Cuba"
+   ],
+   "e": [
+    {
+     "t": [
+      "Es el 10 de marzo, poco antes de unas elecciones. Alberto pierde sus clases en Bayamo.",
+      "It is 10 March, shortly before an election. Alberto loses his teaching post in Bayamo."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "La Habana",
+     "Havana"
+    ],
+    -4119,
+    -1189
+   ],
+   "view": [
+    -4250,
+    -1292,
+    -3500,
+    -863
+   ]
+  },
+  {
+   "c": "caribe",
+   "y": 1959,
+   "o": 1959,
+   "t": [
+    "La revolución cubana echa a Batista",
+    "The Cuban revolution drives Batista out"
+   ],
+   "e": [
+    {
+     "t": [
+      "Es el 1 de enero. Después, la familia se va a México, París y Madrid.",
+      "It is 1 January. Later the family moves to Mexico, Paris and Madrid."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "La Habana",
+     "Havana"
+    ],
+    -4119,
+    -1189
+   ],
+   "arrows": [
+    {
+     "k": "leave",
+     "t": [
+      "La familia se va",
+      "The family leaves"
+     ],
+     "p": [
+      [
+       -4119,
+       -1189
+      ],
+      [
+       -4956,
+       -991
+      ]
+     ]
+    },
+    {
+     "k": "leave",
+     "t": [
+      "La familia se va",
+      "The family leaves"
+     ],
+     "p": [
+      [
+       -4956,
+       -991
+      ],
+      [
+       118,
+       -2808
+      ]
+     ]
+    },
+    {
+     "k": "leave",
+     "t": [
+      "La familia se va",
+      "The family leaves"
+     ],
+     "p": [
+      [
+       118,
+       -2808
+      ],
+      [
+       -180,
+       -2222
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Ciudad de México",
+      "Mexico City"
+     ],
+     -4956,
+     -991
+    ],
+    [
+     [
+      "París",
+      "Paris"
+     ],
+     118,
+     -2808
+    ],
+    [
+     [
+      "Madrid",
+      "Madrid"
+     ],
+     -185,
+     -2213
+    ]
+   ],
+   "view": [
+    -5800,
+    -3054,
+    700,
+    -401
+   ]
+  },
+  {
+   "c": "quintas",
+   "y": 1916,
+   "o": 1916,
+   "t": [
+    "Quien paga hace menos servicio militar",
+    "Those who pay serve less time in the army"
+   ],
+   "e": [
+    {
+     "t": [
+      "A los jóvenes los sorteaban para el Ejército.",
+      "Young men were drafted by lot."
+     ]
+    },
+    {
+     "t": [
+      "Demetrio Mestre pagó 1.000 pesetas para servir menos tiempo.",
+      "Demetrio Mestre paid 1,000 pesetas to serve a shorter time."
+     ],
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "quintas",
+   "y": 1921,
+   "o": 1921,
+   "t": [
+    "Mueren miles de soldados españoles en Marruecos",
+    "Thousands of Spanish soldiers die in Morocco"
+   ],
+   "e": [
+    {
+     "t": [
+      "Es el desastre de Annual. Los cálculos van de unos 8.000 a unos 11.000.",
+      "This is the disaster of Annual. Estimates run from about 8,000 to about 11,000."
+     ]
+    },
+    {
+     "t": [
+      "Dos años después sortean para el Ejército a Anacleto Mestre.",
+      "Two years later Anacleto Mestre is drafted."
+     ],
+     "lines": [
+      4
+     ]
+    },
+    {
+     "t": [
+      "Dos años después sortean para el Ejército a Evilasio Docio.",
+      "Two years later Evilasio Docio is drafted."
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Annual",
+     "Annual"
+    ],
+    -179,
+    -1878
+   ],
+   "view": [
+    -400,
+    -2251,
+    50,
+    -1779
+   ]
+  },
+  {
+   "c": "alfereces",
+   "y": 1936,
+   "o": 1936.1,
+   "t": [
+    "Los sublevados forman oficiales en pocos meses",
+    "Franco’s side trains officers in a few months"
+   ],
+   "e": [
+    {
+     "t": [
+      "Los llamaban alféreces provisionales. Fueron unos 30.000 y murieron cerca de 3.000.",
+      "They were called provisional second lieutenants. There were about 30,000, and some 3,000 died."
+     ]
+    },
+    {
+     "t": [
+      "Virgilio Docio salió de la academia de Granada en 1938.",
+      "Virgilio Docio left the Granada academy in 1938."
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Granada",
+     "Granada"
+    ],
+    -180,
+    -2005
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "alfereces",
+   "y": 1939,
+   "o": 1939,
+   "t": [
+    "Se crea el Ejército del Aire",
+    "The Spanish Air Force is created"
+   ],
+   "e": [
+    {
+     "t": [
+      "Es el 7 de octubre.",
+      "It is 7 October."
+     ]
+    },
+    {
+     "t": [
+      "Virgilio Docio pasa a Aviación en 1940.",
+      "Virgilio Docio moves to the Air Force in 1940."
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "t": [
+      "Allí acabó también el doctor Díez Posada.",
+      "Doctor Díez Posada ended up there too."
+     ],
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "trigo",
+   "y": 1960,
+   "o": 1960,
+   "t": [
+    "Los jóvenes dejan los pueblos de Castilla",
+    "Young people leave the villages of Castile"
+   ],
+   "e": [
+    {
+     "t": [
+      "En los años 60 y 70 se van a las ciudades. Moral de la Reina tenía 351 habitantes a mediados del siglo XIX. Hoy ronda los 140.",
+      "In the 60s and 70s they move to the cities. Moral de la Reina had 351 inhabitants in the mid-19th century. Today it has about 140."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Moral de la Reina",
+     "Moral de la Reina"
+    ],
+    -254,
+    -2318
+   ],
+   "arrows": [
+    {
+     "k": "leave",
+     "t": [
+      "Se van a la ciudad",
+      "Leaving for the cities"
+     ],
+     "p": [
+      [
+       -254,
+       -2318
+      ],
+      [
+       -188,
+       -2222
+      ]
+     ]
+    },
+    {
+     "k": "leave",
+     "t": [
+      "Se van a la ciudad",
+      "Leaving for the cities"
+     ],
+     "p": [
+      [
+       -254,
+       -2318
+      ],
+      [
+       -148,
+       -2400
+      ]
+     ]
+    },
+    {
+     "k": "leave",
+     "t": [
+      "Se van a la ciudad",
+      "Leaving for the cities"
+     ],
+     "p": [
+      [
+       -254,
+       -2318
+      ],
+      [
+       102,
+       -2281
+      ]
+     ]
+    },
+    {
+     "k": "leave",
+     "t": [
+      "Se van a la ciudad",
+      "Leaving for the cities"
+     ],
+     "p": [
+      [
+       -254,
+       -2318
+      ],
+      [
+       -237,
+       -2298
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Madrid",
+      "Madrid"
+     ],
+     -185,
+     -2213
+    ],
+    [
+     [
+      "Bilbao",
+      "Bilbao"
+     ],
+     -146,
+     -2404
+    ],
+    [
+     [
+      "Barcelona",
+      "Barcelona"
+     ],
+     108,
+     -2277
+    ],
+    [
+     [
+      "Valladolid",
+      "Valladolid"
+     ],
+     -236,
+     -2295
+    ]
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "telefonica",
+   "y": 1924,
+   "o": 1924,
+   "t": [
+    "Una empresa de Estados Unidos crea Telefónica",
+    "An American company creates Telefónica"
+   ],
+   "e": [
+    {
+     "t": [
+      "La ITT recibió el monopolio del teléfono en toda España.",
+      "ITT was given the telephone monopoly for all of Spain."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "telefonica",
+   "y": 1936,
+   "o": 1936.9,
+   "t": [
+    "La guerra parte en dos la red de teléfonos",
+    "The war splits the telephone network in two"
+   ],
+   "e": [
+    {
+     "t": [
+      "Cada bando controla las líneas de su zona. Demetrio Mestre es inspector en la zona sublevada desde diciembre.",
+      "Each side runs the lines in its area. Demetrio Mestre is an inspector in Franco’s zone from December."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "telefonica",
+   "y": 1945,
+   "o": 1945,
+   "t": [
+    "El Estado español compra Telefónica",
+    "The Spanish state buys Telefónica"
+   ],
+   "e": [
+    {
+     "t": [
+      "Se queda con casi el 80 % de las acciones. Ese año Demetrio Mestre es director general.",
+      "It takes almost 80% of the shares. Demetrio Mestre is general manager that year."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "frontera",
+   "y": 1188,
+   "o": 1188,
+   "t": [
+    "El rey de León reúne unas Cortes pioneras",
+    "The king of León calls a pioneering parliament"
+   ],
+   "e": [
+    {
+     "t": [
+      "La Unesco las reconoce como el testimonio más antiguo del parlamentarismo europeo. El rey, Alfonso IX, está en el árbol.",
+      "Unesco recognises it as the oldest record of the European parliamentary system. The king, Alfonso IX, is in the tree."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "León",
+     "León"
+    ],
+    -278,
+    -2359
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "frontera",
+   "y": 1212,
+   "o": 1212,
+   "t": [
+    "Castilla vence en Las Navas de Tolosa",
+    "Castile wins at Las Navas de Tolosa"
+   ],
+   "e": [
+    {
+     "t": [
+      "Fue contra los almohades, que dominaban el sur. Mandaba Alfonso VIII, que está en el árbol.",
+      "It was against the Almohads, who ruled the south. Alfonso VIII, who is in the tree, was in command."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Las Navas de Tolosa",
+     "Las Navas de Tolosa"
+    ],
+    -178,
+    -2075
+   ],
+   "arrows": [
+    {
+     "k": "army",
+     "t": [
+      "Avance de Castilla",
+      "Castile’s advance"
+     ],
+     "p": [
+      [
+       -201,
+       -2176
+      ],
+      [
+       -178,
+       -2084
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Toledo",
+      "Toledo"
+     ],
+     -201,
+     -2176
+    ]
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "frontera",
+   "y": 1229,
+   "o": 1229,
+   "t": [
+    "El rey de León conquista Cáceres",
+    "The king of León conquers Cáceres"
+   ],
+   "e": [
+    {
+     "t": [
+      "Era una ciudad musulmana. La tradición sitúa allí a Juan Blázquez de Cáceres, el apellido que buscamos en el libro de los Ovando.",
+      "It was a Muslim city. Tradition places Juan Blázquez de Cáceres there, the surname we are looking for in the Ovando book."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Cáceres",
+     "Cáceres"
+    ],
+    -318,
+    -2151
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "frontera",
+   "y": 1230,
+   "o": 1230,
+   "t": [
+    "León y Castilla se unen",
+    "León and Castile unite"
+   ],
+   "e": [
+    {
+     "t": [
+      "Quedan bajo un mismo rey, Fernando III, que está en el árbol.",
+      "They come under one king, Fernando III, who is in the tree."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "León",
+     "León"
+    ],
+    -278,
+    -2359
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "montiel",
+   "y": 1369,
+   "o": 1369,
+   "t": [
+    "Enrique II mata a su hermanastro y se hace rey",
+    "Enrique II kills his half-brother and becomes king"
+   ],
+   "e": [
+    {
+     "t": [
+      "Mató a Pedro I en Montiel. Después repartió tierras y títulos entre sus aliados.",
+      "He killed Pedro I at Montiel. Then he shared out land and titles among his allies."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Montiel",
+     "Montiel"
+    ],
+    -143,
+    -2102
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "ovando-america",
+   "y": 1502,
+   "o": 1502,
+   "t": [
+    "Un Ovando de Cáceres gobierna La Española",
+    "An Ovando from Cáceres governs Hispaniola"
+   ],
+   "e": [
+    {
+     "t": [
+      "Es la isla de Haití y la República Dominicana. Nicolás de Ovando la gobernó hasta 1509. No está probado qué parentesco tiene con los nuestros.",
+      "It is the island of Haiti and the Dominican Republic. Nicolás de Ovando governed it until 1509. How he is related to our Ovandos is not proven."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Santo Domingo",
+     "Santo Domingo"
+    ],
+    -3497,
+    -940
+   ],
+   "arrows": [
+    {
+     "k": "leave",
+     "t": [
+      "Viaje de Ovando",
+      "Ovando’s voyage"
+     ],
+     "p": [
+      [
+       -318,
+       -1980
+      ],
+      [
+       -775,
+       -1465
+      ],
+      [
+       -3490,
+       -936
+      ]
+     ]
+    }
+   ],
+   "towns": [
+    [
+     [
+      "Sanlúcar",
+      "Sanlúcar"
+     ],
+     -318,
+     -1980
+    ]
+   ],
+   "view": [
+    -4000,
+    -2318,
+    100,
+    -401
+   ]
+  },
+  {
+   "c": "senorios",
+   "y": 1811,
+   "o": 1811,
+   "t": [
+    "Los nobles dejan de mandar en sus pueblos",
+    "Nobles stop ruling their villages"
+   ],
+   "e": [
+    {
+     "t": [
+      "Las Cortes abolen los señoríos, y en 1837 es definitivo. José María de Mayoralgo, muerto en 1804, aún había sido señor de la Torre de Mayoralgo.",
+      "Parliament abolishes lordships, for good in 1837. José María de Mayoralgo, who died in 1804, had still been lord of the Torre de Mayoralgo."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Cádiz",
+     "Cádiz"
+    ],
+    -314,
+    -1965
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "senorios",
+   "y": 1836,
+   "o": 1836,
+   "t": [
+    "España elimina los mayorazgos",
+    "Spain abolishes entailed estates"
+   ],
+   "e": [
+    {
+     "t": [
+      "Eran herencias que no se podían repartir ni vender. Desde entonces, las tierras de los nobles ya se podían dividir.",
+      "These estates could not be divided or sold. From then on, nobles’ lands could be split up."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "titulos",
+   "y": 1931,
+   "o": 1931,
+   "t": [
+    "La República deja de reconocer los títulos nobiliarios",
+    "The Republic stops recognising noble titles"
+   ],
+   "e": [
+    {
+     "t": [
+      "Miguel de Mayoralgo era conde desde 1925. Murió en 1941, cuando el título no tenía valor oficial.",
+      "Miguel de Mayoralgo had been a count since 1925. He died in 1941, when the title had no official value."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "caceres-1936",
+   "y": 1936,
+   "o": 1936,
+   "t": [
+    "Los sublevados controlan Cáceres",
+    "Franco’s side controls Cáceres"
+   ],
+   "e": [
+    {
+     "t": [
+      "Casi toda la provincia, desde el 22 de julio. José María de Mayoralgo muere en 1938, con 20 años, como alférez de ese bando.",
+      "Almost the whole province, from 22 July. José María de Mayoralgo dies in 1938, aged 20, as a second lieutenant on that side."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Cáceres",
+     "Cáceres"
+    ],
+    -318,
+    -2151
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "caceres-1936",
+   "y": 1939,
+   "o": 1939.1,
+   "t": [
+    "Franco castiga por ley a quien apoyó a la República",
+    "Franco’s law punishes those who backed the Republic"
+   ],
+   "e": [
+    {
+     "t": [
+      "Incluía hechos desde octubre de 1934. El abogado José Rosado Gil estaba citado por el tribunal en 1941.",
+      "It covered acts since October 1934. The lawyer José Rosado Gil was summoned by the court in 1941."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Cáceres",
+     "Cáceres"
+    ],
+    -318,
+    -2151
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  },
+  {
+   "c": "titulos",
+   "y": 1948,
+   "o": 1948,
+   "t": [
+    "Franco vuelve a admitir los títulos nobiliarios",
+    "Franco recognises noble titles again"
+   ],
+   "e": [
+    {
+     "t": [
+      "Habían pasado más de quince años sin valor oficial.",
+      "They had been without official value for more than fifteen years."
+     ]
+    }
+   ],
+   "place": [
+    [
+     "Madrid",
+     "Madrid"
+    ],
+    -185,
+    -2213
+   ],
+   "view": [
+    -480,
+    -2448,
+    200,
+    -1932
+   ]
+  }
+ ],
+ "contexts": {
+  "ciudadania": {
+   "lines": [
+    0,
+    1
+   ],
+   "family": [
+    {
+     "t": [
+      "Por eso el acta de Samuel, de 1901, dice que su padre vive «fără protecțiune», sin ciudadanía de ningún país. No prueba que Leon fuera extranjero.",
+      "That is why Samuel’s record, from 1901, says his father lived “fără protecțiune”, without citizenship of any country. It does not prove that Leon was a foreigner."
+     ]
+    }
+   ],
+   "text": [
+    "La Constitución de 1866 solo dejaba hacerse rumanos a los extranjeros cristianos. Desde 1879 un judío podía pedir la ciudadanía, pero el Parlamento votaba caso por caso. Llegó para todos después de la Primera Guerra Mundial, y la Constitución de 1923 la confirmó.",
+    "The 1866 Constitution only let Christian foreigners become Romanian. From 1879 a Jew could ask for citizenship, but Parliament voted case by case. It reached everyone after the First World War, and the 1923 Constitution confirmed it."
+   ],
+   "docs": [
+    "acta-samuel",
+    "nacimiento-avram-lessner",
+    "acta-avram"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Besarabia y Rumanía, Wikipedia",
+      "Bessarabia and Romania, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/Bessarabia"
+    ],
+    [
+     [
+      "Comisión Internacional sobre el Holocausto en Rumanía",
+      "International Commission on the Holocaust in Romania"
+     ],
+     "https://www.yadvashem.org/yv/pdf-drupal/en/report/english/executive-summary.pdf"
+    ]
+   ]
+  },
+  "bucovina": {
+   "lines": [
+    0,
+    1
+   ],
+   "family": [
+    {
+     "t": [
+      "Emanoil Lesner nació en Rădăuți en 1881 y su probable hermano Avram, en Buhuși en 1877. Entre los dos pueblos había una frontera, y los registros están en archivos distintos.",
+      "Emanoil Lesner was born in Rădăuți in 1881 and Avram, probably his brother, in Buhuși in 1877. A border ran between the two towns, and their records are in different archives."
+     ]
+    }
+   ],
+   "text": [
+    "Bucovina perteneció a Austria hasta noviembre de 1918, cuando se unió a Rumanía. En 1940 la Unión Soviética se quedó con el norte. Hoy el norte es de Ucrania y el sur, con Rădăuți, de Rumanía.",
+    "Bukovina belonged to Austria until November 1918, when it joined Romania. In 1940 the Soviet Union took the north. Today the north is Ukrainian and the south, with Rădăuți, is Romanian."
+   ],
+   "docs": [
+    "boda-emanoil-1910",
+    "emanoil-padres-1942"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Ocupación soviética de Besarabia y Bucovina, Wikipedia",
+      "Soviet occupation of Bessarabia and Bukovina, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/Soviet_occupation_of_Bessarabia_and_Northern_Bukovina"
+    ],
+    [
+     [
+      "Unión de Bucovina con Rumanía, Wikipedia",
+      "Union of Bukovina with Romania, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/Union_of_Bukovina_with_Romania"
+    ]
+   ]
+  },
+  "gran-rumania": {
+   "lines": [
+    0,
+    1
+   ],
+   "family": [
+    {
+     "t": [
+      "En esos años Leon pasó de carpintero a comerciante y Avram Lessner tuvo su explotación de madera en Bicaz. No sabemos si alguno perdió la ciudadanía en 1938.",
+      "In those years Leon went from carpenter to shopkeeper and Avram Lessner had his timber business in Bicaz. We do not know whether either lost his citizenship in 1938."
+     ]
+    }
+   ],
+   "text": [
+    "Tras la guerra, Rumanía sumó Besarabia, Bucovina y Transilvania. Los judíos obtuvieron la ciudadanía. En enero de 1938, el decreto 169 los obligó a demostrarla de nuevo, y la perdieron 225.222 personas.",
+    "After the war Romania gained Bessarabia, Bukovina and Transylvania. Jews were given citizenship. In January 1938, decree 169 made them prove it again, and 225,222 people lost it."
+   ],
+   "docs": [
+    "anuario-1924",
+    "anuario-bicaz",
+    "leon-concordat-1930",
+    "leon-mizrachi-1933",
+    "compromiso-elsa-1933"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "La exclusión de los judíos, mismo informe",
+      "The exclusion of Jews, same report"
+     ],
+     "https://www.yadvashem.org/yv/pdf-drupal/en/report/english/1.6-exclusion-of-jews-from-romanian-society.pdf"
+    ],
+    [
+     [
+      "Gran Rumanía, Wikipedia",
+      "Greater Romania, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/Greater_Romania"
+    ],
+    [
+     [
+      "Rumanía antes y después de 1918, Romania Insider",
+      "Romania before and after 1918, Romania Insider"
+     ],
+     "https://www.romania-insider.com/making-of-romania-two-world-wars-and-the-communist-period/4352/"
+    ],
+    [
+     [
+      "Las 225.222 ciudadanías perdidas, prensa de la época (JTA)",
+      "The 225,222 lost citizenships, press of the time (JTA)"
+     ],
+     "https://www.jta.org/archive/225222-rumanian-jews-citizenship-lost-now-face-emigration-tatarescu-hints"
+    ],
+    [
+     [
+      "Segundo arbitraje de Viena, Wikipedia",
+      "Second Vienna Award, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/Second_Vienna_Award"
+    ]
+   ]
+  },
+  "extrema-derecha": {
+   "lines": [
+    0
+   ],
+   "family": [
+    {
+     "t": [
+      "La ferretería de Leon está en la lista. Es la última noticia que tenemos de la tienda.",
+      "Leon’s hardware shop is on the list. It is the last news we have of the shop."
+     ]
+    }
+   ],
+   "text": [
+    "Buna Vestire era un diario de extrema derecha. En julio de 1937 enumeró los comercios judíos de Bârlad para atacarlos. Seis meses después, el Gobierno empezó a revisar la ciudadanía de los judíos.",
+    "Buna Vestire was a far-right daily. In July 1937 it listed the Jewish shops of Bârlad in order to attack them. Six months later the government began to review the citizenship of Jews."
+   ],
+   "docs": [
+    "tienda-1937",
+    "policia-barlad-1939"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "La exclusión de los judíos, mismo informe",
+      "The exclusion of Jews, same report"
+     ],
+     "https://www.yadvashem.org/yv/pdf-drupal/en/report/english/1.6-exclusion-of-jews-from-romanian-society.pdf"
+    ]
+   ]
+  },
+  "mil942": {
+   "lines": [
+    0,
+    1
+   ],
+   "family": [
+    {
+     "t": [
+      "Bârlad y Bicaz estaban en la parte que se libró. Samuel fue expulsado del Colegio de Ingenieros y muy probablemente enviado a Tiráspol, en Transnistria. Bicu, el sobrino de Rebecca, también fue destinado allí.",
+      "Bârlad and Bicaz were in the part that was spared. Samuel was expelled from the College of Engineers and very probably sent to Tiraspol, in Transnistria. Bicu, Rebecca’s nephew, was also posted there."
+     ]
+    }
+   ],
+   "text": [
+    "Desde octubre de 1940 el Estado quitó a los judíos tierras, bosques, molinos y, en 1941, casas. Los expulsó de sus profesiones y llevó a los hombres a trabajos forzados. A la mayoría de los de Besarabia y Bucovina los mató o los deportó a Transnistria, la zona de Ucrania que ocupaba Rumanía. En verano de 1942 el Gobierno aceptó enviar a los demás al campo de exterminio de Belzec. En octubre frenó las deportaciones y el plan nunca se cumplió.",
+    "From October 1940 the state took land, forests, mills and, in 1941, houses from Jews. It drove them out of their professions and took the men for forced labour. Most Jews of Bessarabia and Bukovina were killed or deported to Transnistria, the part of Ukraine that Romania occupied. In the summer of 1942 the government agreed to send the others to the Belzec death camp. In October it stopped the deportations, and the plan was never carried out."
+   ],
+   "docs": [
+    "g1942s",
+    "trabajos-forzados-lazarov",
+    "yv-samoil",
+    "geni-bicu",
+    "lista-bercu-1942",
+    "emanoil-padres-1942"
+   ],
+   "people": [
+    7
+   ],
+   "sources": [
+    [
+     [
+      "Comisión Internacional sobre el Holocausto en Rumanía",
+      "International Commission on the Holocaust in Romania"
+     ],
+     "https://www.yadvashem.org/yv/pdf-drupal/en/report/english/executive-summary.pdf"
+    ],
+    [
+     [
+      "La exclusión de los judíos, mismo informe",
+      "The exclusion of Jews, same report"
+     ],
+     "https://www.yadvashem.org/yv/pdf-drupal/en/report/english/1.6-exclusion-of-jews-from-romanian-society.pdf"
+    ],
+    [
+     [
+      "Gobernación de Transnistria, Wikipedia",
+      "Transnistria Governorate, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/Transnistria_Governorate"
+    ],
+    [
+     [
+      "Deportación a Transnistria, Museo del Holocausto de EE. UU.",
+      "Deportation to Transnistria, US Holocaust Museum"
+     ],
+     "https://encyclopedia.ushmm.org/content/en/article/transnistria-governorate"
+    ],
+    [
+     [
+      "Pogromo de Iași, Wikipedia",
+      "Iași pogrom, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/Ia%C8%99i_pogrom"
+    ],
+    [
+     [
+      "Bârlad en 1944, Wikipedia",
+      "Bârlad in 1944, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/B%C3%A2rlad"
+    ]
+   ]
+  },
+  "israel": {
+   "lines": [
+    0,
+    1
+   ],
+   "family": [
+    {
+     "t": [
+      "En marzo de 1962 lo hicieron Avram Lessner y sus hijos Leon y Natali. Por esas notas sabemos cuándo se fueron. Sus lápidas y las de los hijos de Leon Lazarov están en Rehovot, Holon y Yarkon.",
+      "In March 1962 Avram Lessner and his children Leon and Natali did so. Those notes tell us when they left. Their gravestones, and those of Leon Lazarov’s children, are in Rehovot, Holon and Yarkon."
+     ]
+    }
+   ],
+   "text": [
+    "Israel se fundó en 1948. Los judíos que dejaban la Rumanía comunista para vivir allí renunciaban a la ciudadanía rumana, y la renuncia se anotaba en su acta de nacimiento.",
+    "Israel was founded in 1948. Jews who left communist Romania to live there gave up their Romanian citizenship, and this was noted on their birth record."
+   ],
+   "docs": [
+    "nacimiento-avram-lessner",
+    "acta-natali",
+    "acta-leon-lessner",
+    "tumba-avraham-lesner",
+    "tumba-brudiu",
+    "tumba-wilhelm"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Notas en las actas de nacimiento de la familia",
+      "Notes on the family’s birth records"
+     ],
+     ""
+    ]
+   ]
+  },
+  "navarra": {
+   "lines": [
+    2
+   ],
+   "family": [
+    {
+     "t": [
+      "Johanes de Larraín, el más antiguo que conocemos, tendría entonces unos 30 años. Que Navarra guardara sus archivos ayuda hoy a buscar a la familia allí y no en Castilla.",
+      "Johanes de Larraín, the oldest we know of, would have been about 30 then. Because Navarre kept its own archives, the family can be searched for there and not in Castile."
+     ]
+    }
+   ],
+   "text": [
+    "En 1512 las tropas castellanas conquistaron Navarra, y en 1515 el reino quedó incorporado a la Corona de Castilla. Conservó sus propias instituciones y leyes.",
+    "In 1512 Castilian troops conquered Navarre, and in 1515 the kingdom was joined to the Crown of Castile. It kept its own institutions and laws."
+   ],
+   "docs": [
+    "8852-834",
+    "larrain-dos-fechas",
+    "pleito-aranaz-1587"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "La conquista de Navarra, Dialnet",
+      "The conquest of Navarre, Dialnet"
+     ],
+     "https://dialnet.unirioja.es/descarga/articulo/3935824.pdf"
+    ]
+   ]
+  },
+  "quito": {
+   "lines": [
+    2
+   ],
+   "family": [
+    {
+     "t": [
+      "Explica por qué Santiago fue presidente dos veces, de 1715 a 1718 y de 1722 a 1728, con un hueco en medio.",
+      "It explains why Santiago was president twice, from 1715 to 1718 and from 1722 to 1728, with a gap in between."
+     ]
+    }
+   ],
+   "text": [
+    "En 1717 la Corona creó el virreinato de Nueva Granada y suprimió la Audiencia de Quito, el tribunal que también gobernaba el territorio. En 1720 ordenó restaurarla, y volvió a funcionar en marzo de 1722.",
+    "In 1717 the Crown created the viceroyalty of New Granada and closed the Audiencia of Quito, the court that also governed the territory. In 1720 it ordered its return, and it was working again in March 1722."
+   ],
+   "docs": [
+    "2368-150",
+    "mayorazgo-larrain-1736"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "La Audiencia de Quito en 1720, Biblat",
+      "The Audiencia of Quito in 1720, Biblat"
+     ],
+     "https://biblat.unam.mx/en/revista/revista-de-historia-del-derecho/articulo/la-seleccion-de-oidores-y-fiscal-de-la-restablecida-audiencia-de-quito-1720"
+    ]
+   ]
+  },
+  "chile-indep": {
+   "lines": [
+    2
+   ],
+   "family": [
+    {
+     "t": [
+      "José Manuel de Ortúzar fue alcalde de Rancagua justo en 1818 y 1819. El mayorazgo que los Larraín fundaron en 1736 es de los que desaparecieron.",
+      "José Manuel de Ortúzar was mayor of Rancagua in 1818 and 1819. The entailed estate the Larraíns founded in 1736 was one of those that disappeared."
+     ]
+    }
+   ],
+   "text": [
+    "En octubre de 1814 los realistas ganaron en Rancagua y recuperaron Chile. La independencia se declaró en 1818. La república quitó los títulos de nobleza, pero los mayorazgos, que mantenían las tierras en manos de un solo heredero, duraron hasta la ley de 1852, confirmada en 1857.",
+    "In October 1814 the royalists won at Rancagua and recovered Chile. Independence was declared in 1818. The republic removed noble titles, but entailed estates, which kept land in the hands of one heir, lasted until the law of 1852, confirmed in 1857."
+   ],
+   "docs": [
+    "8852-918",
+    "3474-404",
+    "mayorazgo-larrain-1736",
+    "2368-154"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Los mayorazgos, Memoria Chilena",
+      "Entailed estates, Memoria Chilena"
+     ],
+     "https://www.memoriachilena.gob.cl/602/w3-article-92278.html"
+    ],
+    [
+     [
+      "Batalla de Rancagua, Wikipedia",
+      "Battle of Rancagua, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Batalla_de_Rancagua"
+    ]
+   ]
+  },
+  "cuba": {
+   "lines": [
+    2
+   ],
+   "family": [
+    {
+     "t": [
+      "Los padres de Elsa Pacheco eran de Bayamo. El incendio hace más difícil encontrar partidas antiguas. Un capitán Bartolomé Pacheco luchó desde 1895, pero no está probado que sea de la familia.",
+      "Elsa Pacheco’s parents were from Bayamo. The fire makes old records harder to find. A Captain Bartolomé Pacheco fought from 1895, but it is not proven that he belongs to the family."
+     ]
+    }
+   ],
+   "text": [
+    "La guerra de 1868 empezó en el oriente. En enero de 1869, los rebeldes quemaron Bayamo antes que entregarla. La última guerra duró de 1895 a 1898, y España encerró a los campesinos en las ciudades, donde murieron muchos miles. La república nació el 20 de mayo de 1902.",
+    "The war of 1868 began in the east. In January 1869 the rebels burned Bayamo rather than hand it over. The last war ran from 1895 to 1898, and Spain shut country people up in the towns, where many thousands died. The republic was born on 20 May 1902."
+   ],
+   "docs": [
+    "bartolome-pacheco-1895",
+    "rodolfo-pacheco-ficha"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Guerra de Independencia cubana, Wikipedia",
+      "Cuban War of Independence, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Guerra_de_Independencia_cubana"
+    ],
+    [
+     [
+      "Bayamo, ciudad incendiada",
+      "Bayamo, the burned city"
+     ],
+     "https://blogs.nottingham.ac.uk/understandingcuba/files/2022/09/Miradas_a_una_ciudad_incendiada.pdf"
+    ]
+   ]
+  },
+  "winnipeg": {
+   "lines": [
+    2
+   ],
+   "family": [
+    {
+     "t": [
+      "Alberto Baeza Flores fue secretario particular de Neruda hasta ese mismo año, cuando se marchó a La Habana. No hay papeles que lo unan al barco.",
+      "Alberto Baeza Flores was Neruda’s private secretary until that same year, when he left for Havana. No papers link him to the ship."
+     ]
+    }
+   ],
+   "text": [
+    "Con Pedro Aguirre Cerda de presidente, Chile acogió a republicanos españoles. Pablo Neruda, nombrado cónsul para esa tarea, los embarcó en Francia. El Winnipeg llegó a Valparaíso la noche del 2 de septiembre de 1939 con más de 2.000 personas.",
+    "Under President Pedro Aguirre Cerda, Chile took in Spanish Republicans. Pablo Neruda, appointed consul for the task, put them on board in France. The Winnipeg reached Valparaíso on the night of 2 September 1939 with more than 2,000 people."
+   ],
+   "docs": [
+    "biografia"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Winnipeg (barco), Wikipedia",
+      "Winnipeg (ship), Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Winnipeg_(barco)"
+    ],
+    [
+     [
+      "Los refugiados españoles, Memoria Chilena",
+      "The Spanish refugees, Memoria Chilena"
+     ],
+     "https://www.memoriachilena.gob.cl/602/w3-article-732.html"
+    ]
+   ]
+  },
+  "caribe": {
+   "lines": [
+    2
+   ],
+   "family": [
+    {
+     "t": [
+      "Alberto fundó una revista en Santo Domingo en 1943, bajo la censura. El golpe de Batista lo echó de sus clases en Bayamo. Tras la revolución, la familia se fue a México, París y Madrid.",
+      "Alberto founded a magazine in Santo Domingo in 1943, under censorship. Batista’s coup cost him his classes in Bayamo. After the revolution the family left for Mexico, Paris and Madrid."
+     ]
+    }
+   ],
+   "text": [
+    "En la República Dominicana mandaba Trujillo. En Cuba, Batista tomó el poder el 10 de marzo de 1952, poco antes de unas elecciones, y cayó con la revolución, el 1 de enero de 1959.",
+    "Trujillo ruled the Dominican Republic. In Cuba, Batista seized power on 10 March 1952, shortly before an election, and fell with the revolution on 1 January 1959."
+   ],
+   "docs": [
+    "carta-1947",
+    "carta-1951",
+    "carta-1954",
+    "cmkx-bayamo"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Golpe de 1952, Wikipedia",
+      "The 1952 coup, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/1952_Cuban_coup_d%27%C3%A9tat"
+    ],
+    [
+     [
+      "La Poesía Sorprendida, Wikipedia",
+      "La Poesía Sorprendida, Wikipedia"
+     ],
+     "https://en.wikipedia.org/wiki/La_Poes%C3%ADa_Sorprendida"
+    ]
+   ]
+  },
+  "trigo": {
+   "lines": [
+    3
+   ],
+   "family": [
+    {
+     "t": [
+      "Moral de la Reina tenía 351 habitantes a mediados del siglo XIX. En 2024 tenía 146.",
+      "Moral de la Reina had 351 inhabitants in the mid-19th century. In 2024 it had 146."
+     ]
+    }
+   ],
+   "text": [
+    "La comarca era una de las grandes zonas de cereal del país. El Canal de Castilla se construyó para llevar el trigo hacia los puertos del norte. En los años 60 y 70 muchos jóvenes se fueron a Valladolid, Madrid, el País Vasco y Barcelona.",
+    "The area was one of the country’s great cereal regions. The Canal de Castilla was built to carry wheat towards the northern ports. In the 60s and 70s many young people left for Valladolid, Madrid, the Basque Country and Barcelona."
+   ],
+   "docs": [
+    "docio-1778",
+    "andres-docio-1864",
+    "g1912"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Tierra de Campos, Wikipedia",
+      "Tierra de Campos, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Tierra_de_Campos"
+    ],
+    [
+     [
+      "Moral de la Reina, Wikipedia",
+      "Moral de la Reina, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Moral_de_la_Reina"
+    ],
+    [
+     [
+      "Habitantes de Moral de la Reina, Foro-Ciudad (datos del INE)",
+      "Population of Moral de la Reina, Foro-Ciudad (INE data)"
+     ],
+     "https://www.foro-ciudad.com/valladolid/moral-de-la-reina/habitantes.html"
+    ]
+   ]
+  },
+  "quintas": {
+   "lines": [
+    3,
+    4
+   ],
+   "family": [
+    {
+     "lines": [
+      4
+     ],
+     "t": [
+      "Demetrio Mestre pagó 1.000 pesetas para acortar el servicio. A Anacleto Mestre le tocó en 1923, dos años después de Annual. No sabemos si fue a Marruecos.",
+      "Demetrio Mestre paid 1,000 pesetas to shorten his service. Anacleto Mestre was drafted in 1923, two years after Annual. We do not know whether he went to Morocco."
+     ]
+    },
+    {
+     "lines": [
+      3
+     ],
+     "t": [
+      "A Evilasio Docio le tocó en 1923, dos años después de Annual. No sabemos si fue a Marruecos.",
+      "Evilasio Docio was drafted in 1923, two years after Annual. We do not know whether he went to Morocco."
+     ]
+    }
+   ],
+   "text": [
+    "Cada año se sorteaba a los jóvenes de cada pueblo. Quien podía pagaba para librarse o para servir menos tiempo. El destino más temido era Marruecos: en el desastre de Annual, en el verano de 1921, murieron entre unos 8.000 y unos 11.000 soldados españoles, según el cálculo.",
+    "Every year the young men of each town were drawn by lot. Those who could paid to get out of it or to serve less time. Morocco was the most feared posting: in the disaster of Annual, in the summer of 1921, between about 8,000 and 11,000 Spanish soldiers died, depending on the estimate."
+   ],
+   "docs": [
+    "pablo-docio-1897",
+    "g1916-mestre",
+    "anacleto-quintas-1923",
+    "g1923"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Desastre de Annual, Wikipedia",
+      "Disaster of Annual, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Desastre_de_Annual"
+    ],
+    [
+     [
+      "Las cifras del Expediente Picasso, El Faro de Ceuta",
+      "The figures in the Picasso report, El Faro de Ceuta"
+     ],
+     "https://elfarodeceuta.es/expediente-picasso-annual/"
+    ]
+   ]
+  },
+  "alfereces": {
+   "lines": [
+    3,
+    4
+   ],
+   "family": [
+    {
+     "lines": [
+      3
+     ],
+     "t": [
+      "Virgilio salió de la academia de Granada en julio de 1938 y en 1940 pasó a Aviación.",
+      "Virgilio left the Granada academy in July 1938 and moved to the Air Force in 1940."
+     ]
+    },
+    {
+     "lines": [
+      4
+     ],
+     "t": [
+      "El doctor Díez Posada empezó como alférez médico en 1937 y acabó en el Ejército del Aire.",
+      "Doctor Díez Posada began as a medical second lieutenant in 1937 and ended up in the Air Force."
+     ]
+    }
+   ],
+   "text": [
+    "Se pedía tener de 20 a 30 años y el bachillerato. Cerca de 3.000 murieron en combate. De ahí el dicho «alférez provisional, cadáver efectivo». Al acabar la guerra, el 7 de octubre de 1939, se creó el Ejército del Aire, que necesitaba oficiales y médicos.",
+    "Candidates had to be 20 to 30 years old with a secondary school diploma. About 3,000 died in combat, hence the saying “provisional lieutenant, certain corpse”. After the war, on 7 October 1939, the Air Force was created, and it needed officers and doctors."
+   ],
+   "docs": [
+    "g1940a",
+    "g1940",
+    "g1941a",
+    "g1942b",
+    "diez-posada-1937-1950",
+    "g1937"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Alférez provisional, Wikipedia",
+      "Alférez provisional, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Alf%C3%A9rez_provisional"
+    ],
+    [
+     [
+      "Ejército del Aire, Wikipedia",
+      "Spanish Air Force, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Ej%C3%A9rcito_del_Aire_y_del_Espacio"
+    ]
+   ]
+  },
+  "telefonica": {
+   "lines": [
+    4
+   ],
+   "family": [
+    {
+     "t": [
+      "Demetrio Mestre vivió todo el cambio: delegado en Canarias, inspector en la zona sublevada desde diciembre de 1936 y director general el mismo año de la compra.",
+      "Demetrio Mestre lived through all of it: delegate in the Canary Islands, inspector in Franco’s zone from December 1936, and general manager in the year of the purchase."
+     ]
+    }
+   ],
+   "text": [
+    "En 1924 la empresa estadounidense ITT creó la Compañía Telefónica y recibió el monopolio en toda España. En la guerra, cada bando controló las líneas de su zona. En 1945 el Estado compró casi el 80 % de las acciones.",
+    "In 1924 the American company ITT created the Compañía Telefónica and was given the monopoly for all of Spain. During the war each side ran the lines in its area. In 1945 the state bought almost 80% of the shares."
+   ],
+   "docs": [
+    "demetrio-cruz-1935",
+    "demetrio-inspector-1936",
+    "demetrio-director-1945"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Telefónica toma el mando, Universitat de Barcelona",
+      "Telefónica takes over, University of Barcelona"
+     ],
+     "https://diposit.ub.edu/items/1714e4e8-96d7-493f-99d8-ad672a111a05/full"
+    ],
+    [
+     [
+      "Los años 40, Telefónica",
+      "The 1940s, Telefónica"
+     ],
+     "https://telefonica.com/en/communication-room/blog/1940s-the-state-acquires-79-of-the-shares/amp"
+    ]
+   ]
+  },
+  "frontera": {
+   "lines": [
+    5
+   ],
+   "family": [
+    {
+     "t": [
+      "Los dos Alfonsos están en el árbol. La tradición sitúa en aquella conquista a Juan Blázquez de Cáceres, de quien vendrían los Blázquez que buscamos en el libro de los Ovando.",
+      "Both Alfonsos are in the tree. Tradition places Juan Blázquez de Cáceres in that conquest; the Blázquez we are looking for in the Ovando book would descend from him."
+     ]
+    }
+   ],
+   "text": [
+    "Alfonso IX reunió en León, en 1188, las Cortes que la Unesco reconoce como el testimonio más antiguo del parlamentarismo europeo. Alfonso VIII de Castilla venció en Las Navas de Tolosa en 1212. Según la tradición, Alfonso IX tomó Cáceres el 23 de abril de 1229, y al año siguiente León y Castilla se unieron.",
+    "In León, in 1188, Alfonso IX called the Cortes that Unesco recognises as the oldest record of the European parliamentary system. Alfonso VIII of Castile won at Las Navas de Tolosa in 1212. By tradition Alfonso IX took Cáceres on 23 April 1229, and the next year León and Castile united."
+   ],
+   "docs": [
+    "retrato-155",
+    "retrato-157",
+    "retrato-156",
+    "retrato-158"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Cortes de León de 1188, Wikipedia",
+      "Cortes of León of 1188, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Cortes_de_Le%C3%B3n_de_1188"
+    ],
+    [
+     [
+      "Batalla de Las Navas de Tolosa, Wikipedia",
+      "Battle of Las Navas de Tolosa, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Batalla_de_Las_Navas_de_Tolosa"
+    ]
+   ]
+  },
+  "montiel": {
+   "lines": [
+    5
+   ],
+   "family": [
+    {
+     "t": [
+      "Enrique II es uno de los reyes del árbol. Aquel reparto hizo subir a muchas familias nobles.",
+      "Enrique II is one of the kings in the tree. That share-out raised many noble families."
+     ]
+    }
+   ],
+   "text": [
+    "Pedro I tenía el apoyo de los ingleses y Enrique, su hermanastro, el de los franceses. En Montiel, en marzo de 1369, Enrique lo mató. Pagó a sus aliados con tantas tierras y títulos que lo llamaron «el de las Mercedes».",
+    "Pedro I had English support and Enrique, his half-brother, French support. At Montiel, in March 1369, Enrique killed him. He paid his allies with so many lands and titles that he was called “the one of the Favours”."
+   ],
+   "docs": [
+    "retrato-132"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Enrique II de Castilla, Wikipedia",
+      "Enrique II of Castile, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/Enrique_II_de_Castilla"
+    ]
+   ]
+  },
+  "ovando-america": {
+   "lines": [
+    5
+   ],
+   "family": [
+    {
+     "t": [
+      "Los Ovando de nuestro árbol son de Cáceres y su comarca. Todavía no está probado qué parentesco tienen con Nicolás.",
+      "The Ovandos in our tree are from Cáceres and its area. How they are related to Nicolás is still not proven."
+     ]
+    }
+   ],
+   "text": [
+    "A finales del siglo XV, según la tradición, Isabel la Católica mandó cortar las torres de los nobles de Cáceres para frenar sus peleas. Nicolás de Ovando, de esa nobleza, gobernó La Española entre 1502 y 1509, en los primeros años de la colonia.",
+    "At the end of the 15th century, according to tradition, Isabella I had the towers of Cáceres’s nobles cut down to stop their feuds. Nicolás de Ovando, one of those nobles, governed Hispaniola from 1502 to 1509, in the first years of the colony."
+   ],
+   "docs": [],
+   "people": [
+    192,
+    73
+   ],
+   "sources": [
+    [
+     [
+      "Nicolás de Ovando, Real Academia de la Historia",
+      "Nicolás de Ovando, Real Academia de la Historia"
+     ],
+     "https://dbe.rah.es/biografias/7630/nicolas-de-ovando"
+    ],
+    [
+     [
+      "Las torres de Cáceres",
+      "The towers of Cáceres"
+     ],
+     "https://vivirediciones.es/torres-caceres-historia-isabel-catolica/"
+    ]
+   ]
+  },
+  "senorios": {
+   "lines": [
+    5
+   ],
+   "family": [
+    {
+     "t": [
+      "José María de Mayoralgo, muerto en 1804, todavía era señor de la Torre de Mayoralgo. A su nieto Miguel, en 1850, ya solo se le reconocieron los títulos de conde.",
+      "José María de Mayoralgo, who died in 1804, was still lord of the Torre de Mayoralgo. In 1850 his grandson Miguel was only granted the titles of count."
+     ]
+    }
+   ],
+   "text": [
+    "Las Cortes abolieron los señoríos en 1811 y de forma definitiva en 1837. Los mayorazgos, que impedían repartir o vender la herencia, se suprimieron en 1820, volvieron con Fernando VII y desaparecieron desde 1836.",
+    "Parliament abolished lordships in 1811, and for good in 1837. Entailed estates, which kept an inheritance from being divided or sold, were abolished in 1820, came back under Fernando VII and disappeared from 1836."
+   ],
+   "docs": [
+    "g1850",
+    "g1901"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "La abolición de los señoríos, UNED",
+      "The abolition of lordships, UNED"
+     ],
+     "https://revistas.uned.es/index.php/derechopolitico/article/download/8260/7911/12126"
+    ],
+    [
+     [
+      "La desvinculación, UNED",
+      "The end of entailed estates, UNED"
+     ],
+     "https://revistas.uned.es/index.php/derechopolitico/article/download/9267/8849/13398"
+    ]
+   ]
+  },
+  "titulos": {
+   "lines": [
+    5
+   ],
+   "family": [
+    {
+     "t": [
+      "Miguel de Mayoralgo había heredado el condado en 1925. Murió en 1941, cuando el título no tenía valor oficial.",
+      "Miguel de Mayoralgo had inherited the title of count in 1925. He died in 1941, when it had no official value."
+     ]
+    }
+   ],
+   "text": [
+    "La Constitución de diciembre de 1931 dejó de reconocer los títulos nobiliarios. El franquismo volvió a admitirlos con la ley del 4 de mayo de 1948.",
+    "The Constitution of December 1931 stopped recognising noble titles. Franco’s government brought them back with the law of 4 May 1948."
+   ],
+   "docs": [
+    "g1925"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Título nobiliario, Wikipedia",
+      "Noble titles, Wikipedia"
+     ],
+     "https://es.wikipedia.org/wiki/T%C3%ADtulo_nobiliario"
+    ],
+    [
+     [
+      "Ley de 4 de mayo de 1948, BOE",
+      "Law of 4 May 1948, official gazette"
+     ],
+     "https://boe.es/buscar/act.php?id=BOE-A-1948-3512"
+    ]
+   ]
+  },
+  "caceres-1936": {
+   "lines": [
+    5
+   ],
+   "family": [
+    {
+     "t": [
+      "José Rosado Gil fue suspendido como abogado en la misma lista que Manuel Azaña, y el tribunal lo citaba en 1941. José María de Mayoralgo, primo de sus hijos, había muerto en 1938 con 20 años, como alférez de los sublevados.",
+      "José Rosado Gil was suspended as a lawyer on the same list as Manuel Azaña, and the court summoned him in 1941. José María de Mayoralgo, a cousin of his children, had died in 1938 aged 20, as a second lieutenant on Franco’s side."
+     ]
+    }
+   ],
+   "text": [
+    "La provincia de Cáceres estaba casi entera en manos de los sublevados desde el 22 de julio de 1936, y Franco pasó allí parte de agosto y septiembre. La Ley de Responsabilidades Políticas, de febrero de 1939, castigaba también lo hecho antes de la guerra, desde octubre de 1934.",
+    "Almost the whole province of Cáceres was in the hands of Franco’s side from 22 July 1936, and Franco spent part of August and September there. The Law of Political Responsibilities, of February 1939, also punished acts from before the war, back to October 1934."
+   ],
+   "docs": [
+    "colegio-1939",
+    "corazon-1939",
+    "g1942"
+   ],
+   "people": [],
+   "sources": [
+    [
+     [
+      "Extremadura en la Guerra Civil",
+      "Extremadura in the Civil War"
+     ],
+     "https://todoslosnombres.org/wp-content/uploads/2024/02/Extremadura-durante-la-Guerra-Civil-1936-1939-OK.pdf"
+    ],
+    [
+     [
+      "Ley de Responsabilidades Políticas, BOE",
+      "Law of Political Responsibilities, official gazette"
+     ],
+     "https://boe.es/gazeta/dias/1939/02/13/pdfs/BOE-1939-44.pdf"
+    ]
+   ]
+  }
+ },
+ "sets": {
+  "ferreteria": [
+   "gran-rumania",
+   "extrema-derecha"
+  ],
+  "hijos": [
+   "ciudadania",
+   "israel"
+  ],
+  "samuel": [
+   "mil942"
+  ],
+  "bercovici": [
+   "mil942",
+   "ciudadania"
+  ],
+  "valerio": [
+   "gran-rumania",
+   "mil942",
+   "israel"
+  ],
+  "lessner": [
+   "ciudadania",
+   "bucovina",
+   "gran-rumania",
+   "mil942",
+   "israel"
+  ],
+  "rehovot": [
+   "israel"
+  ],
+  "poeta": [
+   "winnipeg",
+   "caribe"
+  ],
+  "bayamo": [
+   "cuba",
+   "caribe"
+  ],
+  "chile": [
+   "chile-indep"
+  ],
+  "larrain": [
+   "navarra",
+   "quito",
+   "chile-indep"
+  ],
+  "virgilio": [
+   "alfereces"
+  ],
+  "docio": [
+   "trigo",
+   "quintas"
+  ],
+  "mestre": [
+   "quintas",
+   "telefonica"
+  ],
+  "doctor": [
+   "alfereces"
+  ],
+  "rosado": [
+   "caceres-1936"
+  ],
+  "condes": [
+   "senorios",
+   "titulos",
+   "ovando-america"
+  ],
+  "reyes": [
+   "frontera",
+   "montiel"
+  ]
+ },
+ "maps": {
+  "1775-1775": {
+   "own": [
+    "ro",
+    "bes"
+   ],
+   "rus": "",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Moldavia",
+      "Moldavian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Austria",
+      "Austrian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Austria",
+      "Austrian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Moldavia y Valaquia",
+      "Moldavia and Wallachia"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Límite de Moldavia y Valaquia",
+      "Border of Moldavia and Wallachia"
+     ]
+    ]
+   ]
+  },
+  "1774-1774": {
+   "own": [
+    "ro",
+    "bn",
+    "bs",
+    "bes"
+   ],
+   "rus": "",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Moldavia",
+      "Moldavian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Moldavia",
+      "Moldavian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Austria",
+      "Austrian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Moldavia y Valaquia",
+      "Moldavia and Wallachia"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Límite de Moldavia y Valaquia",
+      "Border of Moldavia and Wallachia"
+     ]
+    ]
+   ]
+  },
+  "1812-1812": {
+   "own": [
+    "ro"
+   ],
+   "rus": "ru",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Rusia",
+      "Russian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Austria",
+      "Austrian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Austria",
+      "Austrian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Moldavia y Valaquia",
+      "Moldavia and Wallachia"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Límite de Moldavia y Valaquia",
+      "Border of Moldavia and Wallachia"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Rusia",
+      "Russia"
+     ]
+    ]
+   ]
+  },
+  "1866-1866": {
+   "own": [
+    "ro",
+    "sbes"
+   ],
+   "rus": "ru",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Rusia",
+      "Russian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Austria",
+      "Austrian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Austria",
+      "Austrian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Rusia",
+      "Russia"
+     ]
+    ]
+   ]
+  },
+  "1881-1879": {
+   "own": [
+    "ro",
+    "dob"
+   ],
+   "rus": "ru",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Rusia",
+      "Russian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Austria-Hungría",
+      "Austro-Hungarian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Austria-Hungría",
+      "Austro-Hungarian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Rusia",
+      "Russia"
+     ]
+    ]
+   ]
+  },
+  "1918-1918": {
+   "own": [
+    "ro",
+    "bn",
+    "bs",
+    "bes",
+    "sbes",
+    "tra",
+    "nt",
+    "dob"
+   ],
+   "rus": "sr",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Rusia soviética",
+      "Soviet Russia"
+     ]
+    ]
+   ]
+  },
+  "1881-1917": {
+   "own": [
+    "ro",
+    "dob"
+   ],
+   "rus": "ru",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Rusia",
+      "Russian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Austria-Hungría",
+      "Austro-Hungarian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Austria-Hungría",
+      "Austro-Hungarian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Rusia soviética",
+      "Soviet Russia"
+     ]
+    ]
+   ]
+  },
+  "1918-1923": {
+   "own": [
+    "ro",
+    "bn",
+    "bs",
+    "bes",
+    "sbes",
+    "tra",
+    "nt",
+    "dob"
+   ],
+   "rus": "sr",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Unión Soviética",
+      "Soviet Union"
+     ]
+    ]
+   ]
+  },
+  "1940-1940": {
+   "own": [
+    "ro",
+    "bs",
+    "tra",
+    "dob"
+   ],
+   "rus": "su",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "soviética",
+      "Soviet"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Norte de Bucovina",
+      "Northern Bukovina"
+     ],
+     [
+      "soviética",
+      "Soviet"
+     ],
+     1275,
+     -2765
+    ],
+    [
+     [
+      "Norte de Transilvania",
+      "Northern Transylvania"
+     ],
+     [
+      "de Hungría",
+      "Hungarian"
+     ],
+     1190,
+     -2680
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Unión Soviética",
+      "Soviet Union"
+     ]
+    ]
+   ]
+  },
+  "1941-1941": {
+   "own": [
+    "ro",
+    "bn",
+    "bs",
+    "bes",
+    "sbes",
+    "tra",
+    "dob"
+   ],
+   "rus": "de",
+   "tr": "occupied",
+   "labels": [
+    [
+     [
+      "Transnistria",
+      "Transnistria"
+     ],
+     [
+      "ocupada por Rumanía",
+      "occupied by Romania"
+     ],
+     1495,
+     -2724
+    ],
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1275,
+     -2758
+    ],
+    [
+     [
+      "Norte de Transilvania",
+      "Northern Transylvania"
+     ],
+     [
+      "de Hungría",
+      "Hungarian"
+     ],
+     1190,
+     -2680
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "de",
+     [
+      "Zona ocupada por Alemania",
+      "Area occupied by Germany"
+     ]
+    ]
+   ]
+  },
+  "1945-1944": {
+   "own": [
+    "ro",
+    "bs",
+    "tra",
+    "nt",
+    "dob"
+   ],
+   "rus": "su",
+   "tr": "",
+   "labels": [
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "soviética",
+      "Soviet"
+     ],
+     1438,
+     -2658
+    ],
+    [
+     [
+      "Norte de Bucovina",
+      "Northern Bukovina"
+     ],
+     [
+      "soviética",
+      "Soviet"
+     ],
+     1275,
+     -2765
+    ],
+    [
+     [
+      "Transilvania",
+      "Transylvania"
+     ],
+     [
+      "de Rumanía",
+      "Romanian"
+     ],
+     1190,
+     -2640
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1265,
+     -2521
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ],
+    [
+     "ru",
+     [
+      "Unión Soviética",
+      "Soviet Union"
+     ]
+    ]
+   ]
+  },
+  "now-1991": {
+   "own": [
+    "ro",
+    "bs",
+    "tra",
+    "nt",
+    "dob"
+   ],
+   "rus": "",
+   "tr": "now",
+   "labels": [
+    [
+     [
+      "Transnistria",
+      "Transnistria"
+     ],
+     [
+      "la de hoy",
+      "today’s"
+     ],
+     1525,
+     -2695
+    ],
+    [
+     [
+      "Besarabia",
+      "Bessarabia"
+     ],
+     [
+      "Moldavia y Ucrania",
+      "Moldova and Ukraine"
+     ],
+     1432,
+     -2651
+    ],
+    [
+     [
+      "Bucovina",
+      "Bukovina"
+     ],
+     [
+      "norte ucraniano, sur rumano",
+      "Ukrainian north, Romanian south"
+     ],
+     1280,
+     -2762
+    ],
+    [
+     [
+      "Rumanía",
+      "Romania"
+     ],
+     null,
+     1240,
+     -2553
+    ]
+   ],
+   "key": [
+    [
+     "line",
+     [
+      "Frontera de Rumanía",
+      "Romania’s border"
+     ]
+    ]
+   ]
+  }
+ },
+ "shapes": {
+  "ro": "M1411-2557l5 7 7 4 15 4 2-1-2-1 1-3 6 1 6-2 10-6 9-1 8 4 5 4 2 4-1 4 0 3-2 12-2 5-2 5-26 6 2-3-1-5-1-4 3-3-6-1-2 1-2 4 1 7-2 5-2 2 0 6-1 2-1 3 4-1-1 5-8 9-3 6 1 21-3 13-1 4-8 0-10-2-9-4-5-6-3-5-7 2-3-3-6-1-7 0-15-9-2-1-12 1-18 4-13 6-14 9-6 7-7 4-9 3-17-1-18-4-18-4-11 3-13-2-21-5-16-1-15 3-3-2 0-3 0-3 3-3 3-2 2-2-4-6-8-4-4-3-1-4-2-2-3-1-2-3-2-4 0-4 3-4 3-1 4 0 2-1-1-2-4-3-7-4-7 2-8 8-5 1-4-5-6-3-8-1-5-3-2-3-4-2-8-3 1-3 3 0 4-1 1-2-3-2-4-1-2-2 1-2 2-1 1-3 1-3 2-1-2-3-1-2-3 0-8-3-4-4-6-2-4-3-3-4-4-3-1-2 0-3-1-4 1-5 0-4-1-3-2 2-3-3-4-7-2-2-5-3-4-3-3-5-3-4 2-2 11-2 6 2 2-1 2-2 2-1 1-4 4-1 10 1 4-3 2-1 1-4 1-3 3-1 0-3 2-9 1-2 2-1 3-2 4-4-1-4 1-3 4-6 4-6 0-3 0-3 3-3 3-4 4-12 2-2 3-3 2-2 0-8 2-2 4-3 3-4 3-5 3-3 3 0 3-2 4-1 3 1 2-1 4-2 9-9 1-2 2-1 7-3 2-4 2-2 3 0 10 7 11-1 2 1 17 4 2-1 7 3 5 0 5-2 5-1 5 1 4 4 9 9 3 3 4 0 5-2 4-6 15-6 11-2 11-3 13-1 4-6 2-3 1-7 7-2 7-2 7-1 3 1 6 3 4 4 2 4 3 4 4 7 4 9 0 4 2 5 3 6 5 6 1 2 3 4 5 10 4 4 3 4 2 5 3 4 6 5 5 5 4 13 2 7 2 4-1 10 1 4-2 8-4 15-1 12 1 6 0 4 1 3 1 5 0 5-3 2 1 4 2 4 3 4z",
+  "mdua": "M1331-2762l1-3 10-7 3 1 5 0 11 0 6-4 3 1 3-2 4-3 2 1 7 1 5 3 4 4 3 2 4 1 2 2 0 3 4 1 7 0 2 2-1 4 3 0 2 1 1 3 5-3 3 0 9 2 4 9 3 4 3 1 3-1 3-2 5 7 1 8 0 3-2 5-1 6-2 4 1 3 1 3 9 5 2 4 4 3 3 0 1 3 0 4-1 5 2 6 0 3 1 3 1 2 6 4 8 4 2 3 1 4 0 7-1 7 11 8-2 2-11 3-6-6-3-1-2 3-2 1-3-1-3-2-2-1-3 1-3 0-2-2-2 5-2 1-1-9-3-1-5 2-4 3-2 2 1 5 0 5 3 8-1 4-2 5-5 5-5 3-1 6-3 5-5 4-3 5 0 3 1 3-1 3-1 2-8 1-3 1-2 2-3-4-2-4-2-3 3-2 1-6-1-5-1-3 0-4-1-6 1-12 4-15 2-8-1-4 1-10-2-4-2-7-4-13-5-5-6-5-3-4-2-5-3-4-4-4-5-10-3-4-1-2-5-6-3-6-2-5 0-4-4-9-4-7-3-4-2-4-4-4-6-3-3-1-5 1zM1911-2676l-2 1-18-1-3 0-11 2-10 11-6 0-9 3-5 4-7 8-6-4-6 0-6 3-8 5-4 1-9-2-10 4-21 17-7 13-3 3-3 3-4 1 8-9 3-3 1-3 0-4-3-5-9 12-5 2-6 4 0 8 1 7 2 7 5 11-3 0-7-4 0-8-6-6-8 0-4 1-4-7-7-3-5 1-5-1-11-7-7-1 0 5-3 4-5 1-4 2-8-5-3-4-13 4-7-1-16 4-8-4-14-9-6-2-4 0-3-3 3-1 4 0 4-2 0-4-7-3-7 0-5-3-3-3 8 0 8 2 13 1 11 2 3-3 7-5 1-2-11 4-12-3-4-3-3-5-2-5 1-5-1-10-4-8-1-4-4-5 4 10 1 6 3 5-1 15-1 6-5 1-6-1-6-1 1-9-3 3-5 8-4 1-9 0-17 5-1 6-3 7-2 5-1 2-7 12-15 17-2 1-9 4-5 3-4 2-7-2-3 3-1 2 0 6 4 5 2 14-1 6-2-4-5-4-8-4-9 1-10 6-6 2-4-1-3 2 2 2-2 1-15-4-7-4-5-7 2-2 3-1 8-1 1-2 1-3-1-3 0-3 3-5 5-4 3-5 1-6 5-3 5-5 2-5 1-4-3-8 0-5-1-5 2-2 4-3 5-2 3 1 0 9 3-1 2-5 2 2 3 0 2-1 3 1 3 2 3 1 2-1 2-3 3 1 4 6 12-2 3-3-11-8 1-7 0-7-1-4-2-3-8-4-6-4-1-2-1-3 0-3-2-4 1-7 0-4-1-3-3 0-4-3-2-4-7-5-3-3-1-3 2-4 1-6 2-5 0-3-1-8-4-6-4 1-3 1-3-1-3-4-4-9-9-2-3 0-4 4-2-4-2-1-2 1 0-5-2-2-7 0-4-1 0-3-2-2-4-1-3-2-4-4-5-3-7-1-2-1-4 3-3 2-3-1-6 4-11 0-5 0-3-1-10 7-1 3-9 2-7 2-1 7-2 3-4 6-13 1-11 3-11 2-15 6-4 6-5 2-4 0-3-3-9-9-4-4-5-1-5 1-5 2-5 0-6-3-3 1-15-4-4-1-11 1-10-7-3 0-2 2-2 4-7 3-2 1-2-4 1-2-1-2-3-3-4-1-6-2-3-5-5-3-3-1-2-2-1-3-1-3-1-4-6 1 0-13 8-9 2-4 2-10 3-4 2-4 2-4 1-3 8 3 5 1 2-1 1-2-1-2-4-4-3-2 1-6 1-4-1-4-3-10-1-5 3-5 10-12 3-5 4-6 11-13 7-8 5-4 7-8 4-4 13-2 1-4 3-4 1-2 1-7-3-8-2-3-1-2 1-2 3-1 2-2-6-7-2-4-4-11-7-11-3-4 0-3 1-4-1-4-3-5 0-8 2-1 3-1 5 0 3 1 5 3 8-6 8-9 2-5 2-3 7-1 6 0 3 0 9-1 6-1 4-2 10 0 16 1 10 0 7 1 17 4 7 1 3 3 5 1 11 2 9 2 6-1 3 1 7 11 3 1 6 0 7 0 4 2 0 7 3 0 2-3 2-4 2-1 8 2 3 0 3-3 2-1 6 2 6 2 6 0 3 2 2 7 3 1 5-6 2-2 4-2 3-1 2-2 2-2 4 1 2 3 3 6 3 7 2 2 6-2 5-2 7 0 10-2 8-2 5 1 3 2 4 4 2 6 5 4 5 1 2-4 3-3-1-4-1-6-2-4-1-6 2-7 3-7 1-3 5-7 4-5 7-7 5-3 4 2 3 1 6-5 12 0 9 0 6 3 5 2 3 0 4 0 5-3 3-3 4-12 2-2 2-1 3 0 7 2 8 2 5 0 12-7 7-1 9 1 8 1 6-1 4 2 5 5 5 8 5 14 14 16 0 4-1 2-7 2-6 1 1 5 3 5 0 5 0 5 1 5 3 2-3 5 1 3 13 0 6 3 5 2 2 1 5-2 7-1 3 0 2 2 1 4 2 5 2 2 3-1 3 1-1 4 1 3 1 4 2 8 2 2 1 4 0 3-1 3-1 3 1 5 3 7 3 1 3 6 4 2 6-5 5-3 5 2 6 1 3 3 3 4 3 3 3-2 7 2 3 3 3 2 4-3 3-3 11-4 8-1 2-1 4-2 4-2 4 0 4 6 4 4 1 6 5 8 13 11 4 4 4-1 2-2 1-5 1-2 3 0 10 6 5 1 4 0 7 6 7 4 5 1 5-2 3-1 2 2 1 4 3 3 3 0 5 1 8 6 8 6 5 0 4-2 4 0 2 1 1 3-2 4 0 5 3 4 0 5-1 4-1 4-5 6-5 5-6 2-4 2 1 4 3 3 5 3 6 2 1 2-5 2-5-1-2 2-3 3-1 6-2 6 6 1 4 2 1 5 1 5 0 4-2 2 1 3 3 1 2 1-4 7-3 10-2 6 0 5-2 4-4 0-13 0-12 0-5-1-8 0-4 1-5 9-4 4-6 3-8 1-4 4-1 6 0 5-1 3-1 2-1 3 2 1 2 1-1 3-2 1-1 3 0 3 1 3z",
+  "md": "M1331-2762l1-3 10-7 3 1 5 0 11 0 6-4 3 1 3-2 4-3 2 1 7 1 5 3 4 4 3 2 4 1 2 2 0 3 4 1 7 0 2 2-1 4 3 0 2 1 1 3 5-3 3 0 9 2 4 9 3 4 3 1 3-1 3-2 5 7 1 8 0 3-2 5-1 6-2 4 1 3 1 3 9 5 2 4 4 3 3 0 1 3 0 4-1 5 2 6 0 3 1 3 1 2 6 4 8 4 2 3 1 4 0 7-1 7 11 8-2 2-11 3-6-6-3-1-2 3-2 1-3-1-3-2-2-1-3 1-3 0-2-2-2 5-2 1-1-9-3-1-5 2-4 3-2 2 1 5 0 5 3 8-1 4-2 5-5 5-5 3-1 6-3 5-5 4-3 5 0 3 1 3-1 3-1 2-8 1-3 1-2 2-3-4-2-4-2-3 3-2 1-6-1-5-1-3 0-4-1-6 1-12 4-15 2-8-1-4 1-10-2-4-2-7-4-13-5-5-6-5-3-4-2-5-3-4-4-4-5-10-3-4-1-2-5-6-3-6-2-5 0-4-4-9-4-7-3-4-2-4-4-4-6-3-3-1-5 1z",
+  "bes": "M1325.0 -2780.5L1365.0 -2776.7L1390.0 -2774.5L1415.0 -2754.2L1450.0 -2725.8L1458.5 -2688.0L1480.0 -2656.5L1505.0 -2625.2L1525.0 -2599.9L1525.0 -2539.1L1290.0 -2524.9L1290.0 -2742.9L1310.0 -2757.9L1315.0 -2782.0Z",
+  "sbes": "M1400.0 -2607.1L1430.0 -2596.3L1445.0 -2589.1L1475.0 -2585.5L1510.0 -2585.5L1530.0 -2581.9L1525.0 -2532.0L1375.0 -2532.0Z",
+  "tr": "M1325.0 -2780.5L1365.0 -2776.7L1390.0 -2774.5L1415.0 -2754.2L1450.0 -2725.8L1458.5 -2688.0L1480.0 -2656.5L1505.0 -2625.2L1525.0 -2599.9L1537.5 -2610.7L1575.0 -2628.8L1598.5 -2665.3L1566.5 -2710.2L1542.5 -2746.7L1493.0 -2768.4L1462.0 -2794.1L1425.0 -2814.6L1400.0 -2818.4L1370.0 -2799.4Z",
+  "bn": "M1230.0 -2720.6L1255.0 -2769.2L1292.5 -2791.8L1325.0 -2782.0L1337.5 -2761.7L1325.0 -2735.5L1250 -2713.2Z",
+  "bs": "M1230.0 -2765.4L1310.0 -2765.4L1322.5 -2739.2L1315.0 -2713.2L1290.0 -2702.1L1255.0 -2698.4L1240.0 -2720.6Z",
+  "tra": "M1120.0 -2496.8L1127.5 -2532.0L1145.0 -2549.8L1180.0 -2556.9L1225.0 -2566.2L1260.0 -2559.0L1277.5 -2554.8L1297.5 -2560.5L1307.5 -2581.9L1322.5 -2596.3L1310.0 -2621.6L1300.0 -2647.0L1290.0 -2665.3L1280.0 -2676.3L1260.0 -2698.4L1240.0 -2720.6L1240.0 -2765.4L1000 -2780.5L1000 -2496.8Z",
+  "nt": "M1050 -2666.7L1130.0 -2657.9L1170.0 -2641.2L1195.0 -2639.7L1225.0 -2617.9L1245.0 -2610.7L1280.0 -2585.5L1305.0 -2578.3L1322.5 -2596.3L1310.0 -2621.6L1300.0 -2647.0L1290.0 -2665.3L1280.0 -2676.3L1260.0 -2698.4L1240.0 -2720.6L1240.0 -2765.4L1050 -2780.5Z",
+  "dob": "M1345.0 -2406.5L1365.0 -2463.2L1400.0 -2479.2L1405.0 -2517.9L1397.5 -2539.1L1410.0 -2557.6L1450 -2560.5L1500 -2553.3L1500 -2406.5Z"
+ }
+}

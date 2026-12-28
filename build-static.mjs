@@ -3,6 +3,9 @@
 //   node build-static.mjs --full   private copy with every field and the editor
 import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync} from 'node:fs'
 
+// The atlas is data/family.json plus data/world.json, what was happening around each family
+export const load=()=>({...JSON.parse(readFileSync('data/family.json','utf8')),world:JSON.parse(readFileSync('data/world.json','utf8'))})
+
 export function prepare(data,full){
  const {living=[],publicFigures=[],...rest}=structuredClone(data)
  if(full)return {...rest,living,publicFigures,readOnly:false}
@@ -16,6 +19,8 @@ export function prepare(data,full){
  rest.journeys=rest.journeys.filter(j=>!alive.has(j.person))
  rest.life=(rest.life||[]).map(e=>({...e,people:e.people.filter(i=>!alive.has(i))})).filter(e=>e.people.length)
  rest.docs=(rest.docs||[]).map(x=>({...x,people:x.people.filter(i=>!alive.has(i))})).filter(x=>x.people.length)
+ // The historical dates keep pointing only at papers and people this copy shows
+ if(rest.world){const kept=new Set(rest.docs.map(d=>d.id));for(const c of Object.values(rest.world.contexts)){c.docs=c.docs.filter(d=>kept.has(d));c.people=c.people.filter(i=>!alive.has(i))}}
  return {...rest,readOnly:true}
 }
 
@@ -28,6 +33,10 @@ export function check(data){
  }
  for(const e of data.life||[])ok(e.people.length&&e.people.every(i=>i<n)&&/^\d{4}(-\d\d){0,2}$/.test(e.date),'Bad life event: '+e.text)
  for(const x of data.docs||[])ok(x.people.length&&x.people.every(i=>i<n)&&x.images.every(f=>existsSync('site/docs/'+f[0]))&&(x.kind==='photo'&&!x.url||/^https:/.test(x.url)),'Bad document: '+x.id)
+ if(data.world){const {facts,contexts,sets,maps}=data.world,docs=new Set(data.docs.map(d=>d.id)),stories=new Set(data.sets.map(s=>s.id))
+  for(const f of facts)ok(contexts[f.c]&&f.t.length===2&&f.e.every(e=>e.t.length===2)&&[f.map,f.before].every(k=>!k||maps[k])&&f.o>=f.y&&f.o<f.y+1,'Bad historical date: '+f.t[0])
+  for(const [k,c] of Object.entries(contexts))ok(c.lines.every(l=>data.lines[l])&&c.docs.every(d=>docs.has(d))&&c.people.every(i=>i<n)&&c.sources.every(s=>!s[1]||/^https:/.test(s[1]))&&facts.some(f=>f.c===k),'Bad historical context: '+k)
+  for(const [k,cs] of Object.entries(sets))ok(stories.has(k)&&cs.every(c=>contexts[c]),'Bad story context: '+k)}
  ok((data.order||[]).every(i=>i<n)&&new Set(data.order).size===(data.order||[]).length,'Bad tree order')
  const listed=data.lines.flatMap(l=>l.people)
  ok(new Set(listed).size===listed.length&&listed.every(i=>i<n),'A person is in two family lines')
@@ -35,7 +44,7 @@ export function check(data){
 
 if(import.meta.main??process.argv[1]?.endsWith('build-static.mjs')){
  const full=process.argv.includes('--full'),out=full?'dist/private':'dist/public'
- const data=JSON.parse(readFileSync('data/family.json','utf8'))
+ const data=load()
  check(data)
  const page=readFileSync('index.html','utf8')
  const validation=page.split('// Begin shared validation')[1].split('// End shared validation')[0]

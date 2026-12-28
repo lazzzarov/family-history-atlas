@@ -17885,6 +17885,86 @@
    ],
    "credit": "Archivo Real y General de Navarra",
    "set": "larrain"
+  },
+  {
+   "id": "ramhg-1935",
+   "kind": "web",
+   "year": 1935,
+   "people": [
+    393
+   ],
+   "url": "https://ramhg.es/wp-content/uploads/2024/09/movimiento-nobiliario-1935.pdf",
+   "title": [
+    "El movimiento nobiliario de 1935",
+    "Noble titles in 1935"
+   ],
+   "text": [
+    "Estudio de la Real Academia Matritense de Heráldica. Es la fuente que usamos para Ernesto Rosado Blanco.",
+    "A study by the Real Academia Matritense de Heráldica. It is our source for Ernesto Rosado Blanco."
+   ],
+   "images": [],
+   "credit": "",
+   "set": "rosado"
+  },
+  {
+   "id": "boda-mayoralgo-1870",
+   "kind": "web",
+   "year": 1870,
+   "people": [
+    29
+   ],
+   "url": "https://gw.geneanet.org/lmvillena",
+   "title": [
+    "Boda de Joaquín de Mayoralgo y Luisa Torres-Cabrera, 1870",
+    "Wedding of Joaquín de Mayoralgo and Luisa Torres-Cabrera, 1870"
+   ],
+   "text": [
+    "Árbol en Geneanet. Sitúa la boda en Villanueva de la Serena el 30 de abril de 1870.",
+    "A tree on Geneanet. It places the wedding in Villanueva de la Serena on 30 April 1870."
+   ],
+   "images": [],
+   "credit": "",
+   "set": "condes"
+  },
+  {
+   "id": "boe-1950-rosado",
+   "kind": "web",
+   "year": 1950,
+   "people": [
+    24
+   ],
+   "url": "https://www.boe.es/datos/pdfs/BOE//1950/145/A02274-02274.pdf",
+   "title": [
+    "José Rosado Mayoralgo, decano de los procuradores, 1950",
+    "José Rosado Mayoralgo, dean of the court agents, 1950"
+   ],
+   "text": [
+    "Boletín oficial. Es la fuente de su cargo en Cáceres.",
+    "Official gazette. It is the source for his post in Cáceres."
+   ],
+   "images": [],
+   "credit": "",
+   "set": "rosado"
+  },
+  {
+   "id": "arroyos-1978",
+   "kind": "web",
+   "year": 1978,
+   "people": [
+    9
+   ],
+   "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-653940.html",
+   "title": [
+    "Alberto se instala en Los Arroyos, cerca de Madrid, 1978",
+    "Alberto moves to Los Arroyos, near Madrid, 1978"
+   ],
+   "text": [
+    "Ficha de la Biblioteca Nacional Digital de Chile.",
+    "Entry in the Biblioteca Nacional Digital de Chile."
+   ],
+   "images": [],
+   "credit": "",
+   "set": "poeta"
   }
  ],
  "life": [
@@ -18689,6 +18769,18 @@
    "text": [
     "Papeles sin probar o descartados, guardados para no repetir la búsqueda.",
     "Unproven or discarded papers, kept so the search is not repeated."
+   ]
+  },
+  {
+   "id": "pedir",
+   "line": -1,
+   "title": [
+    "Dónde pedir más papeles",
+    "Where to ask for more papers"
+   ],
+   "text": [
+    "Registros y archivos a los que se puede escribir.",
+    "Registries and archives we can write to."
    ]
   }
  ],

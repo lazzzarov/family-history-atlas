@@ -3,7 +3,7 @@ import functools,http.server,json,os,re,subprocess,tempfile,threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent.parent
-data=json.loads((root/'data/family.json').read_text());members=data['tree']['members']
+world=json.loads((root/'data/world.json').read_text());data=json.loads((root/'data/family.json').read_text());members=data['tree']['members']
 words={'master':'uno-1!','lazarov-lessner':'dos-2!','docio-rosado':'tres-3!','docio-rosado-mestre':'cuatro-4!','pacheco':'cinco-5!'}
 tmp=tempfile.TemporaryDirectory();out=tmp.name+'/site'
 who=json.loads(subprocess.run(['node','--input-type=module','-e',f"""
@@ -39,16 +39,25 @@ with sync_playwright() as p:
    edge=[members[i] for i in who[role]['all'] if i not in who[role]['core']]
    assert all(not page.evaluate("n=>current.members.find(m=>m.name===n).notes",m['name']) for m in edge if m['name'] not in('Valerio Lazarov Lessner',)),role
   for tab in range(1,5):page.click(f'nav button:nth-child({tab})');page.wait_for_timeout(120)
-  page.click('#modes [data-mode=bubbles]');page.click('#modes button:nth-child(2)');page.click('#sort [data-mode=wall]')
+  page.click('#modes [data-mode=bubbles]');page.click('#modes button:nth-child(2)');page.wait_for_selector('#shelf .chap')
+  # Every document this copy holds is in both orders of the list
+  every=page.evaluate('atlasDocs.all.map(d=>d.id).sort()')
+  for order in('age','set'):page.click(f'#sort [data-by={order}]');assert page.evaluate("[...document.querySelectorAll('#shelf .paper')].map(e=>e.dataset.doc).sort()")==every,(role,order)
   lines={'master':range(6),'lazarov-lessner':[0,1],'docio-rosado':[3,5],'docio-rosado-mestre':[3,4,5],'pacheco':[2]}[role]
   assert page.evaluate('bundle.sets.map(s=>s.title[0])')==[s['title'][0] for s in data['sets'] if s['line']<0 or s['line'] in lines],role
   text=page.content();assert role=='master' or not [s['title'][0] for s in data['sets'] if s['line']>=0 and s['line'] not in lines and s['title'][0] in text],role
+  # Historical dates, texts and borders of the other families stay out
+  mine=lambda ls:not ls or any(l in lines for l in ls)
+  assert page.evaluate('bundle.world.facts.map(f=>f.t[0])')==[f['t'][0] for f in world['facts'] if mine(world['contexts'][f['c']]['lines'])],role
+  parts=[(x['t'][0],mine(x.get('lines')) and mine(world['contexts'][k]['lines'])) for k,c in world['contexts'].items() for x in c['family']]+[(x['t'][0],mine(x.get('lines')) and mine(world['contexts'][f['c']]['lines'])) for f in world['facts'] for x in f['e']]
+  kept=page.evaluate('JSON.stringify(bundle.world)');assert all((x in kept)==ok for x,ok in parts),role
+  assert (page.evaluate('Object.keys(bundle.world.shapes).length')>0)==(0 in lines),role
   # The map shows only this copy's people and places
   page.click('nav button:nth-child(2)');page.wait_for_selector('#atlas .pin');assert page.locator('.am .top .chip').count()==len(lines)+1
   page.click('nav button:nth-child(1)')
   for h in('tree','fan'):page.click(f'[data-mode={h}]');page.wait_for_timeout(120)
   # A document opens and its picture is decrypted
-  page.click('nav button:nth-child(4)');page.click('#sort [data-mode=index]');page.locator('.chap>summary').first.click();page.locator('.paper:has(img)').first.click()
+  page.click('nav button:nth-child(4)');page.locator('.chap>summary').first.click();page.locator('.paper:has(img)').first.click()
   page.wait_for_function("(()=>{const i=document.querySelector('#viewer img');return i&&i.src.startsWith('blob:')&&i.naturalWidth>100})()")
   page.keyboard.press('Escape')
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),role
