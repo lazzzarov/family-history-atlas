@@ -487,7 +487,11 @@ function arrange(ids,r){
   if(near!=null){seen.add(i);line.splice(near+1,0,i)}else{put([i]);put(others(i));put(sibs(i))}
   up(i)
  }
- const rows=untangle(levels.map(g=>row.get(g)),r),x=new Map()
+ // The saved order (tools/order.mjs) has the fewest crossed lines; without it, work one out here.
+ const saved=new Map((bundle?.order||[]).map((i,k)=>[i,k])),x=new Map(),drawn=levels.map(g=>row.get(g))
+ const kept=ids.every(i=>saved.has(i))&&drawn.map(v=>[...v].sort((a,b)=>saved.get(a)-saved.get(b))),knots=v=>tangle(v,r).reduce((a,b)=>a+b,0)
+ let rows=kept
+ if(!kept||ids.length<people.length){const own=untangle(drawn,r);if(!kept||knots(own)<knots(kept))rows=own}
  // Relatives sit close together; strangers, and above all different family lines, get more air.
  const air=(a,b)=>r.partners.get(a).includes(b)||r.siblings.get(a).includes(b)?0:lineOf(a)===lineOf(b)?40:240
  const offset=new Map(rows.map(v=>{let at=0;return [v,v.map((i,k)=>k?at+=SLOT+air(v[k-1],i):0)]}))
@@ -508,6 +512,8 @@ function arrange(ids,r){
  }
  for(let n=0;n<80;n++)for(const v of n%2?rows:[...rows].reverse()){
   const want=v.map(i=>wish(v,i)),o=offset.get(v),blocks=[]
+  // Whoever married in stands right beside their partner
+  v.forEach((i,k)=>{if(r.parents.get(i).length)return;const near=[k-1,k+1].filter(j=>r.partners.get(i).includes(v[j]));const j=near.find(j=>r.parents.get(v[j]).length);if(j!=null&&want[j]!=null)want[k]=want[j]+o[k]-o[j]})
   v.forEach((i,k)=>{
    let t=want[k],weight=1
    if(t==null){

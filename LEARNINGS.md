@@ -157,3 +157,4 @@ This repository is public. Living relatives are included and worth searching for
 - Keep one readable crop per document. Do not add full pages plus enlargements of the same lines, menus, or long name lists.
 - The site is published encrypted (build-locked.mjs). Tests still run on dist/public, the unlocked local copy; tests/locked.py checks the locked one. A new way of showing a picture must go through `asset()` in site/views.js.
 - d3.min.js 7.9.0 and motion.min.js 12.23.12 in site/vendor were compared with the official npm packages on 26 Dec 2026: identical.
+- The left-to-right order of the tree is saved as `order` in `data/family.json`. After adding people, run `node tools/order.mjs 50`; until then the page works out an order by itself, with more crossed lines.
