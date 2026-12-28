@@ -39,7 +39,7 @@ const zoomer=d3.zoom().scaleExtent([.015,14]).on('zoom',e=>{const t=e.transform,
  clearTimeout(settle);settle=setTimeout(()=>{settle=0;painted=scale;el.classList.remove('moving');if(mode==='fan'||mode==='bubbles')sharpen()},160)
  el.style.transform='translate('+t.x+'px,'+t.y+'px) scale('+t.k+')'
  follow(t)
- if(mode==='tree'){world.classList.toggle('tiny',t.k<.27);const every=Math.ceil(26/((ROWH)*t.k));ageTags.forEach((s,j)=>{const y=t.y+rowsAt[j][0]*t.k-11,on=(rowsAt.length-1-j)%every===0&&y>-30&&y<innerHeight;s.style.visibility=on?'':'hidden';if(on)s.style.transform='translateY('+y.toFixed(1)+'px)'})}})
+ if(mode==='tree'){world.classList.toggle('tiny',t.k<.27);if(t.k<.27)world.style.setProperty('--far',(1/t.k).toFixed(2));const every=Math.ceil(26/((ROWH)*t.k));ageTags.forEach((s,j)=>{const y=t.y+rowsAt[j][0]*t.k-11,on=(rowsAt.length-1-j)%every===0&&y>-30&&y<innerHeight;s.style.visibility=on?'':'hidden';if(on)s.style.transform='translateY('+y.toFixed(1)+'px)'})}})
 stage.call(zoomer).on('dblclick.zoom',null)
 zoomer.filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button)
 // Names appear only once they are large enough to read
@@ -108,7 +108,7 @@ function drawFan(){
 // Classic tree: index.html decides who is shown and where; this draws and animates it.
 const cards=new Map(),caps=new Map(),folds=new Map(),wires=new Map(),stacks=new Map()
 // Five or more brothers and sisters away from the direct line become one card, with their partners and descendants.
-const MANY=5,firm=k=>treeState.wide===true||treeState.wide instanceof Set&&treeState.wide.has(k)
+const everyone=()=>treeState.open.size===N&&treeState.wide===true,MANY=5,firm=k=>treeState.wide===true||treeState.wide instanceof Set&&treeState.wide.has(k)
 function fold(ids){
  const here=new Set(ids),r=relations(ids,links.filter(e=>here.has(e[0])&&here.has(e[1]))),keep=reach([0,focusId],i=>r.parents.get(i)||[]),gone=new Set(),groups=[],byPair=new Map();stacks.clear()
  for(const i of ids){const ps=r.parents.get(i);if(ps.length){const k=[...ps].sort((a,b)=>a-b).join();byPair.set(k,[...byPair.get(k)||[],i])}}
@@ -136,8 +136,8 @@ function drawTree(anchor){
  for(const [i,[a,b]] of pos){
   const el=keep(cards,i,()=>{const b=document.createElement('button');b.dataset.id=b.dataset.i=i;world.append(b);return b})
   el.className='node '+who(i).status+(i===focusId?' active':'');el.style.cssText='left:'+(a-NODE_W/2)+'px;top:'+(b-NODE_H/2)+'px;--c:'+col(i)
-  const g=stacks.get(i);if(g){el.classList.add('stack');el.dataset.fold=g.k;el.title=L('Ver a los ','Show all ')+g.n;el.innerHTML='<i>'+g.n+'</i><span>'+esc(g.title)+'<small>'+(g.all.length>g.n?g.all.length+L(' personas',' people'):L('Pulsa para verlos','Press to see them'))+'</small></span>'}
-  else{delete el.dataset.fold;el.removeAttribute('title');el.innerHTML=badge(i)+'<span>'+name(i)+'<small>'+dates(i)+'</small></span>'}
+  const g=stacks.get(i);if(g){el.classList.add('stack');el.dataset.fold=g.k;el.title=L('Ver a los ','Show all ')+g.n;el.dataset.count='+'+g.all.length;el.innerHTML='<b>+'+g.all.length+'</b><strong>'+esc(g.title)+'</strong><small>'+(g.all.length>g.n?g.n+L(' hermanos y sus familias',' siblings and their families'):L('Pulsa para verlos','Press to see them'))+'</small>'}
+  else{delete el.dataset.fold;delete el.dataset.count;el.removeAttribute('title');el.innerHTML=badge(i)+'<span>'+name(i)+'<small>'+dates(i)+'</small></span>'}
   const was=old.get(i);if(was&&!still&&pos.size<90&&(was[0]!==a-NODE_W/2||was[1]!==b-NODE_H/2))move(el,{x:[was[0]-a+NODE_W/2-(anchor?.dx||0),0],y:[was[1]-b+NODE_H/2-(anchor?.dy||0),0]},{duration:.55,ease:[.2,.8,.2,1]}).then(()=>el.style.opacity='')
  }
  for(const [i,on] of v.toggles)if(pos.has(i)&&!stacks.has(i)){const [a,b]=pos.get(i),el=keep(caps,i,()=>{const b=document.createElement('button');b.dataset.up=i;world.append(b);return b})
@@ -417,14 +417,14 @@ function stories(){
  return out.sort((a,b)=>a.date.localeCompare(b.date))}
 const TIMES=()=>[['years',L('Toda la familia','Whole family')],['walk',L('Camino','Path')],['lives',L('Vidas','Lives')]]
 document.querySelector('main').addEventListener('click',e=>{const t=e.target.closest('[data-tell]')?.dataset.tell;if(!t||t==='lives')return;telling=true;mode=last.Timeline=t;drawn='';render()})
-const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),index:()=>'',years:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Pulsa en cualquier punto para acercarte. Los puntos marcan enlaces sin confirmar.','Press anywhere to come closer. Dotted lines are unproven links.'),walk:()=>''}
+const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),index:()=>'',years:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Pulsa para acercarte. Cada burbuja «+» guarda a varias personas.','Press to come closer. Each “+” bubble holds several people.'),walk:()=>''}
 function chrome(){
  const listed=mode==='index',pick=tab==='Timeline'?TIMES():docModes.includes(mode)?[['bubbles',L('Por persona','By person')],['index',L('Historias','Stories')]]:[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')]]
  $('modes').innerHTML=pick.map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
  const filter=listed||mode==='years',line=filter?fam:mode==='walk'?lineOf(route.at(-1)):mode==='tree'||mode==='bubbles'?hotLine:-2
- $('legend').innerHTML=(filter?'<button data-line="-1" aria-pressed="'+(fam<0)+'">'+L('Todas','All')+'</button>':'')+lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')+(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1)+'">'+L('Toda la familia','Whole family')+'</button>':'')
+ $('legend').innerHTML=(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1&&everyone())+'">'+L('Toda la familia','Whole family')+'</button>':'')+(filter?'<button data-line="-1" aria-pressed="'+(fam<0)+'">'+L('Todas','All')+'</button>':'')+lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')
  {const g=$('legend'),b=g.querySelector('[aria-pressed=true]');if(b)g.scrollLeft=b.offsetLeft-(g.clientWidth-b.offsetWidth)/2}
- $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):mode==='years'?L('Persona o momento','Person or moment'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N||treeState.wide!==true?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
+ $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):mode==='years'?L('Persona o momento','Person or moment'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=!everyone()?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Encajar','Fit');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
  $('hint').textContent=HINT[mode]();const w=timeModes.includes(mode)||mode==='index';$('walk').hidden=!timeModes.includes(mode);$('shelf').hidden=mode!=='index';$('web').style.display=mode==='bubbles'?'':'none';$('canvas').hidden=$('zoomer').hidden=w
  document.querySelector('#fan').style.display=mode==='fan'?'':'none';world.hidden=mode!=='tree';$('ages').hidden=mode!=='tree'
  $('intro').hidden=mode!=='fan'}
@@ -466,6 +466,8 @@ $('legend').onclick=e=>{const b=e.target.closest('[data-line]');if(!b)return;con
  if(mode==='years'||mode==='index'){fam=n===fam?-1:n;return render()}
  if(mode==='walk'){const end=mine.sort((a,b)=>far[b]-far[a])[0];route=through(end);return render()}
  const zoomIn=()=>{const pts=(n<0?[]:mine).map(i=>spots.get(i)).filter(Boolean);if(!pts.length)return;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);show([Math.min(...xs)-110,Math.min(...ys)-110,Math.max(...xs)+110,Math.max(...ys)+110],1300)}
+ // Whole family means everybody: every generation and every folded group
+ if(mode==='tree'&&n<0){shut();hotLine=-1;treeState.line=-1;treeState.open=new Set(people.keys());treeState.wide=true;drawn='';render();own();return show(box,900,1.05)}
  shut();wilt();if(mode==='tree'||mode==='bubbles'){hotLine=n===hotLine?-1:n;own();chrome();return hotLine<0?show(box,1100,1.05):zoomIn()}
  if(root){root=0;render();setTimeout(zoomIn,1700)}else zoomIn()}
 const touch=matchMedia('(pointer:coarse)').matches,press=e=>{const sort=e.target.closest('[data-kind]'),past=e.target.closest('[data-fact]')
@@ -481,7 +483,7 @@ const touch=matchMedia('(pointer:coarse)').matches,press=e=>{const sort=e.target
  const f=e.target.closest('[data-fold],[data-shut]');if(f)return spread(f)
  if(u)return toggleParents(+u.dataset.up);if(t)open(+t.dataset.i,small());else shut()}
 $('canvas').addEventListener('click',e=>{$('tip').classList.remove('on');press(e)});$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:mode==='bubbles'?bloomed<0:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
- const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=mode==='tree'&&stacks.has(i)?stacks.get(i).title+' · '+stacks.get(i).n:plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
+ const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=mode==='tree'&&stacks.has(i)?stacks.get(i).title+' · '+stacks.get(i).all.length+L(' personas. Pulsa para verlas',' people. Press to see them'):plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
 $('canvas').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));$('shelf').onclick=press;for(const id of ['fan','web'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
 $('walk').onclick=e=>{if(e.target.closest('[data-flip]')){oldFirst=!oldFirst;return render()}const t=e.target.closest('[data-turn]');if(!t)return press(e);const k=+t.dataset.k;route=[...route.slice(0,k),...best(+t.dataset.turn)];drawn=mode+lang+root+route;chrome();drawWalk(k)}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shut')return shut();if(b.id==='tell'){$('sheet').classList.remove('peek');return go(chosen)}if(b.dataset.doc)return look(DOCS.find(d=>d.id===b.dataset.doc),docsOf[chosen],b.getBoundingClientRect());if(b.dataset.part){part=b.dataset.part;return panel(chosen)}if(b.dataset.i)return open(+b.dataset.i,true)
@@ -494,7 +496,7 @@ $('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.
 $('hits').onclick=e=>{const j=e.target.closest('[data-step]');if(j){$('who').value='';$('hits').innerHTML='';return document.querySelectorAll('.step')[+j.dataset.step].scrollIntoView({block:'center',behavior:'instant'})}const o=e.target.closest('[data-doc]');if(o){const d=DOCS.find(d=>d.id===o.dataset.doc);$('who').value='';$('hits').innerHTML='';return look(d,[d])}const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='bubbles'&&docsOf[i].length)return bloom(i);if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
 $('replay').onclick=play;$('skip').onclick=()=>film?.()
 for(const k of ['pointerdown','wheel'])$('canvas').addEventListener(k,()=>film?.(),{capture:true,passive:true})
-$('unfold').onclick=()=>{shut();hotLine=-1;const all=treeState.open.size===N&&treeState.wide===true;if(all&&treeState.line===-1){treeState.wide=new Set();render()}else setAllOpen(!all)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();shut();hotLine=-1;own();chrome();show(box,900,1.1)}
+$('unfold').onclick=()=>{shut();hotLine=-1;const all=everyone();if(all){treeState.wide=new Set();render()}else setAllOpen(!all)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();shut();hotLine=-1;own();chrome();show(box,900,1.1)}
 addEventListener('keydown',e=>{if(looking){if(e.key==='Escape')return unlook();const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&around.length>1)look(around[(around.indexOf(looking)+k+around.length)%around.length]);return}
  if(e.key==='Escape'){film?.();if(bloomed>=0&&chosen<0){wilt();show(box,900,1.1)}shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if((tab==='Tree'||mode==='bubbles'&&bloomed<0)&&chosen<0&&!film)show(box,0,1.1)},200)})
 addEventListener('hashchange',()=>{const m=START[location.hash];if(m){tab=tabOf(m);telling=true;if(m===mode)render();else change(m)}})

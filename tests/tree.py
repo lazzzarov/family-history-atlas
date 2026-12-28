@@ -105,6 +105,11 @@ return out}''')
  assert page.locator('.node').count()>before and page.locator('.fold').count()==1
  page.evaluate("document.querySelector('.fold').click()")
  assert page.locator('.node').count()==before and page.locator('.fold').count()==0
+ # Each bubble says how many people it holds, and "whole family" brings all of them out.
+ held=page.evaluate("[...document.querySelectorAll('.stack')].reduce((n,e)=>n+ +e.dataset.count-1,0)")
+ assert before+held==page.evaluate('people.length')
+ page.click('#legend [data-line="-1"]')
+ assert page.locator('.node').count()==page.evaluate('people.length') and page.locator('.stack').count()==0
  # Family lines never share the same stretch of a row.
  mixed=page.evaluate('''()=>{const {land}=territories(people.map((_,i)=>i),relations(people.map((_,i)=>i),links)),rows=new Map(),out=[]
 for(const e of [...document.querySelectorAll('.node')].sort((a,b)=>a.offsetLeft-b.offsetLeft)){const y=e.offsetTop,v=rows.get(y)||[];rows.set(y,v);const n=land.get(+e.dataset.id);if(v.at(-1)!==n)v.push(n)}
