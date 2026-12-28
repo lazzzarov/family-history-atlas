@@ -1,6 +1,6 @@
 # What we have learned
 
-Updated 28 December 2026. The site has 557 people: 133 are backed by a source that states the fact, 91 come from the family, 304 are probable and 29 are only possible.
+Updated 28 December 2026. The site has 866 people: 437 are backed by a source that states the fact, 91 come from the family, 304 are probable and 34 are only possible.
 
 This repository is public. Living relatives are included and worth searching for: record their names and relationships, never addresses, contact details or exact birth dates.
 
@@ -13,7 +13,7 @@ This repository is public. Living relatives are included and worth searching for
 | Baeza · Pacheco | Johanes de Larraín, about 1480 | Printed genealogies, so probable. The poet's own parents are not directly proven. |
 | Docio | Joaquín de Ocio and Gerónima Garrido, married before 1760 | Parish index only; the images are locked. |
 | Díez Mestre | Demetrio Mestre Fernández, born 1894 | Family memory, with public records of his career. |
-| Rosado · Mayoralgo | Royal lines to the 12th century | Strong for the recent Rosado and Mayoralgo generations. Older links are mostly probable. |
+| Rosado · Mayoralgo | Royal lines to about the year 500 | Strong for the recent Rosado and Mayoralgo generations. Older links are mostly probable. |
 
 ## Lazarov
 
@@ -62,6 +62,8 @@ This repository is public. Living relatives are included and worth searching for
 - Not found: the first name of Demetrio's wife (surname Carretero), and the origin of José María Díez Posadas.
 
 ## Rosado · Mayoralgo
+
+- Ancestors of Henry II of England follow the Henry Project (fasg.org); those of Eleanor follow Wikipedia and Wikidata. Added only people with a date or a dated relative. Stopped at Ealhmund of Kent (784), Arnulf of Metz (about 613) and Fergus of Dál Riata (about 500): beyond them the pedigrees are legend. Rollo's parents are left out because only the sagas name them. `crown` in family.json lists the couple whose ancestors stay folded.
 
 - *La Casa de Ovando* (1991) takes Joaquín de Ovando back to a Fernán Blázquez named in a 1443 partition. The link to the older Blázquez is the author's opinion, not proof (p. 30).
 

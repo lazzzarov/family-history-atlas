@@ -11,7 +11,7 @@ with sync_playwright() as p:
   page.goto(url+'#documentos')
   # Everyone with a document has a bubble; bubbles never overlap; more documents means a bigger bubble.
   assert page.evaluate("""()=>{const b=[...document.querySelectorAll('.bub')].map(e=>{const m=e.transform.baseVal[0].matrix;return {i:+e.dataset.i,x:m.e,y:m.f,r:+e.querySelector('circle').getAttribute('r')}})
-   return b.length===atlasDocs.of.filter(d=>d.length).length&&b.every((a,k)=>b.slice(k+1).every(c=>Math.hypot(a.x-c.x,a.y-c.y)>=a.r+c.r-1&&(atlasDocs.of[a.i].length<=atlasDocs.of[c.i].length||a.r>c.r)))}"""),('bubbles',width)
+   const royal=reach(bundle.crown.flatMap(i=>links.filter(e=>kind(e)==='parent'&&e[0]===i).map(e=>e[1])),i=>links.filter(e=>kind(e)==='parent'&&e[0]===i).map(e=>e[1]));return b.length===atlasDocs.of.filter((d,i)=>d.length&&!royal.has(i)).length&&b.every((a,k)=>b.slice(k+1).every(c=>Math.hypot(a.x-c.x,a.y-c.y)>=a.r+c.r-1&&(atlasDocs.of[a.i].length<=atlasDocs.of[c.i].length||a.r>c.r)))}"""),('bubbles',width)
   assert page.locator('#web .bub image').count()==page.evaluate('atlasDocs.all.filter(d=>d.face).length')
   for i in page.evaluate("[...document.querySelectorAll('.bub')].map(e=>+e.dataset.i)"):
    page.evaluate('i=>atlasDocs.open(i)',i)

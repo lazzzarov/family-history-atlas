@@ -17,7 +17,7 @@ with sync_playwright() as p:
   page.goto((root/'dist/public/index.html').as_uri())
   total=page.evaluate('people.length')
   # Fan: every ancestor of the starting person has a cell, and choosing one opens their profile.
-  want=page.evaluate("(()=>{const s=new Set([0]);for(const i of s)for(const e of links)if(kind(e)==='parent'&&e[0]===i)s.add(e[1]);return [...s]})()")
+  want=page.evaluate("(()=>{const s=new Set([0]);for(const i of s)if(!bundle.crown.includes(i))for(const e of links)if(kind(e)==='parent'&&e[0]===i)s.add(e[1]);return [...s]})()")
   assert set(want)==set(page.evaluate("[...document.querySelectorAll('.cell')].map(e=>+e.dataset.i)"))
   assert not page.evaluate("[...document.querySelectorAll('#fan path')].filter(e=>/NaN/.test(e.getAttribute('d'))||!e.getAttribute('d')).length")
   for i in want[::9]:
@@ -105,6 +105,8 @@ return out}''')
  assert page.locator('.node').count()>before and page.locator('.fold').count()==1
  page.evaluate("document.querySelector('.fold').click()")
  assert page.locator('.node').count()==before and page.locator('.fold').count()==0
+ # The oldest royal couple keeps its ancestors in one bubble; each of them still has a complete fan.
+ assert page.evaluate("[...document.querySelectorAll('.stack')].some(e=>/Enrique II/.test(e.textContent)&&+e.dataset.count>300)")
  # Each bubble says how many people it holds, and "whole family" brings all of them out.
  held=page.evaluate("[...document.querySelectorAll('.stack')].reduce((n,e)=>n+ +e.dataset.count-1,0)")
  assert before+held==page.evaluate('people.length')
@@ -115,6 +117,10 @@ return out}''')
 for(const e of [...document.querySelectorAll('.node')].sort((a,b)=>a.offsetLeft-b.offsetLeft)){const y=e.offsetTop,v=rows.get(y)||[];rows.set(y,v);const n=land.get(+e.dataset.id);if(v.at(-1)!==n)v.push(n)}
 for(const v of rows.values())if(new Set(v).size<v.length)out.push(v);return out}''')
  assert not mixed,mixed
+ page.evaluate("open(bundle.crown[0],true)")
+ page.click('[data-do=fan]')
+ page.wait_for_timeout(1500)
+ assert page.evaluate("(()=>{const s=new Set([bundle.crown[0]]);for(const i of s)for(const e of links)if(kind(e)==='parent'&&e[0]===i)s.add(e[1]);const on=new Set([...document.querySelectorAll('.cell')].map(e=>+e.dataset.i));return s.size>200&&[...s].every(i=>on.has(i))})()"),'royal ancestors missing from their fan'
  page.reload()
  assert page.locator('.filming').count()==0
  # A long story stays inside the window and scrolls to its end.

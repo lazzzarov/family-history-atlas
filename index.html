@@ -261,7 +261,7 @@ const linked=x=>esc(x).replace(address,(url,host)=>{const end=url.match(/[).,;]*
 const kind=e=>e[4]||'parent'
 function dates(i){
  const m=current?.members[i]||{birth:({3:'1935',9:'1914'})[i],death:({3:'2009',9:'1998'})[i]}
- const b=m.birth?.slice(0,4),d=m.death?.slice(0,4)
+ const b=m.birth?.slice(0,4).replace(/^0+/,''),d=m.death?.slice(0,4).replace(/^0+/,'')
  return b&&d?b+'–'+d:b?tr('b.')+' '+b:d?'† '+d:''
 }
 function pick(i){
@@ -692,7 +692,13 @@ function lifespan(i){
  const m=current?.members[i]||{birth:({3:'1935',9:'1914'})[i],death:({3:'2009',9:'1998'})[i]}
  return [+m.birth?.slice(0,4)||0,+m.death?.slice(0,4)||0]
 }
+// Ancestors of the royal couple would stretch the axis over 1,500 years; they are shown in the tree, the fan and their profiles.
+function beyondCrown(){
+ const up=new Map();for(const e of links)if(kind(e)==='parent')up.set(e[0],[...up.get(e[0])||[],e[1]])
+ const s=reach((bundle?.crown||[]).flatMap(i=>up.get(i)||[]),i=>up.get(i)||[]);return s
+}
 function timeline(ids,rows,count){
+ const far=beyondCrown();ids=ids.filter(i=>!far.has(i))
  const dated=ids.filter(i=>lifespan(i).some(Boolean)),missing=ids.length-dated.length
  if(!dated.length)return '<h2>'+tr('Timeline')+'</h2>'+(rows||'<p>'+tr('No matching events.')+'</p>')
  const earliest=Math.min(...dated.flatMap(i=>lifespan(i).filter(Boolean)))
@@ -732,7 +738,7 @@ function timeline(ids,rows,count){
 function validateTree(tree){
  function check(ok,msg='Invalid family record'){if(!ok)throw Error(msg)}
  const text=(x,n)=>typeof x==='string' && x.length<=n && !x.includes('\0')
- const date=x=>text(x,10)&&(!x||/^[1-9]\d{3}(-\d\d-\d\d)?$/.test(x)&&
+ const date=x=>text(x,10)&&(!x||/^(?!0000)\d{4}(-\d\d-\d\d)?$/.test(x)&&
    (x.length===4||new Date(x).toISOString().slice(0,10)===x))
  function evidence(item){
   check(['family','verified','possible','probable'].includes(item.status)&&text(item.source,500))
