@@ -283,3 +283,16 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Páginas completas de la prensa vista solo en extracto (Arcanum, de pago): dote de Elza, 21 de enero de 1934; juicio de Samuel, 4 de abril de 1943; Pădurea Carpați, 1926–1948
 - [ ] Biografía de Valerio de Santamarina (2005, ISBN 9788496280205)
 - Sin parentesco probado, fuera del árbol: los Lesner de Fălticeni (Mendel y Pesia), Herman Lesner (Piatra Neamț, 1909), Froim Lesner Craft (Iași, 1914), Haia Perla Lazarovici (Berești, 1908) y Hana Lazarovici (muerta en Bârlad en 1902, a los 52 años: demasiado joven para ser la madre de Leon)
+
+## Después de I5, I6 e I7 (diciembre de 2026)
+- [ ] **La Casa de Ovando** (Mayoralgo y Lodo, 1991): fotografiar pp. 627–630 (Los Rosado), 585–626 (Isabel de Ovando y Vera, desde el final hacia atrás), 761–762 (Miguel de Mayoralgo), 321–322 y leer 43–68
+- [ ] Archivo Histórico Nacional, Alcántara, exp. 1119 (1670): pruebas de Pedro José de Ovando y Flores; nombraría a sus abuelos
+- [ ] Artículo de Mayoralgo de 1985, «Los Blázquez de Cáceres, los Mayoralgo y los Ovando»: el enlace de los dos Fernán Blázquez
+- [ ] Registro Civil de Zorita: nacimiento de José Rosado Gil, 1872 (nombraría a padres y abuelos)
+- [ ] Centro de FamilySearch (Madrid, Avenida Pablo Iglesias 22; Valladolid, Calle de León 3), película 8037044, bautismos de Moral de la Reina: Andrés Docio Docio (h. 1877), Juana Docio Urbón (h. 1850–1858), Priscila Cantero (h. 1865–1878), Julián 21-2-1852, Gervasio 23-6-1812, Andrés 8-12-1785, Felipe 8-8-1838, Felipa 9-2-1840. Mirar si alguno dice «natural de»
+- [ ] Película 8037045, bodas: Julián y Juana Docio (h. 1876–1878, con dispensa) y Felipe Cantero, 10-6-1863
+- [ ] Registro Civil de Moral de la Reina: nacimiento de Virgilio y de Evilasio (no están en FamilySearch)
+- [ ] Expediente de Virgilio: Archivo Histórico del Ejército del Aire, Villaviciosa de Odón
+- [ ] Muerte de Lupu Lesner: CSIER, Bucarest, registro de difuntos de Piatra Neamț 1905–1922, VI 41 J
+- [ ] Expediente de la fábrica: registro mercantil de Miercurea Ciuc, 1942 (archivo de Harghita)
+- [ ] Inventario 3453 de los Archivos Nacionales (bosques y aserraderos judíos incautados en 1940): buscar Lessner, Făinaru y Grünberg

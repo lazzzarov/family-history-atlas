@@ -1,6 +1,6 @@
 # What we have learned
 
-Updated 28 December 2026. The site has 510 people: 133 are backed by a source that states the fact, 91 come from the family, 260 are probable and 26 are only possible.
+Updated 28 December 2026. The site has 557 people: 133 are backed by a source that states the fact, 91 come from the family, 304 are probable and 29 are only possible.
 
 This repository is public. Living relatives are included and worth searching for: record their names and relationships, never addresses, contact details or exact birth dates.
 
@@ -11,7 +11,7 @@ This repository is public. Living relatives are included and worth searching for
 | Lazarov | Haim and Estera Bercovici, parents of Rebecca; Leon Lazarov, born about 1865–1867 | Bârlad civil records for Leon, Rebecca and six children (1901–1912). Leon's parents, birthplace, marriage and grave are unknown. |
 | Lessner | Lupu Lesner and Haia Sigler; Noe Zilberman and Tarla Lupu | Civil records of Buhuși and Bicaz, read on the page. Elza as Ella Lesner is probable: her 1934 marriage record would settle it. |
 | Baeza · Pacheco | Johanes de Larraín, about 1480 | Printed genealogies, so probable. The poet's own parents are not directly proven. |
-| Docio | Andrés Docio Docio and Priscila Cantero Valdivieso | Family memory. |
+| Docio | Joaquín de Ocio and Gerónima Garrido, married before 1760 | Parish index only; the images are locked. |
 | Díez Mestre | Demetrio Mestre Fernández, born 1894 | Family memory, with public records of his career. |
 | Rosado · Mayoralgo | Royal lines to the 12th century | Strong for the recent Rosado and Mayoralgo generations. Older links are mostly probable. |
 
@@ -50,6 +50,9 @@ This repository is public. Living relatives are included and worth searching for
 
 ## Docio
 
+- The index makes Virgilio's paternal grandparents uncle and half-niece: Julián and Juana's father Gervasio were both sons of Andrés Docio Cordero.
+- The surname was "de Ocio" in Moral de la Reina from 1736. The Italian origin now looks unlikely, but no record names a birthplace.
+
 - Moral de la Reina (Valladolid) is the best place to look. An Andrés Docio lived there in 1864 and a Bartolomé Cantero Sánchez in 1871. Neither is linked to the family.
 - An index lists a marriage of Felipe Cantero and Felipa Valdivieso there. They could be Priscila's parents.
 
@@ -59,6 +62,8 @@ This repository is public. Living relatives are included and worth searching for
 - Not found: the first name of Demetrio's wife (surname Carretero), and the origin of José María Díez Posadas.
 
 ## Rosado · Mayoralgo
+
+- *La Casa de Ovando* (1991) takes Joaquín de Ovando back to a Fernán Blázquez named in a 1443 partition. The link to the older Blázquez is the author's opinion, not proof (p. 30).
 
 - Dolores Durán's father may be Dr Leocadio Durán Cantos, a Cáceres physician (1870–1933). Place, age and dates fit.
 - Joaquín de Mayoralgo y Ovando is not his brother Joaquín Bibiano, who died in 1878.
