@@ -22,6 +22,8 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,d
 url=f'http://127.0.0.1:{server.server_port}/'
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
+ # The unlocked copy tells how many documents there are in all
+ page=browser.new_page();page.goto((root/'dist/public/index.html').as_uri());whole=set(page.evaluate('atlasDocs.all.map(d=>d.url)'));total=page.evaluate('atlasDocs.all.length');page.close()
  for n,(role,word) in enumerate(words.items()):
   size={'width':390,'height':844} if n%2 else {'width':1280,'height':850}
   ctx=browser.new_context(viewport=size,reduced_motion='reduce');page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -40,10 +42,12 @@ with sync_playwright() as p:
    assert all(not page.evaluate("n=>current.members.find(m=>m.name===n).notes",m['name']) for m in edge if m['name'] not in('Valerio Lazarov Lessner',)),role
   for tab in range(1,5):page.click(f'nav button:nth-child({tab})');page.wait_for_timeout(120)
   page.click('#modes [data-mode=bubbles]');page.click('#modes button:nth-child(2)');page.wait_for_selector('#shelf .chap')
-  # Every document this copy holds is in both orders of the list
-  every=page.evaluate('atlasDocs.all.map(d=>d.id).sort()')
-  for order in('age','set'):page.click(f'#sort [data-by={order}]');assert page.evaluate("[...document.querySelectorAll('#shelf .paper')].map(e=>e.dataset.doc).sort()")==every,(role,order)
   lines={'master':range(6),'lazarov-lessner':[0,1],'docio-rosado':[3,5],'docio-rosado-mestre':[3,4,5],'pacheco':[2]}[role]
+  # Every document this copy holds is in both orders of the list
+  every=page.evaluate('atlasDocs.all.map(d=>d.id).sort()');links=set(page.evaluate('atlasDocs.all.map(d=>d.url)'))
+  if role=='master':assert links==whole and len(every)==total,whole-links
+  assert page.evaluate("atlasDocs.all.filter(d=>!d.people.length).length")==sum(any(l in lines for l in ls) for ls in {'Q':[0,1],'K':[2],'B':[2],'H':[2],'P':[5],'X':[2,3,4,5]}.values()),role
+  for order in('age','set'):page.click(f'#sort [data-by={order}]');assert page.evaluate("[...document.querySelectorAll('#shelf .paper')].map(e=>e.dataset.doc).sort()")==every,(role,order)
   assert page.evaluate('bundle.sets.map(s=>s.title[0])')==[s['title'][0] for s in data['sets'] if s['line']<0 or s['line'] in lines],role
   text=page.content();assert role=='master' or not [s['title'][0] for s in data['sets'] if s['line']>=0 and s['line'] not in lines and s['title'][0] in text],role
   # Historical dates, texts and borders of the other families stay out

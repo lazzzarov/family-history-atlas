@@ -39,7 +39,9 @@ export function scope(data,allowed){
  return {data:out,keep,core}
 }
 // index.html carries a few early records in its own code. Keep only the ones this copy may see.
-function trimPage(page,keep,core,data){
+// Registries nobody cites yet: which families they are for. The page lists them under "Where to ask for more papers"
+export const REGISTRIES={Q:[0,1],K:[2],B:[2],H:[2],P:[5],X:[2,3,4,5]}
+function trimPage(page,keep,core,data,lines){
  const read=(name,open)=>{const a=page.indexOf('const '+name+'='+open),close=open==='['?']':'}'
   if(a<0)throw Error('Missing '+name)
   for(let z=page.indexOf('\n',a);z>0;z=page.indexOf('\n',z+1)){const body=page.slice(a+name.length+7,z);if(body.trimEnd().endsWith(close))try{return {a,z,value:new Function('return '+body)()}}catch{}}
@@ -48,7 +50,7 @@ function trimPage(page,keep,core,data){
  const people=read('people','[').value,events=read('events','[').value,links=read('links','[').value,at=new Map(keep.map((i,n)=>[i,n])),kept=i=>at.has(i)
  const gone=new Set(events.filter(e=>!core.has(e[1])).map(e=>e[3]))
  for(const e of events)if(core.has(e[1]))gone.delete(e[3])
- const letters=new Set('F');for(const i of keep)for(const s of [core.has(i)&&people[i]?.[3],data.tree.members[at.get(i)].source])if(/^[A-Za-z]{1,20}$/.test(s||''))for(const k of s)letters.add(k)
+ const letters=new Set(['F',...Object.keys(REGISTRIES).filter(k=>REGISTRIES[k].some(l=>lines.includes(l)))]);for(const i of keep)for(const s of [core.has(i)&&people[i]?.[3],data.tree.members[at.get(i)].source])if(/^[A-Za-z]{1,20}$/.test(s||''))for(const k of s)letters.add(k)
  for(const e of events)if(core.has(e[1]))for(const k of e[4])letters.add(k)
  const pick=o=>Object.fromEntries(Object.entries(o).filter(([k])=>letters.has(k)))
  const bios=read('ES_BIOS','[').value
@@ -83,7 +85,7 @@ export async function buildLocked({access=JSON.parse(readFileSync('data/access.j
   // Each family keeps the colour it has in the complete atlas
   const own=html.match(/const LINE_COLORS=(\[.*?\])/)[1],marks=JSON.parse(own.replaceAll("'",'"')),css=readFileSync('site/views.css','utf8'),tint=(s,n)=>css.match(new RegExp('--'+s+n+':([^;]+)'))[1]
   const colours='<style>:root{'+role.lines.flatMap((l,k)=>['l','d'].map(s=>'--'+s+k+':'+tint(s,l))).join(';')+'}</style>'
-  const page=trimPage(html,keep,core,data).replace(own,()=>JSON.stringify(role.lines.map(l=>marks[l]))).replace('<script>',()=>'<link rel="stylesheet" href="views.css"><link rel="stylesheet" href="map.css">'+colours+'\n<script type="application/json" id="family-data">'+safe(data)+'</script>\n<script type="application/json" id="pictures">'+safe(mine)+'</script>\n<script>'+reader+'</script>\n<script>')
+  const page=trimPage(html,keep,core,data,role.lines).replace(own,()=>JSON.stringify(role.lines.map(l=>marks[l]))).replace('<script>',()=>'<link rel="stylesheet" href="views.css"><link rel="stylesheet" href="map.css">'+colours+'\n<script type="application/json" id="family-data">'+safe(data)+'</script>\n<script type="application/json" id="pictures">'+safe(mine)+'</script>\n<script>'+reader+'</script>\n<script>')
    .replace(/<\/script><\/html>\s*$/,()=>'</script>\n'+['vendor/d3.min.js','vendor/motion.min.js','land.js','map.js','views.js'].map(x=>'<script src="'+x+'"></script>').join('\n')+'</html>\n')
   const key=await newKey(),door=await c.subtle.importKey('spki',bytes(role.publicKey),{name:'RSA-OAEP',hash:'SHA-256'},false,['wrapKey'])
   writeFileSync(out+'/a/'+n,await seal(key,gzipSync(page)))
