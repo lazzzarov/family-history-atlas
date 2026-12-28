@@ -106,9 +106,24 @@ function drawFan(){
  show(box,0);sharpen();chart()}
 
 // Classic tree: index.html decides who is shown and where; this draws and animates it.
-const cards=new Map(),caps=new Map(),wires=new Map()
+const cards=new Map(),caps=new Map(),folds=new Map(),wires=new Map(),stacks=new Map()
+// Five or more brothers and sisters away from the direct line become one card, with their partners and descendants.
+const MANY=5,firm=k=>treeState.wide===true||treeState.wide instanceof Set&&treeState.wide.has(k)
+function fold(ids){
+ const here=new Set(ids),r=relations(ids,links.filter(e=>here.has(e[0])&&here.has(e[1]))),keep=reach([0,focusId],i=>r.parents.get(i)||[]),gone=new Set(),groups=[],byPair=new Map();stacks.clear()
+ for(const i of ids){const ps=r.parents.get(i);if(ps.length){const k=[...ps].sort((a,b)=>a-b).join();byPair.set(k,[...byPair.get(k)||[],i])}}
+ for(const [k,kids] of [...byPair].sort((a,b)=>people[b[1][0]][1]-people[a[1][0]][1])){
+  const ps=k.split(',').map(Number),rest=kids.filter(i=>!keep.has(i)&&!gone.has(i));if(rest.length<MANY||ps.some(p=>gone.has(p)))continue
+  const g={k,ps,n:rest.length,first:rest[0]};groups.push(g);if(firm(k))continue
+  const inside=reach(rest,i=>[...r.partners.get(i),...r.children.get(i),...r.parents.get(i),...r.siblings.get(i)].filter(j=>!keep.has(j)&&!ps.includes(j)&&!kids.some(c=>c===j&&!rest.includes(c))))
+  // Half brothers and sisters stay outside, with their own parents
+  g.all=[...inside];g.card=rest[0];for(const i of inside)if(i!==g.card)gone.add(i)
+  const words=rest.map(i=>plain(i).replace(/\s*\(.*?\)/g,'').split(' ')),tail=[];for(let n=1;words.every(w=>w.length>n&&w.at(-n)===words[0].at(-n));n++)tail.unshift(words[0].at(-n))
+  g.title=tail.length?L('Hermanos ','')+tail.join(' ')+L('',' siblings'):(k=>(k!=null?L('Hermanos de ','Siblings of '):L('Hijos de ','Children of '))+plain(k??ps[0]).replace(/\s*\(.*?\)/g,''))(kids.find(i=>keep.has(i)))
+  stacks.set(g.card,g)}
+ return {ids:ids.filter(i=>!gone.has(i)),groups}}
 function drawTree(anchor){
- const v=branchView(people.map((_,i)=>i),links),shown=new Set(v.shown),r=relations(v.shown,links.filter(e=>shown.has(e[0])&&shown.has(e[1])))
+ const v=branchView(people.map((_,i)=>i),links),{ids:seen,groups}=fold(v.shown);v.shown=seen;const shown=new Set(v.shown),r=relations(v.shown,links.filter(e=>shown.has(e[0])&&shown.has(e[1])))
  const {levels,rows,x}=arrange(v.shown,r),left=Math.min(...x.values())-120,pos=new Map(),high=ROWH
  rows.forEach((ids,j)=>ids.forEach(i=>pos.set(i,[Math.round(x.get(i)-left),j*high+80])))
  rowsAt=levels.map((n,j)=>[j*high+80,generation(n)]);$('ages').innerHTML=rowsAt.map(a=>'<span>'+a[1]+'</span>').join('');ageTags=[...$('ages').children];spots=new Map([...pos].map(([i,[a,b]])=>[i,[a,b,430]]))
@@ -116,24 +131,28 @@ function drawTree(anchor){
  world.style.width=box[2]+'px';world.style.height=box[3]+'px'
  const fresh=[],keep=(map,key,make)=>{let el=map.get(key);if(!el){el=make();map.set(key,el);fresh.push(el)}return el}
  const old=new Map([...cards].map(([i,el])=>[i,[el.offsetLeft,el.offsetTop]]))
- for(const [map,has] of [[cards,i=>pos.has(i)],[caps,i=>v.toggles.has(i)]])for(const [i,el] of map)if(!has(i)){el.remove();map.delete(i)}
+ for(const [map,has] of [[cards,i=>pos.has(i)],[caps,i=>v.toggles.has(i)&&shown.has(i)&&!stacks.has(i)],[folds,k=>groups.some(g=>g.k===k&&!g.card)]])for(const [i,el] of map)if(!has(i)){el.remove();map.delete(i)}
  const first=!cards.size
  for(const [i,[a,b]] of pos){
   const el=keep(cards,i,()=>{const b=document.createElement('button');b.dataset.id=b.dataset.i=i;world.append(b);return b})
   el.className='node '+who(i).status+(i===focusId?' active':'');el.style.cssText='left:'+(a-NODE_W/2)+'px;top:'+(b-NODE_H/2)+'px;--c:'+col(i)
-  el.innerHTML=badge(i)+'<span>'+name(i)+'<small>'+dates(i)+'</small></span>'
+  const g=stacks.get(i);if(g){el.classList.add('stack');el.dataset.fold=g.k;el.title=L('Ver a los ','Show all ')+g.n;el.innerHTML='<i>'+g.n+'</i><span>'+esc(g.title)+'<small>'+(g.all.length>g.n?g.all.length+L(' personas',' people'):L('Pulsa para verlos','Press to see them'))+'</small></span>'}
+  else{delete el.dataset.fold;el.removeAttribute('title');el.innerHTML=badge(i)+'<span>'+name(i)+'<small>'+dates(i)+'</small></span>'}
   const was=old.get(i);if(was&&!still&&pos.size<90&&(was[0]!==a-NODE_W/2||was[1]!==b-NODE_H/2))move(el,{x:[was[0]-a+NODE_W/2-(anchor?.dx||0),0],y:[was[1]-b+NODE_H/2-(anchor?.dy||0),0]},{duration:.55,ease:[.2,.8,.2,1]}).then(()=>el.style.opacity='')
  }
- for(const [i,on] of v.toggles){const [a,b]=pos.get(i),el=keep(caps,i,()=>{const b=document.createElement('button');b.dataset.up=i;world.append(b);return b})
+ for(const [i,on] of v.toggles)if(pos.has(i)&&!stacks.has(i)){const [a,b]=pos.get(i),el=keep(caps,i,()=>{const b=document.createElement('button');b.dataset.up=i;world.append(b);return b})
   el.className='up';el.style.cssText='left:'+a+'px;top:'+(b-NODE_H/2-27)+'px;--c:'+col(i);el.setAttribute('aria-expanded',on)
   el.textContent=on?'−':'+'+up[i].length;el.title=(on?L('Ocultar a los padres de ','Hide the parents of '):L('Ver a los padres de ','Show the parents of '))+plain(i);el.setAttribute('aria-label',el.title)}
+ for(const g of groups)if(!g.card){g.ps.sort((a,b)=>Math.abs(pos.get(a)[0]-pos.get(g.first)[0])-Math.abs(pos.get(b)[0]-pos.get(g.first)[0]));const [p,q]=[g.ps[0],g.ps.at(-1)].map(i=>pos.get(i)),el=keep(folds,g.k,()=>{const b=document.createElement('button');world.append(b);return b})
+  el.className='up fold';el.dataset.shut=g.k;el.dataset.row=g.ps[0];el.textContent='−';el.title=L('Plegar a los hermanos','Fold the brothers and sisters');el.setAttribute('aria-label',el.title)
+  el.style.cssText='left:'+(Math.abs(p[0]-q[0])<SLOT*1.6?(p[0]+q[0])/2:p[0])+'px;top:'+(p[1]+NODE_H/2+4)+'px;--c:'+col(g.ps[0])}
  // Soft curves from each couple to its children
  const want=new Map(),side=(a,b)=>pos.get(a)[1]===pos.get(b)[1]&&Math.abs(pos.get(a)[0]-pos.get(b)[0])<SLOT*1.6
  const curve=(a,b,c,d)=>{const h=(d-b)*.5;return 'M'+a+' '+b+'C'+a+' '+(b+h)+' '+c+' '+(d-h)+' '+c+' '+d}
  for(const [c,ps] of r.parents){const [cx,cy]=pos.get(c),top=cy-NODE_H/2,pair=ps.length===2&&pos.get(ps[0])[1]===pos.get(ps[1])[1]
-  if(pair){const s=ps.map(p=>proof[c+'-'+p]).sort((a,b)=>FADE[a]-FADE[b])[0],[p,q]=ps.map(p=>pos.get(p));want.set(c+'<'+ps.join(),[curve((p[0]+q[0])/2,side(...ps)?p[1]:p[1]+NODE_H/2+17,cx,top),col(ps[0]),s,c,ps])}
+  if(pair){const s=ps.map(p=>proof[c+'-'+p]).sort((a,b)=>FADE[a]-FADE[b])[0],[p,q]=ps.map(p=>pos.get(p));const near=side(...ps),n=Math.abs(p[0]-cx)<Math.abs(q[0]-cx)?p:q,far=Math.abs(p[0]-q[0])>SLOT*6;want.set(c+'<'+ps.join(),[curve(far?n[0]:(p[0]+q[0])/2,near?p[1]:far?p[1]+NODE_H/2:p[1]+NODE_H/2+17,cx,top),col(far?ps[n===p?0:1]:ps[0]),s,c,ps])}
   else for(const p of ps){const [px,py]=pos.get(p);want.set(c+'<'+p,[curve(px,py+NODE_H/2,cx,top),col(p),proof[c+'-'+p],c,[p]])}}
- for(const [a,bs] of r.partners)for(const b of bs)if(a<b){const p=pos.get(a),q=pos.get(b),near=side(a,b);want.set(a+'='+b,[near?'M'+p[0]+' '+p[1]+'H'+q[0]:'M'+p[0]+' '+(p[1]+NODE_H/2)+'Q'+(p[0]+q[0])/2+' '+(Math.max(p[1],q[1])+NODE_H/2+34)+' '+q[0]+' '+(q[1]+NODE_H/2),'#d9a5b4','mate',a,[b]])}
+ for(const [a,bs] of r.partners)for(const b of bs)if(a<b){const p=pos.get(a),q=pos.get(b),near=side(a,b);want.set(a+'='+b,[near?'M'+p[0]+' '+p[1]+'H'+q[0]:'M'+p[0]+' '+(p[1]+NODE_H/2)+'Q'+(p[0]+q[0])/2+' '+(Math.max(p[1],q[1])+NODE_H/2+34)+' '+q[0]+' '+(q[1]+NODE_H/2),'#b3aea4','mate',a,[b]])}
  for(const [a,bs] of r.siblings)for(const b of bs)if(a<b&&!r.parents.get(a).some(p=>r.parents.get(b).includes(p))&&pos.get(a)[1]===pos.get(b)[1]){
   const p=pos.get(a),q=pos.get(b),row=rows[(p[1]-80)/high],k=row.indexOf(a),m=row.indexOf(b);if(row.slice(Math.min(k,m)+1,Math.max(k,m)).some(j=>r.siblings.get(a).includes(j)))continue
   want.set(a+'~'+b,['M'+p[0]+' '+(p[1]-NODE_H/2)+'Q'+(p[0]+q[0])/2+' '+(p[1]-NODE_H/2-38)+' '+q[0]+' '+(q[1]-NODE_H/2),'#a9b9d6','sib',a,[b]])}
@@ -151,11 +170,20 @@ function drawTree(anchor){
 toggleParents=i=>{
  const a=spots.get(i),t=d3.zoomTransform($('canvas')),group=treeState.groups.get(i),on=group.some(j=>treeState.open.has(j))
  for(const j of group)on?treeState.open.delete(j):treeState.open.add(j)
+ // Their brothers and sisters stay unfolded, or the pressed card would vanish into the group
+ if(!on&&treeState.wide!==true){if(!(treeState.wide instanceof Set))treeState.wide=new Set();for(const j of group)treeState.wide.add([...up[j]].sort((a,b)=>a-b).join())}
  const before=cards.get(i),x=before.offsetLeft,y=before.offsetTop
  // The pressed card stays under the finger while its ancestors appear above it
  branchView(people.map((_,i)=>i),links)
  const probe=drawTree(),dx=probe.get(i)[0]-NODE_W/2-x,dy=probe.get(i)[1]-NODE_H/2-y
  stage.call(zoomer.transform,t.translate(-dx,-dy));light()}
+
+// Opens or folds a large group of brothers and sisters; the couple above stays where it was
+function spread(el){
+ const k=el.dataset.fold||el.dataset.shut,from=spots.get(+el.dataset.i),ps=k.split(',').map(Number),p=el.dataset.shut?+el.dataset.row:ps.sort((a,b)=>Math.abs(spots.get(a)[0]-from[0])-Math.abs(spots.get(b)[0]-from[0]))[0],a=spots.get(p),t=d3.zoomTransform($('canvas'));shut()
+ if(treeState.wide===true){const all=new Set([...folds.keys()]);treeState.wide=all}else if(!(treeState.wide instanceof Set))treeState.wide=new Set()
+ el.dataset.shut?treeState.wide.delete(k):treeState.wide.add(k)
+ const [x,y]=a,b=drawTree().get(p);stage.call(zoomer.transform,t.translate(x-b[0],y-b[1]));light();chrome()}
 
 // The timeline and the path share one format: a year that counts, a coloured line and one step after another
 function march(title,lead,steps,jump){
@@ -208,7 +236,7 @@ function play(){
  light();own();stage.interrupt()
  const line=best(0).reverse(),pts=line.map(i=>spots.get(i)),rowOf=i=>Math.round((spots.get(i)[1]-80)/ROWH),late=[]
  const add=(row,el)=>{(late[row]??=[]).push(el);el.classList.add('wait')}
- for(const [i,el] of cards)add(rowOf(i),el);for(const [i,el] of caps)add(rowOf(i),el);for(const el of wires.values())add(rowOf(+el.dataset.a),el)
+ for(const [i,el] of cards)add(rowOf(i),el);for(const [i,el] of caps)add(rowOf(i),el);for(const el of folds.values())add(rowOf(+el.dataset.row),el);for(const el of wires.values())add(rowOf(+el.dataset.a),el)
  const X=d3.interpolateBasis(pts.map(p=>p[0])),Y=d3.interpolateBasis(pts.map(p=>p[1])),[w,h]=area(),k=small()?.5:.62,length=line.length*330
  const stageEl=$('stage'),cap=$('film');stageEl.classList.add('filming')
  let shown=-1,told=-1,start=0,frameId=0
@@ -246,7 +274,7 @@ function panel(i,arrive){
  if(arrive&&!still)move('#sheet .who-is,#sheet .acts,#sheet .tabs,#facts>*',{opacity:[0,1],y:[16,0]},{duration:.4,delay:M.stagger(.045,{startDelay:opened?0:.12})})}
 function shut(){if(!$('sheet').classList.contains('open'))return;chosen=-1;light();const done=()=>{if(chosen<0)$('sheet').classList.remove('open')};move($('sheet'),small()?{y:'105%'}:{x:'105%'},{duration:.25}).then(done)}
 function open(i,travel){film?.();if(hotLine>=0){hotLine=-1;own();if(tab==='Tree')chrome()}chosen=i;focusId=i;panel(i,true);if(tab!=='Tree')return
- if(mode==='tree'&&(travel||!cards.has(i))){treeState.seen=null;drawTree()}
+ if(mode==='tree'&&(travel||!cards.has(i)||stacks.has(i))){treeState.seen=null;drawTree()}
  if(mode==='tree')for(const [j,el] of cards)el.classList.toggle('active',j===i)
  light();if(travel)go(i)}
 pick=i=>{open(i,true)}
@@ -396,7 +424,7 @@ function chrome(){
  const filter=listed||mode==='years',line=filter?fam:mode==='walk'?lineOf(route.at(-1)):mode==='tree'||mode==='bubbles'?hotLine:-2
  $('legend').innerHTML=(filter?'<button data-line="-1" aria-pressed="'+(fam<0)+'">'+L('Todas','All')+'</button>':'')+lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')+(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1)+'">'+L('Toda la familia','Whole family')+'</button>':'')
  {const g=$('legend'),b=g.querySelector('[aria-pressed=true]');if(b)g.scrollLeft=b.offsetLeft-(g.clientWidth-b.offsetWidth)/2}
- $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):mode==='years'?L('Persona o momento','Person or moment'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
+ $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):mode==='years'?L('Persona o momento','Person or moment'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=treeState.open.size<N||treeState.wide!==true?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Ver todo','See all');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
  $('hint').textContent=HINT[mode]();const w=timeModes.includes(mode)||mode==='index';$('walk').hidden=!timeModes.includes(mode);$('shelf').hidden=mode!=='index';$('web').style.display=mode==='bubbles'?'':'none';$('canvas').hidden=$('zoomer').hidden=w
  document.querySelector('#fan').style.display=mode==='fan'?'':'none';world.hidden=mode!=='tree';$('ages').hidden=mode!=='tree'
  $('intro').hidden=mode!=='fan'}
@@ -419,7 +447,7 @@ render=function(){
  if(!staged){drawn='';return}
  if(tabOf(mode)!==tab){if(film)film();mode=last[tab];chosen=-1;hotLine=-1;drawn='';$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[mode])}
  if(focusId===3&&chosen<0)focusId=0
- chrome();const now=mode+lang+root+(mode==='tree'?[treeState.line,treeState.open.size]:mode==='walk'?route:mode==='years'?[fam,oldFirst]:mode==='index'?[fam,index,sifting,...kinds]:'');if(now===drawn)return
+ chrome();const now=mode+lang+root+(mode==='tree'?[treeState.line,treeState.open.size,treeState.wide===true]:mode==='walk'?route:mode==='years'?[fam,oldFirst]:mode==='index'?[fam,index,sifting,...kinds]:'');if(now===drawn)return
  const same=drawn.startsWith(mode);drawn=now
  $('stage').classList.remove('bloom','own-line');zoomer.translateExtent([[-Infinity,-Infinity],[Infinity,Infinity]]);crumbs();$('mini').hidden=true;$('names').innerHTML=''
  if(mode==='walk')drawWalk()
@@ -427,7 +455,7 @@ render=function(){
  else if(mode==='bubbles')drawBubbles()
  else if(mode==='index')drawIndex()
  else if(mode==='fan')drawFan()
- else{if(!same||drawn.slice(4,6)!==lang){for(const m of [cards,caps,wires]){for(const el of m.values())el.remove();m.clear()}}
+ else{if(!same||drawn.slice(4,6)!==lang){for(const m of [cards,caps,folds,wires]){for(const el of m.values())el.remove();m.clear()}}
   drawTree();chrome();frame(same?700:0)}
  light();own()}
 function change(m){if(film)film();if(m==='lives'){telling=false;shut();$('sheet').classList.remove('open');return render()}if(m===mode)return;hotLine=-1;mode=m;last[tabOf(m)]=m;chosen=-1;shut();$('sheet').classList.remove('open');history.replaceState(null,'','#'+HASH[m]);if(!still)M.animate($('canvas'),{opacity:[0,1]},{duration:.5});render()}
@@ -450,9 +478,10 @@ const touch=matchMedia('(pointer:coarse)').matches,press=e=>{const sort=e.target
  // Far away, a finger covers many people: the first touch comes closer, the next one opens the card
  if(touch&&(mode==='tree'&&scale<.27||mode==='fan'&&t&&t.dataset.t!==''+root&&(document.querySelector('#fan .lbl[data-t="'+t.dataset.t+'"]')?.dataset.f||20)*scale<6)){shut();const p=d3.pointer(e,$('canvas')),[x,y]=d3.zoomTransform($('canvas')).invert(p);let near=t?+t.dataset.i:-1
   if(mode==='tree')near=[...spots].sort((a,b)=>Math.hypot(a[1][0]-x,a[1][1]-y)-Math.hypot(b[1][0]-x,b[1][1]-y))[0][0];const s=spots.get(near),r=mode==='tree'?330:Math.min(270,s[2]*1.3);return show([s[0]-r,s[1]-r,s[0]+r,s[1]+r],900,mode==='tree'?.7:4)}
+ const f=e.target.closest('[data-fold],[data-shut]');if(f)return spread(f)
  if(u)return toggleParents(+u.dataset.up);if(t)open(+t.dataset.i,small());else shut()}
 $('canvas').addEventListener('click',e=>{$('tip').classList.remove('on');press(e)});$('canvas').addEventListener('pointermove',e=>{const c=e.pointerType==='mouse'&&!e.buttons&&!film&&(mode==='tree'?scale<.4:mode==='bubbles'?bloomed<0:scale<.7)&&e.target.closest('[data-i]'),tip=$('tip');tip.classList.toggle('on',!!c);if(!c)return
- const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
+ const r=$('stage').getBoundingClientRect(),i=+c.dataset.i;tip.textContent=mode==='tree'&&stacks.has(i)?stacks.get(i).title+' · '+stacks.get(i).n:plain(i)+(dates(i)?' · '+dates(i):'');tip.style.transform='translate('+Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px,'+(e.clientY-r.top+18)+'px)'})
 $('canvas').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));$('shelf').onclick=press;for(const id of ['fan','web'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(e)}})
 $('walk').onclick=e=>{if(e.target.closest('[data-flip]')){oldFirst=!oldFirst;return render()}const t=e.target.closest('[data-turn]');if(!t)return press(e);const k=+t.dataset.k;route=[...route.slice(0,k),...best(+t.dataset.turn)];drawn=mode+lang+root+route;chrome();drawWalk(k)}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='shut')return shut();if(b.id==='tell'){$('sheet').classList.remove('peek');return go(chosen)}if(b.dataset.doc)return look(DOCS.find(d=>d.id===b.dataset.doc),docsOf[chosen],b.getBoundingClientRect());if(b.dataset.part){part=b.dataset.part;return panel(chosen)}if(b.dataset.i)return open(+b.dataset.i,true)
@@ -465,7 +494,7 @@ $('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.
 $('hits').onclick=e=>{const j=e.target.closest('[data-step]');if(j){$('who').value='';$('hits').innerHTML='';return document.querySelectorAll('.step')[+j.dataset.step].scrollIntoView({block:'center',behavior:'instant'})}const o=e.target.closest('[data-doc]');if(o){const d=DOCS.find(d=>d.id===o.dataset.doc);$('who').value='';$('hits').innerHTML='';return look(d,[d])}const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='bubbles'&&docsOf[i].length)return bloom(i);if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
 $('replay').onclick=play;$('skip').onclick=()=>film?.()
 for(const k of ['pointerdown','wheel'])$('canvas').addEventListener(k,()=>film?.(),{capture:true,passive:true})
-$('unfold').onclick=()=>{shut();hotLine=-1;setAllOpen(treeState.open.size<N)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();shut();hotLine=-1;own();chrome();show(box,900,1.1)}
+$('unfold').onclick=()=>{shut();hotLine=-1;const all=treeState.open.size===N&&treeState.wide===true;if(all&&treeState.line===-1){treeState.wide=new Set();render()}else setAllOpen(!all)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();shut();hotLine=-1;own();chrome();show(box,900,1.1)}
 addEventListener('keydown',e=>{if(looking){if(e.key==='Escape')return unlook();const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&around.length>1)look(around[(around.indexOf(looking)+k+around.length)%around.length]);return}
  if(e.key==='Escape'){film?.();if(bloomed>=0&&chosen<0){wilt();show(box,900,1.1)}shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if((tab==='Tree'||mode==='bubbles'&&bloomed<0)&&chosen<0&&!film)show(box,0,1.1)},200)})
 addEventListener('hashchange',()=>{const m=START[location.hash];if(m){tab=tabOf(m);telling=true;if(m===mode)render();else change(m)}})

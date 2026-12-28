@@ -170,7 +170,7 @@ This repository is public. Living relatives are included and worth searching for
 - Keep one readable crop per document. Do not add full pages plus enlargements of the same lines, menus, or long name lists.
 - The site is published encrypted (build-locked.mjs). Tests still run on dist/public, the unlocked local copy; tests/locked.py checks the locked one. A new way of showing a picture must go through `asset()` in site/views.js.
 - d3.min.js 7.9.0 and motion.min.js 12.23.12 in site/vendor were compared with the official npm packages on 26 Dec 2026: identical.
-- The left-to-right order of the tree is saved as `order` in `data/family.json`. After adding people, run `node tools/order.mjs 50`; until then the page works out an order by itself, with more crossed lines.
+- `arrange()` in `index.html` gives each family line its own territory, laid out on its own and then placed side by side in pedigree order. Nothing to rerun after adding people. Five or more brothers and sisters off the direct line fold into one card (`fold()` in `site/views.js`).
 - `data/world.json` holds the historical dates. Each one belongs to a context with its family lines; build-locked.mjs drops what a password must not see. A sentence about one family only needs its own `lines`.
 - Dates checked on 28 Dec 2026: Chile abolished entailed estates in 1852 (1857 only confirmed it); the Spanish dead at Annual range from about 8,000 to 11,000. The Holocaust commission report could not be opened that day (error 502), so November 1940 (forests, mills) and the exact October 1942 day are not double-checked.
 - tests/documents.py and tests/locked.py fail if any document is missing from Topics or from Periods.

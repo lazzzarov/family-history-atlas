@@ -37,7 +37,6 @@ export function check(data){
   for(const f of facts)ok(contexts[f.c]&&f.t.length===2&&f.e.every(e=>e.t.length===2)&&[f.map,f.before].every(k=>!k||maps[k])&&f.o>=f.y&&f.o<f.y+1,'Bad historical date: '+f.t[0])
   for(const [k,c] of Object.entries(contexts))ok(c.lines.every(l=>data.lines[l])&&c.docs.every(d=>docs.has(d))&&c.people.every(i=>i<n)&&c.sources.every(s=>!s[1]||/^https:/.test(s[1]))&&facts.some(f=>f.c===k),'Bad historical context: '+k)
   for(const [k,cs] of Object.entries(sets))ok(stories.has(k)&&cs.every(c=>contexts[c]),'Bad story context: '+k)}
- ok((data.order||[]).every(i=>i<n)&&new Set(data.order).size===(data.order||[]).length,'Bad tree order')
  const listed=data.lines.flatMap(l=>l.people)
  ok(new Set(listed).size===listed.length&&listed.every(i=>i<n),'A person is in two family lines')
 }

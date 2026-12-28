@@ -57,13 +57,15 @@ return out}''')
    assert not mixed,(width,line,mixed)
    opened,clash=page.evaluate(LAYOUT)
    assert opened>=closed and not clash,(width,line,'open')
+   assert not page.locator('.stack').count(),'Open all leaves nobody folded'
    if line<0: assert opened==total,'Some people cannot be reached'
    else: assert page.evaluate('n=>lines[n].people.every(i=>document.querySelector(`[data-id="${i}"]`))',line)
    page.evaluate('setAllOpen(false)')
    for i in page.evaluate('[...document.querySelectorAll("[data-up]")].map(e=>+e.dataset.up)'):
     page.evaluate('i=>toggleParents(i)',i)
     assert page.get_attribute(f'[data-up="{i}"]','aria-expanded')=='true'
-    assert page.evaluate(LAYOUT)[0]>closed
+    # Opening may also fold a large group, so look for the parents instead of counting cards.
+    assert page.evaluate('i=>links.some(e=>kind(e)==="parent"&&e[0]===i&&document.querySelector(`[data-id="${e[1]}"]`))',i),(line,i)
     page.evaluate('i=>toggleParents(i)',i)
     assert page.evaluate(LAYOUT)[0]==closed,(line,i)
   # Selecting anyone, however old, must bring their card on screen.
@@ -94,9 +96,20 @@ return out}''')
  page.wait_for_function("!document.querySelector('.filming')",timeout=25000)
  page.wait_for_timeout(2600)
  assert page.locator('.wait').count()==0
- assert page.evaluate("[...document.querySelectorAll('.node')].length===people.length&&[...document.querySelectorAll('.node')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})")
+ assert page.evaluate("[...document.querySelectorAll('.node')].length>300&&[...document.querySelectorAll('.node')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})")
  page.click('#legend [data-line="2"]')
- assert page.locator('.node.own').count()==page.evaluate('lines[2].people.length')
+ assert page.locator('.node.own').count()==page.evaluate('[...document.querySelectorAll(".node")].filter(e=>lineOf(+e.dataset.id)===2).length')
+ # Large groups of brothers and sisters start folded; one press opens a group and another closes it.
+ before=page.locator('.node').count();assert page.locator('.stack').count()>5
+ page.evaluate("[...document.querySelectorAll('.stack')].find(e=>/Docio Rosado/.test(e.textContent)).click()")
+ assert page.locator('.node').count()>before and page.locator('.fold').count()==1
+ page.evaluate("document.querySelector('.fold').click()")
+ assert page.locator('.node').count()==before and page.locator('.fold').count()==0
+ # Family lines never share the same stretch of a row.
+ mixed=page.evaluate('''()=>{const {land}=territories(people.map((_,i)=>i),relations(people.map((_,i)=>i),links)),rows=new Map(),out=[]
+for(const e of [...document.querySelectorAll('.node')].sort((a,b)=>a.offsetLeft-b.offsetLeft)){const y=e.offsetTop,v=rows.get(y)||[];rows.set(y,v);const n=land.get(+e.dataset.id);if(v.at(-1)!==n)v.push(n)}
+for(const v of rows.values())if(new Set(v).size<v.length)out.push(v);return out}''')
+ assert not mixed,mixed
  page.reload()
  assert page.locator('.filming').count()==0
  # A long story stays inside the window and scrolls to its end.
