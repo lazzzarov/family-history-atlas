@@ -105,17 +105,18 @@ return [...document.querySelectorAll('.node:not(.stack)')].map(e=>+e.dataset.id)
  # One press opens a side branch and another closes it.
  before=page.locator('.node').count();assert page.locator('.stack').count()>5
  page.evaluate("[...document.querySelectorAll('.stack')].find(e=>/Docio Rosado/.test(e.textContent)).click()")
- assert page.locator('.node').count()>before and page.locator('.fold').count()==1
- page.evaluate("document.querySelector('.fold').click()")
- assert page.locator('.node').count()==before and page.locator('.fold').count()==0
+ assert page.locator('.node').count()>before and page.locator('.fold:not([data-shut=crown])').count()==1
+ page.evaluate("document.querySelector('.fold:not([data-shut=crown])').click()")
+ assert page.locator('.node').count()==before and page.locator('.fold:not([data-shut=crown])').count()==0
  # The oldest royal couple keeps its ancestors in one bubble; each of them still has a complete fan.
- assert page.evaluate("[...document.querySelectorAll('.stack')].some(e=>/Enrique II/.test(e.textContent)&&+e.dataset.count>300)")
- # The royal bubble opens in two steps: the main lines first, then everybody.
- page.evaluate("[...document.querySelectorAll('.stack')].find(e=>/^.\\d+Antepasados/.test(e.textContent)).click()")
- assert page.locator('.node').count()==before+page.evaluate('bundle.trunk.length')
+ assert page.evaluate("[...document.querySelectorAll('.stack')].some(e=>/Otros antepasados de Enrique II/.test(e.textContent)&&+e.dataset.count>200)")
+ # The main royal lines are part of the direct line; the rest waits in a bubble, and all of them fold into one.
+ assert page.evaluate("bundle.trunk.every(i=>document.querySelector(`.node[data-id='${i}']`))")
  page.evaluate("[...document.querySelectorAll('.stack')].find(e=>/Otros antepasados/.test(e.textContent)).click()")
- assert page.locator('.node').count()>before+300
+ assert page.locator('.node').count()>before+200
  page.evaluate("document.querySelector('[data-shut=crown]').click()")
+ assert page.locator('.node').count()==before-page.evaluate('bundle.trunk.length')
+ page.evaluate("[...document.querySelectorAll('.stack')].find(e=>+e.dataset.count>300).click()")
  assert page.locator('.node').count()==before
  # Each bubble says how many people it holds, and "whole family" brings all of them out.
  held=page.evaluate("[...document.querySelectorAll('.stack')].reduce((n,e)=>n+ +e.dataset.count-1,0)")

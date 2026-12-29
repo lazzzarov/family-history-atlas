@@ -110,7 +110,7 @@ function drawFan(){
 // Classic tree: index.html decides who is shown and where; this draws and animates it.
 const cards=new Map(),caps=new Map(),folds=new Map(),wires=new Map(),stacks=new Map()
 // The tree starts with the direct line only. Everybody beside it waits in a bubble: brothers and sisters with their families, or other marriages.
-const everyone=()=>treeState.open.size===N&&treeState.wide===true,firm=k=>treeState.wide===true||treeState.wide instanceof Set&&treeState.wide.has(k)
+const everyone=()=>treeState.open.size===N&&treeState.wide===true,firm=k=>treeState.wide===true||(treeState.wide instanceof Set?treeState.wide.has(k):treeState.wide===undefined&&k==='crown'),opened=()=>treeState.wide instanceof Set?treeState.wide:treeState.wide=new Set(firm('crown')?['crown']:[])
 const bare=i=>plain(i).replace(/\s*\(.*?\)/g,'').replace(/, .*/,'')
 // Who stays in sight: the ancestors of the starting person, their brothers and sisters, and the way to whoever is chosen
 function spine(){
@@ -139,9 +139,9 @@ function fold(ids){
   if(regal.has(focusId)){const from=new Map([[focusId,-1]]);for(const [i] of from){if(crown.includes(i)){for(let j=i;j>=0;j=from.get(j))path.add(j);break}for(const c of down[i])if(!from.has(c)&&(regal.has(c)||crown.includes(c)))from.set(c,i)}}
   const g={k:'crown',ps:[...crown],near:crown[0],n:throne.length,up:true,first:throne[0]};groups.push(g)
   if(!firm('crown')){g.title=L('Antepasados de ','Ancestors of ')+names;g.sub=L('Hasta el año 500','Back to the year 500');const inside=throne.filter(i=>!path.has(i));hide(g,inside,crown.flatMap(i=>up[i]).find(i=>inside.includes(i))??inside[0])}
-  else{const seen=i=>crown.includes(i)||trunk.has(i)||path.has(i),rest=throne.filter(i=>!seen(i)),card=rest.filter(i=>down[i].some(c=>here.has(c)&&seen(c))).sort((a,b)=>people[a][1]-people[b][1]||b-a)[0]
+  else{const seen=i=>crown.includes(i)||trunk.has(i)||path.has(i),rest=throne.filter(i=>!seen(i)),shown=throne.find(seen),card=rest.filter(i=>down[i].some(c=>here.has(c)&&seen(c))).sort((a,b)=>people[a][1]-people[b][1]||b-a)[0]
    if(card!=null){const child=down[card].find(c=>here.has(c)&&seen(c)),q={k:'crown2',ps:[child],near:child,n:rest.length,up:true,first:card};groups.push(q)
-    if(!firm('crown2')){q.title=L('Otros antepasados de ','Other ancestors of ')+names;q.sub=L('Ramas secundarias','Side lines');hide(q,rest,card)}}}}
+    if(!firm('crown2')){if(shown!=null)g.first=shown;else groups.splice(groups.indexOf(g),1);q.title=L('Otros antepasados de ','Other ancestors of ')+names;q.sub=L('Ramas secundarias','Side lines');hide(q,rest,card)}}}}
  for(const {k,kind,near,card,all} of sides(spine())){
   const inside=all.filter(i=>here.has(i));if(!inside.length||!here.has(near))continue
   const first=here.has(card)?card:inside[0],mine=kind==='s'?inside.filter(i=>sibs[near].includes(i)):inside,ps=(kind==='s'?up[first]:[near]).filter(i=>here.has(i)),g={k,near,first,n:mine.length,ps:ps.length?ps:[near]};groups.push(g)
@@ -201,7 +201,7 @@ toggleParents=i=>{
  const a=spots.get(i),t=d3.zoomTransform($('canvas')),group=treeState.groups.get(i),on=group.some(j=>treeState.open.has(j))
  for(const j of group)on?treeState.open.delete(j):treeState.open.add(j)
  // The pressed person must not slip into a bubble when the relative they hang from appears
- const mine=!on&&treeState.wide!==true&&sides(spine()).find(g=>g.all.includes(i));if(mine){if(!(treeState.wide instanceof Set))treeState.wide=new Set();treeState.wide.add(mine.k)}
+ const mine=!on&&treeState.wide!==true&&sides(spine()).find(g=>g.all.includes(i));if(mine){opened().add(mine.k)}
  const before=cards.get(i),x=before.offsetLeft,y=before.offsetTop
  // The pressed card stays under the finger while its ancestors appear above it
  branchView(people.map((_,i)=>i),links)
@@ -211,10 +211,12 @@ toggleParents=i=>{
 // Opens or folds one side branch; the person it hangs from stays where they were
 function spread(el){
  const k=el.dataset.fold||el.dataset.shut,p=+el.dataset.near,a=spots.get(p),t=d3.zoomTransform($('canvas'));shut()
- if(treeState.wide===true){const all=new Set([...folds.keys()]);treeState.wide=all}else if(!(treeState.wide instanceof Set))treeState.wide=new Set()
+ if(treeState.wide===true){const all=new Set([...folds.keys()]);treeState.wide=all}else opened()
  el.dataset.shut?treeState.wide.delete(k):treeState.wide.add(k)
  if(el.dataset.shut==='crown')treeState.wide.delete('crown2')
- const [x,y]=a,b=drawTree().get(p);stage.call(zoomer.transform,t.translate(x-b[0],y-b[1]));light();chrome()}
+ const [x,y]=a,b=drawTree().get(p);stage.call(zoomer.transform,t.translate(x-b[0],y-b[1]));light();chrome()
+ // Seen from far away, the whole tree is framed again: what just opened may lie beyond the edge
+ if(t.k<.27)show(box,700,1.05)}
 
 // The timeline and the path share one format: a year that counts, a coloured line and one step after another
 function march(title,lead,steps,jump){
@@ -527,7 +529,7 @@ $('who').oninput=()=>{const q=norm($('who').value.trim());$('hits').innerHTML=q.
 $('hits').onclick=e=>{const j=e.target.closest('[data-step]');if(j){$('who').value='';$('hits').innerHTML='';return document.querySelectorAll('.step')[+j.dataset.step].scrollIntoView({block:'center',behavior:'instant'})}const o=e.target.closest('[data-doc]');if(o){const d=DOCS.find(d=>d.id===o.dataset.doc);$('who').value='';$('hits').innerHTML='';return look(d,[d])}const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;$('who').value='';$('hits').innerHTML='';if(mode==='bubbles'&&docsOf[i].length)return bloom(i);if(mode==='fan'&&!spots.has(i)){if(root&&routes[i]){root=0;render()}else{change('tree');return setTimeout(()=>open(i,true),400)}}open(i,true)}
 $('replay').onclick=play;$('skip').onclick=()=>film?.()
 for(const k of ['pointerdown','wheel'])$('canvas').addEventListener(k,()=>film?.(),{capture:true,passive:true})
-$('unfold').onclick=()=>{shut();hotLine=-1;const all=everyone();if(all){treeState.wide=new Set();render()}else setAllOpen(!all)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();shut();hotLine=-1;own();chrome();show(box,900,1.1)}
+$('unfold').onclick=()=>{shut();hotLine=-1;const all=everyone();if(all){treeState.wide=undefined;render()}else setAllOpen(!all)};$('z-in').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1.5);$('z-out').onclick=()=>stage.transition().duration(still?0:280).call(zoomer.scaleBy,1/1.5);$('z-fit').onclick=()=>{wilt();shut();hotLine=-1;own();chrome();show(box,900,1.1)}
 addEventListener('keydown',e=>{if(looking){if(e.key==='Escape')return unlook();const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&around.length>1)look(around[(around.indexOf(looking)+k+around.length)%around.length]);return}
  if(e.key==='Escape'){film?.();if(bloomed>=0&&chosen<0){wilt();show(box,900,1.1)}shut();$('hits').innerHTML=''}});let later;addEventListener('resize',()=>{clearTimeout(later);later=setTimeout(()=>{if((tab==='Tree'||mode==='bubbles'&&bloomed<0)&&chosen<0&&!film)show(box,0,1.1)},200)})
 addEventListener('hashchange',()=>{const m=START[location.hash];if(m){tab=tabOf(m);telling=true;if(m===mode)render();else change(m)}})
