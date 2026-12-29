@@ -63,7 +63,7 @@ This repository is public. Living relatives are included and worth searching for
 
 ## Rosado · Mayoralgo
 
-- Ancestors of Henry II of England follow the Henry Project (fasg.org); those of Eleanor follow Wikipedia and Wikidata. Added only people with a date or a dated relative. Stopped at Ealhmund of Kent (784), Arnulf of Metz (about 613) and Fergus of Dál Riata (about 500): beyond them the pedigrees are legend. Rollo's parents are left out because only the sagas name them. `crown` in family.json lists the couple whose ancestors stay folded.
+- Ancestors of Henry II of England follow the Henry Project (fasg.org); those of Eleanor follow Wikipedia and Wikidata. Added only people with a date or a dated relative. Stopped at Ealhmund of Kent (784), Arnulf of Metz (about 613) and Fergus of Dál Riata (about 500): beyond them the pedigrees are legend. Rollo's parents are left out because only the sagas name them. `crown` in family.json lists the couple whose ancestors stay folded; `trunk` lists the main lines shown when their bubble is opened, before everybody.
 
 - *La Casa de Ovando* (1991) takes Joaquín de Ovando back to a Fernán Blázquez named in a 1443 partition. The link to the older Blázquez is the author's opinion, not proof (p. 30).
 

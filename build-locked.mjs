@@ -27,6 +27,7 @@ export function scope(data,allowed){
   journeys:data.journeys.filter(j=>core.has(j.person)).map(j=>({...j,person:to(j.person)})),
   lines:allowed.map(n=>({...data.lines[n],people:data.lines[n].people.map(to)})),sets,docs:some(data.docs).map(d=>kept.has(d.set)?d:{...d,set:undefined}),life:some(data.life),
   // People with a parent outside this copy, so the fan does not draw them as undiscovered
+  trunk:(data.trunk||[]).filter(has).map(to),
   crown:(data.crown||[]).every(has)?(data.crown||[]).map(to):[],
   partial:[...new Set(edges.filter(e=>e.type==='parent'&&has(e.a)&&!has(e.b)).map(e=>to(e.a)))]}
  const used=new Set([...out.tree.members.flatMap(m=>[m.birthplace,m.deathplace]),...out.events.map(e=>e.place),...out.life.map(e=>e.place),...out.journeys.flatMap(j=>j.stops.map(s=>s.place))])

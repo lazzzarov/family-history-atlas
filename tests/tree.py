@@ -110,6 +110,13 @@ return [...document.querySelectorAll('.node:not(.stack)')].map(e=>+e.dataset.id)
  assert page.locator('.node').count()==before and page.locator('.fold').count()==0
  # The oldest royal couple keeps its ancestors in one bubble; each of them still has a complete fan.
  assert page.evaluate("[...document.querySelectorAll('.stack')].some(e=>/Enrique II/.test(e.textContent)&&+e.dataset.count>300)")
+ # The royal bubble opens in two steps: the main lines first, then everybody.
+ page.evaluate("[...document.querySelectorAll('.stack')].find(e=>/^.\\d+Antepasados/.test(e.textContent)).click()")
+ assert page.locator('.node').count()==before+page.evaluate('bundle.trunk.length')
+ page.evaluate("[...document.querySelectorAll('.stack')].find(e=>/Otros antepasados/.test(e.textContent)).click()")
+ assert page.locator('.node').count()>before+300
+ page.evaluate("document.querySelector('[data-shut=crown]').click()")
+ assert page.locator('.node').count()==before
  # Each bubble says how many people it holds, and "whole family" brings all of them out.
  held=page.evaluate("[...document.querySelectorAll('.stack')].reduce((n,e)=>n+ +e.dataset.count-1,0)")
  assert before+held==page.evaluate('people.length')

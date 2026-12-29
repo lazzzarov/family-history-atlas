@@ -48,7 +48,7 @@ zoomer.filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button)
 let waiting=false
 function sharpen(){if(waiting)return;waiting=true;requestAnimationFrame(()=>{waiting=false;for(const x of document.querySelectorAll('.lbl'))x.classList.toggle('far',x.dataset.f*scale<4.6)})}
 const area=()=>[$('canvas').clientWidth,$('canvas').clientHeight],small=()=>innerWidth<=850
-function show(b,ms=800,max=5){const [w,h]=area(),top=small()?84:66,low=small()?mode==='tree'||mode==='fan'?150:170:mode==='tree'?116:92,k=Math.max(.015,Math.min(max,(w-40)/(b[2]-b[0]),(h-top-low)/(b[3]-b[1])))
+function show(b,ms=800,max=5){const [w,h]=area(),top=small()?84:66,low=small()?mode==='tree'||mode==='fan'?150:170:mode==='tree'?152:92,k=Math.max(.015,Math.min(max,(w-40)/(b[2]-b[0]),(h-top-low)/(b[3]-b[1])))
  const t=d3.zoomIdentity.translate(w/2-k*(b[0]+b[2])/2,top+(h-top-low)/2-k*(b[1]+b[3])/2).scale(k);(ms&&!still?stage.transition().duration(ms).ease(d3.easeCubicInOut):stage).call(zoomer.transform,t)}
 
 // Small picture of the whole, with a frame around what is on screen. Drag it to travel.
@@ -133,10 +133,15 @@ function sides(keep){
  return [...found.values()]}
 function fold(ids){
  const here=new Set(ids),gone=new Set(),groups=[];stacks.clear();const crown=CROWN.filter(i=>here.has(i)),throne=ids.filter(i=>regal.has(i))
- if(crown.length&&throne.length){const g={k:'crown',ps:[...crown],near:crown[0],n:throne.length,up:true,first:throne[0]};groups.push(g)
-  if(!firm(g.k)){const path=new Set();if(regal.has(focusId)){const from=new Map([[focusId,-1]]);for(const [i] of from){if(crown.includes(i)){for(let j=i;j>=0;j=from.get(j))path.add(j);break}for(const c of down[i])if(!from.has(c)&&(regal.has(c)||crown.includes(c)))from.set(c,i)}}
-   const card=crown.flatMap(i=>up[i]).find(i=>here.has(i)&&!path.has(i)),inside=throne.filter(i=>!path.has(i));g.all=inside;g.card=card;for(const i of inside)if(i!==card)gone.add(i)
-   g.title=L('Antepasados de ','Ancestors of ')+crown.map(i=>plain(i).replace(/,.*| de Inglaterra/,'')).join(L(' y ',' and '));g.sub=L('Hasta el año 500','Back to the year 500');stacks.set(card,g)}}
+ if(crown.length&&throne.length){
+  // Three steps: one bubble, then the main royal lines, then everybody
+  const path=new Set(),trunk=new Set(bundle?.trunk||[]),names=crown.map(i=>plain(i).replace(/,.*| de Inglaterra/,'')).join(L(' y ',' and ')),hide=(g,inside,card)=>{g.all=inside;g.card=card;for(const i of inside)if(i!==card)gone.add(i);stacks.set(card,g)}
+  if(regal.has(focusId)){const from=new Map([[focusId,-1]]);for(const [i] of from){if(crown.includes(i)){for(let j=i;j>=0;j=from.get(j))path.add(j);break}for(const c of down[i])if(!from.has(c)&&(regal.has(c)||crown.includes(c)))from.set(c,i)}}
+  const g={k:'crown',ps:[...crown],near:crown[0],n:throne.length,up:true,first:throne[0]};groups.push(g)
+  if(!firm('crown')){g.title=L('Antepasados de ','Ancestors of ')+names;g.sub=L('Hasta el año 500','Back to the year 500');const inside=throne.filter(i=>!path.has(i));hide(g,inside,crown.flatMap(i=>up[i]).find(i=>inside.includes(i))??inside[0])}
+  else{const seen=i=>crown.includes(i)||trunk.has(i)||path.has(i),rest=throne.filter(i=>!seen(i)),card=rest.filter(i=>down[i].some(c=>here.has(c)&&seen(c))).sort((a,b)=>people[a][1]-people[b][1]||b-a)[0]
+   if(card!=null){const child=down[card].find(c=>here.has(c)&&seen(c)),q={k:'crown2',ps:[child],near:child,n:rest.length,up:true,first:card};groups.push(q)
+    if(!firm('crown2')){q.title=L('Otros antepasados de ','Other ancestors of ')+names;q.sub=L('Ramas secundarias','Side lines');hide(q,rest,card)}}}}
  for(const {k,kind,near,card,all} of sides(spine())){
   const inside=all.filter(i=>here.has(i));if(!inside.length||!here.has(near))continue
   const first=here.has(card)?card:inside[0],mine=kind==='s'?inside.filter(i=>sibs[near].includes(i)):inside,ps=(kind==='s'?up[first]:[near]).filter(i=>here.has(i)),g={k,near,first,n:mine.length,ps:ps.length?ps:[near]};groups.push(g)
@@ -208,6 +213,7 @@ function spread(el){
  const k=el.dataset.fold||el.dataset.shut,p=+el.dataset.near,a=spots.get(p),t=d3.zoomTransform($('canvas'));shut()
  if(treeState.wide===true){const all=new Set([...folds.keys()]);treeState.wide=all}else if(!(treeState.wide instanceof Set))treeState.wide=new Set()
  el.dataset.shut?treeState.wide.delete(k):treeState.wide.add(k)
+ if(el.dataset.shut==='crown')treeState.wide.delete('crown2')
  const [x,y]=a,b=drawTree().get(p);stage.call(zoomer.transform,t.translate(x-b[0],y-b[1]));light();chrome()}
 
 // The timeline and the path share one format: a year that counts, a coloured line and one step after another

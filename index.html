@@ -403,7 +403,7 @@ function territories(ids,r){
 }
 // Orders each row so couples touch, ancestors stand above their own child and brothers and sisters stay together.
 function arrange(ids,r){
- const gen=i=>people[i][1],levels=[...new Set(ids.map(gen))].sort((a,b)=>b-a),{land,order,root}=territories(ids,r),x=new Map(),lanes=[]
+ const gen=i=>people[i][1],levels=[...new Set(ids.map(gen))].sort((a,b)=>b-a),{land,order,root}=territories(ids,r),x=new Map(),lanes=[],direct=reach([root],i=>r.parents.get(i))
  const born=i=>+(current?.members[i]?.birth||'').slice(0,4)||9999,placed=new Set(),held=new Set(),guest=new Map()
  let row
  const here=(i,j)=>land.get(i)===land.get(j),free=i=>!placed.has(i)&&!held.has(i)
@@ -411,6 +411,9 @@ function arrange(ids,r){
  const mates=i=>{const kids=j=>r.children.get(j).filter(c=>r.children.get(i).includes(c)),first=j=>Math.min(...kids(j).map(born))
   return r.partners.get(i).filter(j=>here(i,j)&&free(j)&&gen(j)===gen(i)).sort((a,b)=>!kids(a).length-!kids(b).length||first(a)-first(b))}
  const rooted=i=>r.parents.get(i).some(p=>here(i,p))||r.siblings.get(i).some(p=>here(i,p))
+ // Steps from someone up to the nearest ancestor they share with another person
+ const lineage=new Map(),above=i=>{if(!lineage.has(i))lineage.set(i,reach([i],j=>r.parents.get(j)));return lineage.get(i)}
+ const kinship=(i,j)=>{const own=above(j),steps=new Map([[i,0]]);for(const [k,n] of steps){if(own.has(k))return n;for(const p of r.parents.get(k))if(!steps.has(p))steps.set(p,n+1)}return 99}
  // How many cousins hang from someone's side of the family
  const hang=(i,seen=new Set())=>{if(seen.has(i))return 0;seen.add(i);return r.siblings.get(i).reduce((n,j)=>n+r.children.get(j).length,0)+r.parents.get(i).reduce((n,p)=>n+(here(i,p)?hang(p,seen):0),0)}
  const line=v=>[...v].sort((a,b)=>r.partners.get(a).some(j=>here(a,j)&&free(j)&&rooted(j))-r.partners.get(b).some(j=>here(b,j)&&free(j)&&rooted(j))||born(a)-born(b)||a-b)
@@ -418,7 +421,8 @@ function arrange(ids,r){
  const down=(i,side='')=>{
   if(!free(i)&&!held.has(i)||placed.has(i))return
   const ms=mates(i),left=side==='R'?[...ms].reverse():side==='L'?[]:ms.filter((_,k)=>k%2).reverse(),right=side==='R'?[]:side==='L'?ms:ms.filter((_,k)=>k%2===0)
-  const child=c=>here(i,c)&&free(c),bring=m=>{if(rooted(m))up(m,'L');else put(m)}
+  // Ancestors are placed on the way up, never as somebody's cousins; otherwise families who share a forebear would swap sides
+  const child=c=>here(i,c)&&free(c)&&!direct.has(c),bring=m=>{if(rooted(m))up(m,'L');else put(m)}
   const kids=line(r.children.get(i).filter(child)),of=m=>kids.filter(c=>r.parents.get(c).includes(m))
   const solo=kids.filter(c=>!ms.some(m=>r.parents.get(c).includes(m)))
   for(const m of ms)held.add(m)
@@ -439,6 +443,8 @@ function arrange(ids,r){
   if(ps.length===2&&gen(ps[0])===gen(ps[1])){
    // The parent with more nephews and nieces stands on the outside.
    let [a,b]=ps;const more=hang(a)-hang(b);if(side==='L'&&more>0||side==='R'&&more<0)[a,b]=[b,a]
+   // A parent who shares a forebear with the partner's family stands on the partner's side
+   if(side){const mate=r.partners.get(i).find(j=>here(i,j)&&direct.has(j)),x=mate==null?0:kinship(a,mate)-kinship(b,mate);if(x&&(side==='R')===(x<0))[a,b]=[b,a]}
    // Whoever married in goes right beside their partner, before any cousins.
    if(!rooted(b))guest.set(a,b);else if(!rooted(a))guest.set(b,a)
    if(!guest.has(b))up(a,'R');middle();if(!guest.has(a))up(b,'L')
@@ -448,7 +454,7 @@ function arrange(ids,r){
  for(const n of order){
   row=new Map(levels.map(g=>[g,[]]));const all=ids.filter(i=>land.get(i)===n)
   // Start from the youngest person on the direct line; anyone not reached from there follows.
-  const direct=reach([root],i=>r.parents.get(i)),mine=all.filter(i=>direct.has(i)).sort((a,b)=>gen(a)-gen(b)||a-b)
+  const mine=all.filter(i=>direct.has(i)).sort((a,b)=>gen(a)-gen(b)||a-b)
   const start=mine[0];if(start!=null){const j=r.partners.get(start).find(j=>!here(start,j)&&direct.has(j));up(start,j==null?'':order.indexOf(land.get(j))<order.indexOf(n)?'L':'R')}
   for(const i of [...all].sort((a,b)=>gen(a)-gen(b)))if(!placed.has(i)){held.clear();up(i)}
   const rows=levels.map(g=>row.get(g));settle(rows);lanes.push(rows)

@@ -32,7 +32,8 @@ export function check(data){
   j.stops.forEach((s,k)=>ok(/^https:\/\//.test(s.url)&&(!k||s.year>=j.stops[k-1].year),'Bad stop: '+s.text))
  }
  for(const e of data.life||[])ok(e.people.length&&e.people.every(i=>i<n)&&/^\d{4}(-\d\d){0,2}$/.test(e.date),'Bad life event: '+e.text)
- ok((data.crown||[]).every(i=>i<n),'Bad crown')
+ ok((data.trunk||[]).every(i=>i<n),'Bad trunk')
+ok((data.crown||[]).every(i=>i<n),'Bad crown')
 for(const x of data.docs||[])ok(x.people.length&&x.people.every(i=>i<n)&&x.images.every(f=>existsSync('site/docs/'+f[0]))&&(x.kind==='photo'&&!x.url||/^https:/.test(x.url)),'Bad document: '+x.id)
  if(data.world){const {facts,contexts,sets,maps}=data.world,docs=new Set(data.docs.map(d=>d.id)),stories=new Set(data.sets.map(s=>s.id))
   for(const f of facts)ok(contexts[f.c]&&f.t.length===2&&f.e.every(e=>e.t.length===2)&&[f.map,f.before].every(k=>!k||maps[k])&&f.o>=f.y&&f.o<f.y+1,'Bad historical date: '+f.t[0])
