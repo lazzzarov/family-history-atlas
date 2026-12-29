@@ -296,3 +296,16 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Muerte de Lupu Lesner: CSIER, Bucarest, registro de difuntos de Piatra Neamț 1905–1922, VI 41 J
 - [ ] Expediente de la fábrica: registro mercantil de Miercurea Ciuc, 1942 (archivo de Harghita)
 - [ ] Inventario 3453 de los Archivos Nacionales (bosques y aserraderos judíos incautados en 1940): buscar Lessner, Făinaru y Grünberg
+
+## Después de J1, J3, J4, J5 y J6 (29 de diciembre de 2026)
+- [ ] **Partida literal de defunción de José María Díez Posada**, Registro Civil de Madrid, 26 o 27 de febrero de 1983: nombra a sus padres y su pueblo
+- [ ] Partida literal de su boda, Madrid, hacia el 11 de noviembre de 1941
+- [ ] Cementerio de la Almudena: expediente de la sepultura de María Gloria Díez Posada, enterrada el 18 de diciembre de 1945
+- [ ] **Centro de FamilySearch, Docio.** Grupo 8037044: boda de Gaspar y María Pardo, 26-9-1731; boda de Gaspar y Teresa Fernández, h. 1733–1735; entierro de María Pardo, 1732–1735. Grupo 8037045: boda de Joaquín y Francisca Sánchez, 13-7-1777. Grupo 8037046: boda de Santos Docio y Teresa Mateos, 18-2-1705; bautismo de Gaspar, 1705–1712
+- [ ] Pedir a Edgar Hauster las defunciones Lesner de Rădăuți (1882, 1883, 1887, 1914, 1929) y el nacimiento de Emanoil (1881, p. 156, 21a). Desde 2019 hay también una base de nacimientos 1857–1929: https://czernowitz.blogspot.com/2016/12/the-radautz-vital-records-index.html
+- [ ] Tecuci, archivo de Galați: defunciones de Noe Zilberman (1888, acta 64) y de Tarla (1895, acta 261): nombrarían a sus padres
+- [ ] Boda de Hanța Lesner, Fălticeni, 26-1-1878, acta 17: https://descopera.arhivelenationale.ro/cota/?cid=14484122
+- [ ] Leon: páginas cerradas de Arcanum (boletín de policía de 1939, pp. 703–705 y 796; Buletinul Muncii 1929, p. 675). La búsqueda por palabras no lo encuentra en la lista de 1939
+- [ ] USHMM irn610264, comunidades judías de Rumanía, digitalizada: ver si incluye Bârlad
+- [ ] Preguntar a los gestores del árbol de Geni por la familia de Clara y Avram Cohen
+- [ ] Falta el resultado de J2 (Kaner y Bercu)

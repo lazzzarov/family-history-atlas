@@ -1,6 +1,6 @@
 # What we have learned
 
-Updated 28 December 2026. The site has 866 people: 437 are backed by a source that states the fact, 91 come from the family, 304 are probable and 34 are only possible.
+Updated 29 December 2026. The site has 898 people: 438 are backed by a source that states the fact, 91 come from the family, 326 are probable and 43 are only possible.
 
 This repository is public. Living relatives are included and worth searching for: record their names and relationships, never addresses, contact details or exact birth dates.
 
@@ -51,7 +51,8 @@ This repository is public. Living relatives are included and worth searching for
 ## Docio
 
 - The index makes Virgilio's paternal grandparents uncle and half-niece: Julián and Juana's father Gervasio were both sons of Andrés Docio Cordero.
-- The surname was "de Ocio" in Moral de la Reina from 1736. The Italian origin now looks unlikely, but no record names a birthplace.
+- The line reaches Gaspar de Ocio and María Pardo, married in 1731 (index). His father was possibly Santos Docio, married in 1705. Gaspar's property is described on an original page of the 1752 Ensenada survey.
+- The surname is spelled Docio (1705), Dozio (1731), Dozeo (1732), de Ocio (1738) and Docio again. No record names a birthplace. Docio families lived in nearby Cuenca de Campos from 1642.
 
 - Moral de la Reina (Valladolid) is the best place to look. An Andrés Docio lived there in 1864 and a Bartolomé Cantero Sánchez in 1871. Neither is linked to the family.
 - An index lists a marriage of Felipe Cantero and Felipa Valdivieso there. They could be Priscila's parents.
@@ -59,7 +60,7 @@ This repository is public. Living relatives are included and worth searching for
 ## Díez Mestre
 
 - An Anacleto Mestre was in business in Medina del Campo in 1891, three years before Demetrio was born there. An Anacleto Mestre Fernández appears in a 1938 gazette. They could be Demetrio's father and brother. No document says so.
-- Not found: the first name of Demetrio's wife (surname Carretero), and the origin of José María Díez Posadas.
+- Not found: the first name of Demetrio's wife (surname Carretero), and the origin of José María Díez Posadas. He died in Madrid on 26 or 27 February 1983 and lies in Demetrio's vault at the Almudena. His sister Gloria was his bridesmaid in 1941. His death certificate would name his parents.
 
 ## Rosado · Mayoralgo
 
