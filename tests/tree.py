@@ -99,7 +99,10 @@ return out}''')
  assert page.evaluate("[...document.querySelectorAll('.node')].length>300&&[...document.querySelectorAll('.node')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})")
  page.click('#legend [data-line="2"]')
  assert page.locator('.node.own').count()==page.evaluate('[...document.querySelectorAll(".node")].filter(e=>lineOf(+e.dataset.id)===2).length')
- # Large groups of brothers and sisters start folded; one press opens a group and another closes it.
+ # The tree starts with the direct line: everybody on screen is an ancestor, a brother or sister of the starting person, or a bubble.
+ assert not page.evaluate('''()=>{const line=new Set([0]);for(const i of line)for(const e of links)if(kind(e)==='parent'&&e[0]===i)line.add(e[1]);const ps=[...links].filter(e=>kind(e)==='parent'&&e[0]===0).map(e=>e[1])
+return [...document.querySelectorAll('.node:not(.stack)')].map(e=>+e.dataset.id).filter(i=>!line.has(i)&&!ps.every(p=>links.some(e=>kind(e)==='parent'&&e[0]===i&&e[1]===p))).map(plain)}''')
+ # One press opens a side branch and another closes it.
  before=page.locator('.node').count();assert page.locator('.stack').count()>5
  page.evaluate("[...document.querySelectorAll('.stack')].find(e=>/Docio Rosado/.test(e.textContent)).click()")
  assert page.locator('.node').count()>before and page.locator('.fold').count()==1

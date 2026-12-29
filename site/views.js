@@ -109,31 +109,50 @@ function drawFan(){
 
 // Classic tree: index.html decides who is shown and where; this draws and animates it.
 const cards=new Map(),caps=new Map(),folds=new Map(),wires=new Map(),stacks=new Map()
-// Five or more brothers and sisters away from the direct line become one card, with their partners and descendants.
-const everyone=()=>treeState.open.size===N&&treeState.wide===true,MANY=5,firm=k=>treeState.wide===true||treeState.wide instanceof Set&&treeState.wide.has(k)
+// The tree starts with the direct line only. Everybody beside it waits in a bubble: brothers and sisters with their families, or other marriages.
+const everyone=()=>treeState.open.size===N&&treeState.wide===true,firm=k=>treeState.wide===true||treeState.wide instanceof Set&&treeState.wide.has(k)
+const bare=i=>plain(i).replace(/\s*\(.*?\)/g,'').replace(/, .*/,'')
+// Who stays in sight: the ancestors of the starting person, their brothers and sisters, and the way to whoever is chosen
+function spine(){
+ const keep=new Set([...people.keys()].filter(i=>routes[i]));for(const i of sibs[0])if(up[i].join()===up[0].join())keep.add(i)
+ if(!keep.has(focusId)){const from=new Map([[focusId,-1]]);let end=-1
+  for(const [i] of from){if(routes[i]){end=i;break}for(const j of [...up[i],...mates[i],...sibs[i],...down[i]])if(!from.has(j))from.set(j,i)}
+  for(let i=end;i>=0;i=from.get(i))keep.add(i);for(const i of reach([focusId],i=>up[i]))keep.add(i);keep.add(focusId)}
+ return keep}
+// Everyone else, gathered by the person they hang from
+function sides(keep){
+ const seen=new Set(keep),found=new Map(),full=(a,b)=>!up[a].length||!up[b].length||up[a].every(p=>up[b].includes(p))||up[b].every(p=>up[a].includes(p))
+ for(let i=0;i<N;i++)if(!seen.has(i)){
+  const all=[...reach([i],j=>[...up[j],...down[j],...mates[j],...sibs[j]].filter(q=>!keep.has(q)))];all.forEach(j=>seen.add(j))
+  const ties=[];for(const j of all){
+   for(const q of sibs[j])if(keep.has(q)){if(full(j,q))ties.push([0,q,j,'s']);else for(const p of up[j])if(up[q].includes(p)&&keep.has(p))ties.push([2,p,j,'m'])}
+   for(const q of mates[j])if(keep.has(q))ties.push([1,q,j,'m']);for(const q of up[j])if(keep.has(q))ties.push([3,q,j,'c']);for(const q of down[j])if(keep.has(q))ties.push([4,q,j,'p'])}
+  if(!ties.length)continue
+  ties.sort((a,b)=>a[0]-b[0]||!routes[a[1]]-!routes[b[1]]||!up[a[2]].length-!up[b[2]].length||a[1]-b[1])
+  const [,near,card,kind]=ties[0],k=kind+near,g=found.get(k)||{k,kind,near,card,all:[]};g.all.push(...all);if(!up[g.card].length&&up[card].length&&kind==='s')g.card=card;found.set(k,g)}
+ return [...found.values()]}
 function fold(ids){
- const here=new Set(ids),r=relations(ids,links.filter(e=>here.has(e[0])&&here.has(e[1]))),keep=reach([0,focusId],i=>r.parents.get(i)||[]),gone=new Set(),groups=[],byPair=new Map();stacks.clear();const crown=CROWN.filter(i=>here.has(i)),throne=ids.filter(i=>regal.has(i))
- if(crown.length&&throne.length){const k=[...crown].sort((a,b)=>a-b).join(),g={k,ps:[...crown],n:throne.length,up:true,first:throne[0]};groups.push(g)
-  if(!firm(k)){const path=new Set();if(regal.has(focusId)){const from=new Map([[focusId,-1]]);for(const [i] of from){if(crown.includes(i)){for(let j=i;j>=0;j=from.get(j))path.add(j);break}for(const c of r.children.get(i)||[])if(!from.has(c)&&(regal.has(c)||crown.includes(c)))from.set(c,i)}}
-   const card=crown.flatMap(i=>r.parents.get(i)).find(i=>!path.has(i)),inside=throne.filter(i=>!path.has(i));g.all=inside;g.card=card;for(const i of inside)if(i!==card)gone.add(i)
+ const here=new Set(ids),gone=new Set(),groups=[];stacks.clear();const crown=CROWN.filter(i=>here.has(i)),throne=ids.filter(i=>regal.has(i))
+ if(crown.length&&throne.length){const g={k:'crown',ps:[...crown],near:crown[0],n:throne.length,up:true,first:throne[0]};groups.push(g)
+  if(!firm(g.k)){const path=new Set();if(regal.has(focusId)){const from=new Map([[focusId,-1]]);for(const [i] of from){if(crown.includes(i)){for(let j=i;j>=0;j=from.get(j))path.add(j);break}for(const c of down[i])if(!from.has(c)&&(regal.has(c)||crown.includes(c)))from.set(c,i)}}
+   const card=crown.flatMap(i=>up[i]).find(i=>here.has(i)&&!path.has(i)),inside=throne.filter(i=>!path.has(i));g.all=inside;g.card=card;for(const i of inside)if(i!==card)gone.add(i)
    g.title=L('Antepasados de ','Ancestors of ')+crown.map(i=>plain(i).replace(/,.*| de Inglaterra/,'')).join(L(' y ',' and '));g.sub=L('Hasta el año 500','Back to the year 500');stacks.set(card,g)}}
- for(const i of ids){const ps=r.parents.get(i);if(ps.length){const k=[...ps].sort((a,b)=>a-b).join();byPair.set(k,[...byPair.get(k)||[],i])}}
- for(const [k,kids] of [...byPair].sort((a,b)=>people[b[1][0]][1]-people[a[1][0]][1])){
-  const ps=k.split(',').map(Number),rest=kids.filter(i=>!keep.has(i)&&!gone.has(i));if(rest.length<MANY||ps.some(p=>gone.has(p)))continue
-  const g={k,ps,n:rest.length,first:rest[0]};groups.push(g);if(firm(k))continue
-  const inside=reach(rest,i=>[...r.partners.get(i),...r.children.get(i),...r.parents.get(i),...r.siblings.get(i)].filter(j=>!keep.has(j)&&!ps.includes(j)&&!kids.some(c=>c===j&&!rest.includes(c))))
-  // Half brothers and sisters stay outside, with their own parents
-  g.all=[...inside];g.card=rest[0];for(const i of inside)if(i!==g.card)gone.add(i)
-  const words=rest.map(i=>plain(i).replace(/\s*\(.*?\)/g,'').split(' ')),tail=[];for(let n=1;words.every(w=>w.length>n&&w.at(-n)===words[0].at(-n));n++)tail.unshift(words[0].at(-n))
-  g.title=tail.length?L('Hermanos ','')+tail.join(' ')+L('',' siblings'):(k=>(k!=null?L('Hermanos de ','Siblings of '):L('Hijos de ','Children of '))+plain(k??ps[0]).replace(/\s*\(.*?\)/g,''))(kids.find(i=>keep.has(i)))
-  stacks.set(g.card,g)}
+ for(const {k,kind,near,card,all} of sides(spine())){
+  const inside=all.filter(i=>here.has(i));if(!inside.length||!here.has(near))continue
+  const first=here.has(card)?card:inside[0],mine=kind==='s'?inside.filter(i=>sibs[near].includes(i)):inside,ps=(kind==='s'?up[first]:[near]).filter(i=>here.has(i)),g={k,near,first,n:mine.length,ps:ps.length?ps:[near]};groups.push(g)
+  if(firm(k))continue
+  g.all=inside;g.card=first;for(const i of inside)if(i!==first)gone.add(i)
+  const kids=kind==='m'&&inside.some(i=>up[i].includes(near)),words=mine.map(i=>bare(i).split(' ')),tail=[];if(mine.length>1)for(let n=1;words.every(w=>w.length>n&&w.at(-n)===words[0].at(-n));n++)tail.unshift(words[0].at(-n))
+  g.title=inside.length===1?plain(first):kind==='s'?tail.length>1?L('Hermanos ','')+tail.join(' ')+L('',' siblings'):L('Hermanos de ','Siblings of ')+bare(near):(kind==='m'?kids?L('Otras parejas e hijos de ','Other partners and children of '):L('Otras parejas de ','Other partners of '):kind==='c'?L('Hijos de ','Children of '):L('Familia de ','Family of '))+bare(near)
+  g.sub=inside.length===1?(kind==='s'?L('Hermano o hermana de ','Brother or sister of '):kind==='m'?L('Pareja de ','Partner of '):kind==='c'?L('Hijo o hija de ','Child of '):L('Familia de ','Family of '))+bare(near).split(' ')[0]:kind==='s'&&inside.length>mine.length?mine.length>1?mine.length+L(' hermanos y sus familias',' siblings and their families'):L('Un hermano o hermana y su familia','One sibling and their family'):L('Pulsa para verlos','Press to see them')
+  stacks.set(first,g)}
  return {ids:ids.filter(i=>!gone.has(i)),groups}}
 function drawTree(anchor){
  const v=branchView(people.map((_,i)=>i),links),{ids:seen,groups}=fold(v.shown);v.shown=seen;const shown=new Set(v.shown),r=relations(v.shown,[...links.filter(e=>shown.has(e[0])&&shown.has(e[1])),...groups.filter(g=>g.up&&g.card!=null).flatMap(g=>g.ps.filter(i=>shown.has(i)&&!up[i].includes(g.card)).map(i=>[i,g.card,'verified','','parent']))])
  const {levels,rows,x}=arrange(v.shown,r),left=Math.min(...x.values())-120,pos=new Map(),high=ROWH
  rows.forEach((ids,j)=>ids.forEach(i=>pos.set(i,[Math.round(x.get(i)-left),j*high+80])))
  rowsAt=levels.map((n,j)=>[j*high+80,generation(n)]);$('ages').innerHTML=rowsAt.map(a=>'<span>'+a[1]+'</span>').join('');ageTags=[...$('ages').children];spots=new Map([...pos].map(([i,[a,b]])=>[i,[a,b,430]]))
- box=[0,0,Math.max(...[...pos.values()].map(p=>p[0]))+120,rows.length*high-20]
+ box=[0,rows[0].some(i=>stacks.has(i))?-340:0,Math.max(...[...pos.values()].map(p=>p[0]))+120,rows.length*high-20]
  world.style.width=box[2]+'px';world.style.height=box[3]+'px'
  const fresh=[],keep=(map,key,make)=>{let el=map.get(key);if(!el){el=make();map.set(key,el);fresh.push(el)}return el}
  const old=new Map([...cards].map(([i,el])=>[i,[el.offsetLeft,el.offsetTop]]))
@@ -142,7 +161,7 @@ function drawTree(anchor){
  for(const [i,[a,b]] of pos){
   const el=keep(cards,i,()=>{const b=document.createElement('button');b.dataset.id=b.dataset.i=i;world.append(b);return b})
   el.className='node '+who(i).status+(i===focusId?' active':'');el.style.cssText='left:'+(a-NODE_W/2)+'px;top:'+(b-NODE_H/2)+'px;--c:'+col(i)
-  const g=stacks.get(i);if(g){el.classList.add('stack');el.dataset.fold=g.k;el.title=L('Ver a los ','Show all ')+g.n;el.dataset.count='+'+g.all.length;el.innerHTML='<b>+'+g.all.length+'</b><strong>'+esc(g.title)+'</strong><small>'+(g.sub||g.all.length>g.n?g.sub||g.n+L(' hermanos y sus familias',' siblings and their families'):L('Pulsa para verlos','Press to see them'))+'</small>'}
+  const g=stacks.get(i);if(g){el.classList.add('stack');el.dataset.fold=g.k;el.dataset.near=g.near;if(g.all.length<5)el.classList.add('few');el.title=L('Ver a los ','Show all ')+g.n;el.dataset.count='+'+g.all.length;el.innerHTML='<b>+'+g.all.length+'</b><strong>'+esc(g.title)+'</strong><small>'+esc(g.sub)+'</small>'}
   else{delete el.dataset.fold;delete el.dataset.count;el.removeAttribute('title');el.innerHTML=badge(i)+'<span>'+name(i)+'<small>'+dates(i)+'</small></span>'}
   const was=old.get(i);if(was&&!still&&pos.size<90&&(was[0]!==a-NODE_W/2||was[1]!==b-NODE_H/2))move(el,{x:[was[0]-a+NODE_W/2-(anchor?.dx||0),0],y:[was[1]-b+NODE_H/2-(anchor?.dy||0),0]},{duration:.55,ease:[.2,.8,.2,1]}).then(()=>el.style.opacity='')
  }
@@ -150,7 +169,7 @@ function drawTree(anchor){
   el.className='up';el.style.cssText='left:'+a+'px;top:'+(b-NODE_H/2-27)+'px;--c:'+col(i);el.setAttribute('aria-expanded',on)
   el.textContent=on?'−':'+'+up[i].length;el.title=(on?L('Ocultar a los padres de ','Hide the parents of '):L('Ver a los padres de ','Show the parents of '))+plain(i);el.setAttribute('aria-label',el.title)}
  for(const g of groups)if(!g.card){g.ps.sort((a,b)=>Math.abs(pos.get(a)[0]-pos.get(g.first)[0])-Math.abs(pos.get(b)[0]-pos.get(g.first)[0]));const [p,q]=[g.ps[0],g.ps.at(-1)].map(i=>pos.get(i)),el=keep(folds,g.k,()=>{const b=document.createElement('button');world.append(b);return b})
-  el.className='up fold';el.dataset.shut=g.k;el.dataset.row=g.ps[0];el.textContent='−';el.title=g.up?L('Plegar a los antepasados','Fold the ancestors'):L('Plegar a los hermanos','Fold the brothers and sisters');el.setAttribute('aria-label',el.title)
+  el.className='up fold';el.dataset.shut=g.k;el.dataset.row=g.ps[0];el.dataset.near=g.near;el.textContent='−';el.title=g.up?L('Plegar a los antepasados','Fold the ancestors'):L('Plegar esta rama','Fold this branch');el.setAttribute('aria-label',el.title)
   el.style.cssText='left:'+(Math.abs(p[0]-q[0])<SLOT*1.6?(p[0]+q[0])/2:p[0])+'px;top:'+(g.up?p[1]-NODE_H/2-27:p[1]+NODE_H/2+4)+'px;--c:'+col(g.ps[0])}
  // Soft curves from each couple to its children
  const want=new Map(),side=(a,b)=>pos.get(a)[1]===pos.get(b)[1]&&Math.abs(pos.get(a)[0]-pos.get(b)[0])<SLOT*1.6
@@ -176,17 +195,17 @@ function drawTree(anchor){
 toggleParents=i=>{
  const a=spots.get(i),t=d3.zoomTransform($('canvas')),group=treeState.groups.get(i),on=group.some(j=>treeState.open.has(j))
  for(const j of group)on?treeState.open.delete(j):treeState.open.add(j)
- // Their brothers and sisters stay unfolded, or the pressed card would vanish into the group
- if(!on&&treeState.wide!==true){if(!(treeState.wide instanceof Set))treeState.wide=new Set();for(const j of group)treeState.wide.add([...up[j]].sort((a,b)=>a-b).join())}
+ // The pressed person must not slip into a bubble when the relative they hang from appears
+ const mine=!on&&treeState.wide!==true&&sides(spine()).find(g=>g.all.includes(i));if(mine){if(!(treeState.wide instanceof Set))treeState.wide=new Set();treeState.wide.add(mine.k)}
  const before=cards.get(i),x=before.offsetLeft,y=before.offsetTop
  // The pressed card stays under the finger while its ancestors appear above it
  branchView(people.map((_,i)=>i),links)
  const probe=drawTree(),dx=probe.get(i)[0]-NODE_W/2-x,dy=probe.get(i)[1]-NODE_H/2-y
  stage.call(zoomer.transform,t.translate(-dx,-dy));light()}
 
-// Opens or folds a large group of brothers and sisters; the couple above stays where it was
+// Opens or folds one side branch; the person it hangs from stays where they were
 function spread(el){
- const k=el.dataset.fold||el.dataset.shut,from=spots.get(+el.dataset.i),ps=k.split(',').map(Number),p=el.dataset.shut?+el.dataset.row:ps.sort((a,b)=>Math.abs(spots.get(a)[0]-from[0])-Math.abs(spots.get(b)[0]-from[0]))[0],a=spots.get(p),t=d3.zoomTransform($('canvas'));shut()
+ const k=el.dataset.fold||el.dataset.shut,p=+el.dataset.near,a=spots.get(p),t=d3.zoomTransform($('canvas'));shut()
  if(treeState.wide===true){const all=new Set([...folds.keys()]);treeState.wide=all}else if(!(treeState.wide instanceof Set))treeState.wide=new Set()
  el.dataset.shut?treeState.wide.delete(k):treeState.wide.add(k)
  const [x,y]=a,b=drawTree().get(p);stage.call(zoomer.transform,t.translate(x-b[0],y-b[1]));light();chrome()}
@@ -423,14 +442,14 @@ function stories(){
  return out.sort((a,b)=>a.date.localeCompare(b.date))}
 const TIMES=()=>[['years',L('Toda la familia','Whole family')],['walk',L('Camino','Path')],['lives',L('Vidas','Lives')]]
 document.querySelector('main').addEventListener('click',e=>{const t=e.target.closest('[data-tell]')?.dataset.tell;if(!t||t==='lives')return;telling=true;mode=last.Timeline=t;drawn='';render()})
-const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),index:()=>'',years:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Pulsa para acercarte. Cada burbuja «+» guarda a varias personas.','Press to come closer. Each “+” bubble holds several people.'),walk:()=>''}
+const HINT={bubbles:()=>L('Cuanto más grande el círculo, más documentos. Pulsa uno para abrirlos.','The bigger the circle, the more documents. Press one to open them.'),index:()=>'',years:()=>'',fan:()=>L('Color más intenso: mejor documentado. «?» es un antepasado por descubrir.','Stronger colour: better documented. “?” is an ancestor still to find.'),tree:()=>L('Línea directa. Cada «+» guarda a hermanos y otras ramas.','Direct line. Each “+” holds siblings and other branches.'),walk:()=>''}
 function chrome(){
  const listed=mode==='index',pick=tab==='Timeline'?TIMES():docModes.includes(mode)?[['bubbles',L('Por persona','By person')],['index',L('Historias','Stories')]]:[['fan',L('Abanico','Fan')],['tree',L('Árbol','Tree')]]
  $('modes').innerHTML=pick.map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+t+'</button>').join('')
  const filter=listed||mode==='years',line=filter?fam:mode==='walk'?lineOf(route.at(-1)):mode==='tree'||mode==='bubbles'?hotLine:-2
  $('legend').innerHTML=(mode==='tree'?'<button data-line="-1" aria-pressed="'+(line===-1&&everyone())+'">'+L('Toda la familia','Whole family')+'</button>':'')+(filter?'<button data-line="-1" aria-pressed="'+(fam<0)+'">'+L('Todas','All')+'</button>':'')+lines.map((l,n)=>'<button data-line="'+n+'" aria-pressed="'+(n===line)+'"><i class="dot" style="background:var(--l'+n+')"></i>'+esc(l.name)+'</button>').join('')
  {const g=$('legend'),b=g.querySelector('[aria-pressed=true]');if(b)g.scrollLeft=b.offsetLeft-(g.clientWidth-b.offsetWidth)/2}
- $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):mode==='years'?L('Persona o momento','Person or moment'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=!everyone()?L('Abrir todo','Open all'):L('Plegar','Fold');$('z-fit').textContent=L('Encajar','Fit');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
+ $('who').placeholder=docModes.includes(mode)?L('Persona o documento','Person or document'):mode==='years'?L('Persona o momento','Person or moment'):L('Buscar persona','Find a person');$('who').setAttribute('aria-label',$('who').placeholder);$('replay').hidden=$('unfold').hidden=mode!=='tree';$('replay').textContent='▶ '+(small()?L('Origen','Replay'):L('Desde el origen','From the start'));$('skip').textContent=L('Saltar','Skip');$('unfold').textContent=!everyone()?L('Abrir todo','Open all'):L('Línea directa','Direct line');$('z-fit').textContent=L('Encajar','Fit');$('z-in').ariaLabel=L('Acercar','Zoom in');$('z-out').ariaLabel=L('Alejar','Zoom out')
  $('hint').textContent=HINT[mode]();const w=timeModes.includes(mode)||mode==='index';$('walk').hidden=!timeModes.includes(mode);$('shelf').hidden=mode!=='index';$('web').style.display=mode==='bubbles'?'':'none';$('canvas').hidden=$('zoomer').hidden=w
  document.querySelector('#fan').style.display=mode==='fan'?'':'none';world.hidden=mode!=='tree';$('ages').hidden=mode!=='tree'
  $('intro').hidden=mode!=='fan'}
