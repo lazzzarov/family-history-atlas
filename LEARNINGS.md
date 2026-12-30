@@ -1,6 +1,6 @@
 # What we have learned
 
-Updated 29 December 2026. The site has 898 people: 438 are backed by a source that states the fact, 91 come from the family, 326 are probable and 43 are only possible.
+Updated 30 December 2026. The site has 902 people: 438 are backed by a source that states the fact, 91 come from the family, 330 are probable and 43 are only possible.
 
 This repository is public. Living relatives are included and worth searching for: record their names and relationships, never addresses, contact details or exact birth dates.
 
@@ -26,6 +26,9 @@ This repository is public. Living relatives are included and worth searching for
 - December 2026, Alex's records: Estera's maiden name was Kaner (Golda's marriage, 1914). Acts name Haim as father of Aron, Avram, Golda and Zivia. No act yet names Rebecca's parents, so that link stays probable.
 - Leon and Rebecca had a seventh recorded child, Freida Mindel (1916, lived eleven weeks).
 - Bârlad books from before 1901 survive in Vaslui, offline (inventory 1046). Leon's marriage should be there.
+- Estera Kaner's parents and Haim Bercu's parents are still not found. Best candidates for hers: Nuță Șloim and Mindla Caner of Iași (no record names Estera). JewishGen has no Ester Caner born in Iași and does not index Bârlad's registers.
+- Golda's son Bercu (1915) was most likely named after his other grandfather, Bercu Vaintraub, so the name says nothing about Haim's father. A dead painter, "Bercu Zugravu", father of a David born in Bârlad in 1879, is a possible relative of Haim.
+- Vladimir Weintraub, a grandson of Golda, is Valerio's second cousin. He may be the "Vladimir" the family remembers as Cohen. Not confirmed.
 - The 1892 Iași marriage of a Leon Lazarovici is another man, and he is probably the one buried in Iași in 1947.
 
 ## Lessner

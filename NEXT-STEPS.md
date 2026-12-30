@@ -308,5 +308,12 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] Leon: páginas cerradas de Arcanum (boletín de policía de 1939, pp. 703–705 y 796; Buletinul Muncii 1929, p. 675). La búsqueda por palabras no lo encuentra en la lista de 1939
 - [ ] USHMM irn610264, comunidades judías de Rumanía, digitalizada: ver si incluye Bârlad
 - [ ] Preguntar a los gestores del árbol de Geni por la familia de Clara y Avram Cohen
-- [ ] Falta el resultado de J2 (Kaner y Bercu)
 - [ ] Almudena, registro del 17 de junio de 1979: ¿quién se enterró en el panteón de Demetrio Mestre? Puede ser María Carretero
+
+## Después de J2 (30 de diciembre de 2026)
+- [ ] Preguntar en la familia: ¿el Vladimir con el que se veía Valerio era Vladimir Weintraub, nieto de Golda?
+- [ ] Preguntar a los gestores del perfil de Haim Bercu en Geni por los padres de Haim, los de Estera y la madre de Rebecca
+- [ ] **Vaslui, inventario 1183, defunciones de Bârlad de 1925, tomos 5 y 6**: acta de Haim Bercu o Bercovici, que nombraría a su padre. https://descopera.arhivelenationale.ro/cota/?cid=14457755 y https://descopera.arhivelenationale.ro/cota/?cid=14457756
+- [ ] Bârlad, nacimientos: David Zugravu, acta 711 de 1879 (edad de su padre, Bercu); Avram Bercu, acta 309 de 1879, y Golda, acta 713 de 1891 (nombre de la madre)
+- [ ] Iași, boda de Haim y Estera, hacia 1870–1879: nombraría a los padres de los dos
+- [ ] JewishGen: los 14 nacimientos y 16 defunciones que citan Bârlad, sin leer
