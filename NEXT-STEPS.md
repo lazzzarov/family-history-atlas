@@ -309,3 +309,4 @@ Captura de pantalla completa, dirección de la página y fecha. Lo dudoso tambi�
 - [ ] USHMM irn610264, comunidades judías de Rumanía, digitalizada: ver si incluye Bârlad
 - [ ] Preguntar a los gestores del árbol de Geni por la familia de Clara y Avram Cohen
 - [ ] Falta el resultado de J2 (Kaner y Bercu)
+- [ ] Almudena, registro del 17 de junio de 1979: ¿quién se enterró en el panteón de Demetrio Mestre? Puede ser María Carretero
