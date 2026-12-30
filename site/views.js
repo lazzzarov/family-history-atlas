@@ -180,9 +180,13 @@ function drawTree(anchor){
  const want=new Map(),side=(a,b)=>pos.get(a)[1]===pos.get(b)[1]&&Math.abs(pos.get(a)[0]-pos.get(b)[0])<SLOT*1.6
  const curve=(a,b,c,d)=>{const h=(d-b)*.5;return 'M'+a+' '+b+'C'+a+' '+(b+h)+' '+c+' '+(d-h)+' '+c+' '+d}
  for(const [c,ps] of r.parents){const [cx,cy]=pos.get(c),top=cy-NODE_H/2,pair=ps.length===2&&pos.get(ps[0])[1]===pos.get(ps[1])[1]
-  if(pair){const s=ps.map(p=>proof[c+'-'+p]).sort((a,b)=>FADE[a]-FADE[b])[0],[p,q]=ps.map(p=>pos.get(p));const near=side(...ps),n=Math.abs(p[0]-cx)<Math.abs(q[0]-cx)?p:q,far=Math.abs(p[0]-q[0])>SLOT*6;want.set(c+'<'+ps.join(),[curve(far?n[0]:(p[0]+q[0])/2,near?p[1]:far?p[1]+NODE_H/2:p[1]+NODE_H/2+17,cx,top),col(far?ps[n===p?0:1]:ps[0]),s,c,ps])}
+  const only=pair&&Math.abs(pos.get(ps[0])[0]-pos.get(ps[1])[0])<=SLOT*12?stem(ps,side,r):ps
+  if(pair&&!Array.isArray(only)){const [px,py]=pos.get(only);want.set(c+'<'+ps.join(),[curve(px,py+NODE_H/2,cx,top),col(ps[0]),ps.map(p=>proof[c+'-'+p]).sort((a,b)=>FADE[a]-FADE[b])[0],c,ps])}
+  else if(pair){const s=ps.map(p=>proof[c+'-'+p]).sort((a,b)=>FADE[a]-FADE[b])[0],[p,q]=ps.map(p=>pos.get(p));const near=side(...ps),n=Math.abs(p[0]-cx)<Math.abs(q[0]-cx)?p:q,far=Math.abs(p[0]-q[0])>SLOT*6;want.set(c+'<'+ps.join(),[curve(far?n[0]:(p[0]+q[0])/2,near?p[1]:far?p[1]+NODE_H/2:p[1]+NODE_H/2+17,cx,top),col(far?ps[n===p?0:1]:ps[0]),s,c,ps])}
   else for(const p of ps){const [px,py]=pos.get(p);want.set(c+'<'+p,[curve(px,py+NODE_H/2,cx,top),col(p),proof[c+'-'+p],c,[p]])}}
- for(const [a,bs] of r.partners)for(const b of bs)if(a<b){const p=pos.get(a),q=pos.get(b),near=side(a,b);want.set(a+'='+b,[near?'M'+p[0]+' '+p[1]+'H'+q[0]:'M'+p[0]+' '+(p[1]+NODE_H/2)+'Q'+(p[0]+q[0])/2+' '+(Math.max(p[1],q[1])+NODE_H/2+34)+' '+q[0]+' '+(q[1]+NODE_H/2),'#b3aea4','mate',a,[b]])}
+ for(const [a,bs] of r.partners)for(const b of bs)if(a<b){const p=pos.get(a),q=pos.get(b),near=side(a,b),k=Math.abs(p[0]-q[0])/SLOT,over=p[1]===q[1]&&k<=12&&!Array.isArray(stem([a,b],side,r))
+  // Several marriages of one person arch over the cards; the lines to the children leave from below
+  want.set(a+'='+b,[over?'M'+p[0]+' '+(p[1]-NODE_H/2)+'Q'+(p[0]+q[0])/2+' '+(p[1]-NODE_H/2-20-12*Math.min(6,k))+' '+q[0]+' '+(q[1]-NODE_H/2):near?'M'+p[0]+' '+p[1]+'H'+q[0]:'M'+p[0]+' '+(p[1]+NODE_H/2)+'Q'+(p[0]+q[0])/2+' '+(Math.max(p[1],q[1])+NODE_H/2+34)+' '+q[0]+' '+(q[1]+NODE_H/2),'#b3aea4','mate',a,[b]])}
  for(const [a,bs] of r.siblings)for(const b of bs)if(a<b&&!r.parents.get(a).some(p=>r.parents.get(b).includes(p))&&pos.get(a)[1]===pos.get(b)[1]){
   const p=pos.get(a),q=pos.get(b),row=rows[(p[1]-80)/high],k=row.indexOf(a),m=row.indexOf(b);if(row.slice(Math.min(k,m)+1,Math.max(k,m)).some(j=>r.siblings.get(a).includes(j)))continue
   want.set(a+'~'+b,['M'+p[0]+' '+(p[1]-NODE_H/2)+'Q'+(p[0]+q[0])/2+' '+(p[1]-NODE_H/2-38)+' '+q[0]+' '+(q[1]-NODE_H/2),'#a9b9d6','sib',a,[b]])}

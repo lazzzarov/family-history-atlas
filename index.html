@@ -401,6 +401,11 @@ function territories(ids,r){
  for(const x of land.values())if(!order.includes(x))order.push(x)
  return {land,order,root}
 }
+// Where the children of a couple hang from: between the two, or from whoever married in when others stand in the middle.
+function stem(ps,beside,r){
+ if(ps.length<2||beside(...ps))return ps
+ const [a,b]=ps.map(p=>r.partners.get(p).length);return a===b?ps:ps[a<b?0:1]
+}
 // Orders each row so couples touch, ancestors stand above their own child and brothers and sisters stay together.
 function arrange(ids,r){
  const gen=i=>people[i][1],levels=[...new Set(ids.map(gen))].sort((a,b)=>b-a),{land,order,root}=territories(ids,r),x=new Map(),lanes=[],direct=reach([root],i=>r.parents.get(i))
@@ -430,7 +435,8 @@ function arrange(ids,r){
   for(const c of [...left.flatMap(of),...solo,...right.flatMap(of)])down(c)
  }
  // Someone with their brothers, sisters and ancestors; side says at which end the partner waits.
- const up=(i,side='')=>{
+ // The family below them (then) follows straight after, so their row never ends up behind the cousins'.
+ const up=(i,side='',then=()=>{})=>{
   if(placed.has(i))return
   held.add(i)
   const ps=r.parents.get(i).filter(p=>here(i,p)&&!placed.has(p)),sibs=line(r.siblings.get(i).filter(j=>here(i,j)&&free(j)&&gen(j)===gen(i)))
@@ -438,7 +444,7 @@ function arrange(ids,r){
   // Half brothers and sisters stand under their own mother or father.
   const spot=j=>{const own=r.parents.get(i),k=r.parents.get(j).filter(p=>!own.includes(p)).map(p=>row.get(gen(p))?.indexOf(p)??-1).filter(k=>k>=0);return k.length?k[0]:side==='R'?1e6:-1}
   const wed=j=>r.partners.get(j).some(p=>here(j,p)&&rooted(p))?1:0
-  const middle=()=>{const rest=j=>{held.delete(j);down(j)};if(side==='L'){down(i,'L');sibs.sort((a,b)=>wed(a)-wed(b)||spot(a)-spot(b)).forEach(rest)}else if(side==='R'){sibs.sort((a,b)=>wed(b)-wed(a)||spot(a)-spot(b)).forEach(rest);down(i,'R')}else{const all=line([i,...sibs]);all.forEach(rest)}}
+  const middle=()=>{const rest=j=>{held.delete(j);down(j);if(j===i)then()};if(side==='L'){down(i,'L');then();sibs.sort((a,b)=>wed(a)-wed(b)||spot(a)-spot(b)).forEach(rest)}else if(side==='R'){sibs.sort((a,b)=>wed(b)-wed(a)||spot(a)-spot(b)).forEach(rest);down(i,'R');then()}else{const all=line([i,...sibs]);all.forEach(rest)}}
   const away=p=>{const j=r.partners.get(p).find(j=>!here(p,j)&&r.children.get(p).some(c=>r.children.get(j).includes(c)));return j==null?side:order.indexOf(land.get(j))<order.indexOf(land.get(p))?'L':'R'}
   if(ps.length===2&&gen(ps[0])===gen(ps[1])){
    // The parent with more nephews and nieces stands on the outside.
@@ -448,7 +454,7 @@ function arrange(ids,r){
    // Whoever married in goes right beside their partner, before any cousins.
    if(!rooted(b))guest.set(a,b);else if(!rooted(a))guest.set(b,a)
    if(!guest.has(b))up(a,'R');middle();if(!guest.has(a))up(b,'L')
-  }else{ps.forEach(p=>up(p,away(p)));middle()}
+  }else{let done=false;const once=()=>{if(!done){done=true;middle()}};ps.forEach((p,k)=>up(p,away(p),k===ps.length-1?once:undefined));once()}
  }
  const rel=new Map(ids.map(i=>[i,r.partners.get(i).concat(r.siblings.get(i))]))
  for(const n of order){
@@ -474,19 +480,30 @@ function arrange(ids,r){
   const mean=v=>v.reduce((t,i)=>t+x.get(i),0)/v.length
   // Couples move as one piece, and so do all the partners of one person.
   const pieces=new Map(rows.map(v=>{const out=[];v.forEach((i,k)=>k&&(r.partners.get(v[k-1]).includes(i)||r.partners.get(i).some(j=>v.includes(j)&&r.partners.get(v[k-1]).includes(j)))?out.at(-1).push(i):out.push([i]));return [v,out]}))
-  const wish=(v,i)=>{
-   const o=offset.get(v),ps=r.parents.get(i).filter(p=>here(i,p)),cs=r.children.get(i).filter(c=>here(i,c)),w=[]
-   if(ps.length){const kin=v.filter(j=>{const q=r.parents.get(j).filter(p=>here(j,p));return q.length===ps.length&&q.every(p=>ps.includes(p))});w.push(mean(ps)+o.get(i)-kin.reduce((t,j)=>t+o.get(j),0)/kin.length)}
-   if(cs.length){const k=v.indexOf(i),mate=[v[k-1],v[k+1]].filter(j=>j!=null&&r.children.get(j).some(c=>cs.includes(c)));w.push(mean(cs)+(mate.length===1?Math.sign(k-v.indexOf(mate[0]))*SLOT/2:0))}
-   return w
+  // Each family pulls its parents and its children together with the same strength, so nobody drifts away from their own.
+  const homes=new Map(),asChild=new Map(),asParent=new Map(),seat=new Map()
+  for(const v of rows)v.forEach((i,k)=>seat.set(i,[v,k]))
+  for(const v of rows)for(const c of v){
+   let ps=r.parents.get(c).filter(p=>here(c,p));if(!ps.length)continue
+   ps=[stem(ps,(a,b)=>{const s=seat.get(a),t=seat.get(b);return s[0]===t[0]&&Math.abs(s[1]-t[1])===1},r)].flat()
+   const k=v[0]+'|'+[...ps].sort((a,b)=>a-b).join();if(!homes.has(k))homes.set(k,{ps,cs:[],o:offset.get(v)})
+   homes.get(k).cs.push(c)
+  }
+  for(const f of homes.values()){f.mid=f.cs.reduce((t,c)=>t+f.o.get(c),0)/f.cs.length;for(const c of f.cs)asChild.set(c,f);for(const q of f.ps)asParent.set(q,[...asParent.get(q)||[],f])}
+  const pull=(piece,o)=>{
+   let force=0,weight=0;const own=new Map(),at=x.get(piece[0])-o.get(piece[0])
+   for(const i of piece){const f=asChild.get(i);if(f){force+=mean(f.ps)+o.get(i)-f.mid-x.get(i);weight++}
+    for(const g of asParent.get(i)||[])own.set(g,(own.get(g)||0)+1/g.ps.length)}
+   for(const [f,d] of own){force+=d*(f.cs.reduce((t,c)=>t+x.get(c),0)-f.cs.length*mean(f.ps));weight+=d*d*f.cs.length}
+   return weight?[at+force/weight,weight]:null
   }
   for(let n=0;n<160;n++)for(const v of n%2?rows:[...rows].reverse()){
    const o=offset.get(v),blocks=[]
-   const list=pieces.get(v),want=list.map(piece=>{const w=piece.flatMap(i=>wish(v,i).map(t=>t-o.get(i)));return w.length?w.reduce((a,b)=>a+b)/w.length:null})
+   const list=pieces.get(v),pulls=list.map(piece=>pull(piece,o)),want=pulls.map(w=>w&&w[0])
    list.forEach((piece,k)=>{
     // Whoever has no parents or children on screen stays with the nearest neighbour.
     const near=want[k]??want.map((t,j)=>[t,Math.abs(j-k)]).filter(e=>e[0]!=null).sort((a,b)=>a[1]-b[1])[0]?.[0]??x.get(piece[0])-o.get(piece[0])
-    blocks.push({at:near,weight:want[k]==null?.05:1,ids:[...piece]})
+    blocks.push({at:near,weight:pulls[k]?pulls[k][1]:.05,ids:[...piece]})
     while(blocks.length>1&&blocks.at(-2).at>blocks.at(-1).at){const q=blocks.pop(),p=blocks.at(-1);p.at=(p.at*p.weight+q.at*q.weight)/(p.weight+q.weight);p.weight+=q.weight;p.ids.push(...q.ids)}
    })
    for(const b of blocks)for(const i of b.ids)x.set(i,b.at+o.get(i))

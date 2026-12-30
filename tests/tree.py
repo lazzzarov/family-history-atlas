@@ -1,16 +1,18 @@
 """Checks the fan, path and branch tree on the real public build: layout, folding, routes and search."""
 import subprocess
 from os import environ
+from sys import argv
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[1]
-subprocess.run(['node','build-static.mjs'],cwd=root,check=True)
+# With a width (1280 or 390) only that screen is checked, on the build already there, so both can run side by side.
+if len(argv)<2:subprocess.run(['node','build-static.mjs'],cwd=root,check=True)
 LAYOUT='''()=>{const n=[...document.querySelectorAll('.node')].map(e=>[e.offsetLeft,e.offsetTop]);let clash=0
 n.forEach((a,i)=>n.forEach((b,j)=>{if(i<j&&Math.abs(a[0]-b[0])<187&&Math.abs(a[1]-b[1])<94)clash++}));return [n.length,clash]}'''
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=environ.get('CHROMIUM'))
- for width in (1280,390):
+ for width in [int(w) for w in argv[1:]] or (1280,390):
   page=browser.new_page(viewport={'width':width,'height':850},reduced_motion='reduce')
   errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
